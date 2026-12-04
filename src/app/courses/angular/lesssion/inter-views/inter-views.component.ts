@@ -9,7 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class InterViewsComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
   block: string = '{}';
   ngOnInit(): void { this.callOninIt(); }
   contentList: RsideBar[] = [];
@@ -202,7 +202,7 @@ export class InterViewsComponent implements OnInit, OnDestroy {
       // { name: 'Variable_Declaration', id: "Variable_Declaration" },
       // { name: 'Variable_Declaration', id: "Variable_Declaration" },
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
     this.contentList = data;
   }
 
@@ -2130,7 +2130,7 @@ export class InterViewsComponent implements OnInit, OnDestroy {
   code239: string = ``;
   code240: string = ``;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
   scroll(id: string, duration: number = 200) {
     const element = document.querySelector(id);
     if (element) {

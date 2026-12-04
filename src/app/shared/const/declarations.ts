@@ -255,8 +255,10 @@ import { GlobalObjectComponent } from "src/app/courses/javascript/lesssion/globa
 import { HelloWorldComponent } from "src/app/courses/javascript/lesssion/hello-world/hello-world.component";
 import { InteractionAlertComponent } from "src/app/courses/javascript/lesssion/interaction-alert/interaction-alert.component";
 import { InterviewOutoutBasedComponent } from "src/app/courses/javascript/lesssion/interview-outout-based/interview-outout-based.component";
+import { TsInterviewOutoutBasedComponent } from "src/app/courses/typescript/lesssion/interview-outout-based/interview-outout-based.component";
 import { InterviewPatternBasedComponent } from "src/app/courses/javascript/lesssion/interview-pattern-based/interview-pattern-based.component";
 import { InterviewComponent } from "src/app/courses/javascript/lesssion/interview/interview.component";
+import { TsInterviewComponent } from "src/app/courses/typescript/lesssion/interview/interview.component";
 import { JavascriptIntroComponent } from "src/app/courses/javascript/lesssion/intro/intro.component";
 import { IterablesComponent } from "src/app/courses/javascript/lesssion/iterables/iterables.component";
 import { JavaScriptSpecialsComponent } from "src/app/courses/javascript/lesssion/java-script-specials/java-script-specials.component";
@@ -1113,7 +1115,6 @@ const nodejsComponents = [
     DeprecatedApisComponent,
 ];
 
-
 const sequelizeComponent = [
     SequelizeDashboardComponent,
     SequelizeIntroComponent,
@@ -1250,6 +1251,8 @@ const typescriptComponents = [
     UnionAndIntersectionTypesComponent,
     UnionTypesComponent,
     IntersectionTypesComponent,
+    TsInterviewComponent,
+    TsInterviewOutoutBasedComponent,
     DiscriminatedUnionsComponent,
     AdvancedTypesComponent,
     ConditionalTypesComponent,

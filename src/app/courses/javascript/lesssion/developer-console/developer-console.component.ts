@@ -9,7 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class DeveloperConsoleComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
 
   ngOnInit(): void { this.callOninIt(); }
 
@@ -21,7 +21,7 @@ export class DeveloperConsoleComponent implements OnInit, OnDestroy {
       { name: "Conclusion", id: "Developer_Console_Conclusion" },
 
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
   code: string = `
@@ -45,5 +45,5 @@ var result = calculateSum(5, 3);
 console.log(result);
 `;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 }

@@ -9,7 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class VariablesComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
   block: string = '{}';
   ngOnInit(): void { this.callOninIt(); }
 
@@ -54,7 +54,7 @@ export class VariablesComponent implements OnInit, OnDestroy {
       { name: 'What is a closure?', id: "What_is_a_closure" },
       { name: 'Bound variables vs. free variables', id: "Bound_variables_vs_free_variables" },
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
   code: string = `var x = 10;`;
@@ -764,5 +764,5 @@ closure(); // This will log: "I am from the outer function"
   code127: string = `λx. x + 1`;
   code128: string = `λx. y + x`;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 }

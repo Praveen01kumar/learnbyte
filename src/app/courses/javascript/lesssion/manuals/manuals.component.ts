@@ -8,7 +8,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class ManualsComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
 
   ngOnInit(): void { this.callOninIt(); }
 
@@ -23,7 +23,7 @@ export class ManualsComponent implements OnInit, OnDestroy {
       { name: "Conclusion", id: "manuals_and_specifications_conclusion" },
 
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
   code: string = `
@@ -71,6 +71,6 @@ if ("geolocation" in navigator) {
 }
 `;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 
 }

@@ -9,7 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class ModernModeComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
 
   ngOnInit(): void { this.callOninIt(); }
 
@@ -28,7 +28,7 @@ export class ModernModeComponent implements OnInit, OnDestroy {
       { name: "Conclusion", id: "Conclusion_use_strict" },
 
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
   code: string = `// Enabling strict mode in a script
@@ -86,5 +86,5 @@ function assignToImmutable() {
 assignToImmutable(); // Throws a TypeError: Cannot assign to read only property 'undefined' of object '#<Object>'
 `;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 }

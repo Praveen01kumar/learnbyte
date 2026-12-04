@@ -9,7 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class CodeEditorsComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
 
   ngOnInit(): void { this.callOninIt(); }
 
@@ -20,7 +20,7 @@ export class CodeEditorsComponent implements OnInit, OnDestroy {
       { name: "Conclusion", id: "code_editors_conclusion" },
 
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
   code: string = `
@@ -32,6 +32,6 @@ export class CodeEditorsComponent implements OnInit, OnDestroy {
   console.log(greet("World"));
   `;
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 
 }

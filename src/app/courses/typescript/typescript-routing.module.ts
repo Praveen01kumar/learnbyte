@@ -142,6 +142,8 @@ import { SpecifyingTypeArgumentsComponent } from './lesssion/specifying-type-arg
 import { LiteralInferenceTypeComponent } from './lesssion/literal-inference-type/literal-inference-type.component';
 import { InterfacesTypeComponent } from './lesssion/interfaces-type/interfaces-type.component';
 import { ReturnTypeVoidComponent } from './lesssion/return-type-void/return-type-void.component';
+import { TsInterviewComponent } from './lesssion/interview/interview.component';
+import { TsInterviewOutoutBasedComponent } from './lesssion/interview-outout-based/interview-outout-based.component';
 
 const routes: Routes = [
     { path: routeConfig?.empty, component: TypescriptDashboardComponent },
@@ -381,6 +383,14 @@ const routes: Routes = [
                     { path: tsTopics?.return_type_void, component: ReturnTypeVoidComponent },
                 ],
             },
+            {
+                path: tsTopics?.inter_views,
+                children: [
+                    { path: routeConfig?.empty, component: TsInterviewComponent },
+                    { path: tsTopics?.inter_views_concept_based, component: TsInterviewComponent },
+                    { path: tsTopics?.inter_views_output_based, component: TsInterviewOutoutBasedComponent },
+                ],
+            }
         ],
         data: { courceData: courceRoute?.typescript }
     },

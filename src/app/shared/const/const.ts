@@ -1694,6 +1694,10 @@ export const tsTopics = {
     literal_inference_type: "literalInferenceType",
     interfaces_type: "interfacesType",
     return_type_void: "returnTypeVoid",
+
+    inter_views: "inter-views",
+    inter_views_concept_based: "inter-views-concept-based",
+    inter_views_output_based: "inter-views-output-based"
 }
 
 export const TypescriptContent: Content = {
@@ -1931,6 +1935,14 @@ export const TypescriptContent: Content = {
             { sub_title: "Literal Inference Type", href: tsTopics?.literal_inference_type },
             { sub_title: "Interfaces Type", href: tsTopics?.interfaces_type },
             { sub_title: "Return type void", href: tsTopics?.return_type_void },
+        ]
+    },
+    {
+        list_title: "InterView",
+        href: tsTopics?.inter_views,
+        sub_list: [
+            {sub_title: "Concept based questions", href: tsTopics?.inter_views_concept_based},
+            {sub_title: "Output based questions", href: tsTopics?.inter_views_output_based},
         ]
     },
     ]

@@ -11,7 +11,7 @@ export class JavascriptIntroComponent implements OnInit, OnDestroy {
 
   symbal: string = '${}';
 
-  constructor(public shearedService: SharedService) { }
+  constructor(public sharedService: SharedService) { }
 
   ngOnInit(): void { this.callOninIt(); }
 
@@ -25,9 +25,9 @@ export class JavascriptIntroComponent implements OnInit, OnDestroy {
       { name: "Conclusion", id: "js_intro_conclusion" },
 
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
   }
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
 
 }

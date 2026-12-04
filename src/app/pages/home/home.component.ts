@@ -27,9 +27,9 @@ import { ApiService } from 'src/app/shared/service/api-service';
 export class HomeComponent implements OnInit {
 
   courseCards: CouseCard[] = [
-    { name: 'JavaScript', url: courceRoute.javascript, icon: 'assets/cource/javascript.png', item_bg: '#f7df1e' },
-    { name: 'Angular', url: courceRoute.angular, icon: 'assets/cource/angular.png', item_bg: '#e23237' },
-    { name: 'TypeScript', url: courceRoute.typescript, icon: 'assets/cource/typescript.png', item_bg: '#3178c6' },
+    { name: 'JavaScript', url: courceRoute.javascript, icon: 'assets/cource/javascript.webp', item_bg: '#f7df1e' },
+    { name: 'Angular', url: courceRoute.angular, icon: 'assets/cource/angular.webp', item_bg: '#e23237' },
+    { name: 'TypeScript', url: courceRoute.typescript, icon: 'assets/cource/typescript.webp', item_bg: '#3178c6' },
   ];
   postCards!: PostCard[];
   homeData: HLayOut = { head: "Top Cources/Posts", des: "Click on the Cources/Posts and explore!", search: false, type: "home" };

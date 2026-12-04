@@ -9,8 +9,7 @@ import { SharedService } from 'src/app/shared/service/shared-service';
 })
 export class InterviewComponent implements OnInit, OnDestroy {
 
-  constructor(public shearedService: SharedService) { }
-  block: string = '{}';
+  constructor(public sharedService: SharedService) { }
   ngOnInit(): void { this.callOninIt(); }
   contentList: RsideBar[] = [];
 
@@ -253,7 +252,7 @@ export class InterviewComponent implements OnInit, OnDestroy {
       { name: 'What are the real world usecases of proxy?', id: "What_are_the_real_world_usecases_of_proxy" },
       // { name: 'Variable_Declaration', id: "Variable_Declaration" },
     ];
-    this.shearedService.rSidebar_Id_Data$.next(data);
+    this.sharedService.rSidebar_Id_Data$.next(data);
     this.contentList = data;
   }
 
@@ -2607,7 +2606,7 @@ code370: string = ``;
 code371: string = ``;
 
 
-  ngOnDestroy(): void { this.shearedService.rSidebar_Id_Data$.next([]); }
+  ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }
   scroll(id: string, duration: number = 200) {
     const element = document.querySelector(id);
     if (element) {

@@ -19,13 +19,17 @@ import { Router } from '@angular/router';
 })
 export class HeaderComponent implements OnInit {
 
-  constructor(private router:Router) { }
+  constructor(private router: Router) { }
 
   ngOnInit() {
   }
 
-  gotoRoute(url:string){
-    this.router.navigate([url]);
+  gotoRoute(url: string) {
+    if (url === 'quiz') {
+      window.open('https://examio1.web.app', '_blank');
+    } else {
+      this.router.navigate([url]);
+    }
   }
 
 }

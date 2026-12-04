@@ -41,7 +41,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
 
   constructor(
     private route: ActivatedRoute,
-    public shearedService: SharedService,
+    public sharedService: SharedService,
     private cdr: ChangeDetectorRef
   ) { this.screenWidth = window?.innerWidth; }
 
@@ -64,7 +64,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const sideBardata = this.shearedService.rSidebar_Id_Data$.subscribe((res: any) => {
+    const sideBardata = this.sharedService.rSidebar_Id_Data$.subscribe((res: any) => {
       if (res?.length) {
         this.rsidebarData = res;
       } else {
