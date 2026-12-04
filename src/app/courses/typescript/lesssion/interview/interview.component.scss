@@ -1,0 +1,95 @@
+.typescript-interviews {
+  .questions {
+    a {
+      color: #545454;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #ced4da;
+      padding: 4px 6px;
+      margin: 4px 2px;
+      transition: all 0.3s ease-out;
+      background-color: transparent;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      width: fit-content;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #ced4da;
+      }
+    }
+  }
+
+  .answers {
+    margin-left: 20px;
+
+    .answer-text {
+      color: #000000;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    ::ng-deep table {
+      width: 100%;
+      border: 1px solid #808080a1;
+      border-radius: 4px;
+      border-collapse: collapse;
+
+      thead {
+        background: rgba(127, 86, 217, 0.5294117647);
+        height: 40px;
+      }
+
+      th,
+      td {
+        padding: 8px 12px;
+        text-align: left;
+        border-bottom: 1px solid #808080a1;
+        border-right: 1px solid #808080a1;
+      }
+
+      th {
+        font-weight: 600;
+      }
+
+      tbody {
+        tr {
+          height: 32px;
+        }
+
+        tr:nth-child(even) td {
+          background-color: #f9f9f9;
+        }
+      }
+    }
+
+    ::ng-deep ul,
+    ::ng-deep ol {
+      margin: 12px 0;
+      padding-left: 24px;
+    }
+
+    ::ng-deep li {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    ::ng-deep ul ul,
+    ::ng-deep ol ol,
+    ::ng-deep ul ol,
+    ::ng-deep ol ul {
+      margin: 6px 0;
+    }
+
+    ::ng-deep ul {
+      list-style-type: disc;
+    }
+
+    ::ng-deep ol {
+      list-style-type: decimal;
+    }
+  }
+}

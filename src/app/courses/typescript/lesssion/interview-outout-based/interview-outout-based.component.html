@@ -1,0 +1,26 @@
+<div class="javascript-interviews">
+    <h1>Javascript output based questions!</h1>
+    <div *ngFor="let q of questions; let i = index; trackBy: trackById" class="question-container">
+        <div class="questions">
+            <h1>{{i+1}}. {{ q.title }}</h1>
+        </div>
+        <div class="answers">
+            <prismcode [code]="q.code" language="javascript"></prismcode>
+            <ol>
+                <li *ngFor="let option of q.options; let i = index">{{ option }}</li>
+            </ol>
+            <div class="answer-section">
+                <p><b>Answer: </b>
+                    <button (click)="toggleAnswer(q.id)" class="show-answer-btn">
+                        {{ showAnswers[q.id] ? 'Hide' : 'Show' }}
+                    </button>
+                    <br>
+                    <span *ngIf="showAnswers[q.id]">
+                        <b>Option:</b> {{ q.answer }} : {{ q.options[q.answer - 1] }}<br>
+                        <small *ngIf="q.explanation"><b>Explanation:</b> {{ q.explanation }}</small>
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

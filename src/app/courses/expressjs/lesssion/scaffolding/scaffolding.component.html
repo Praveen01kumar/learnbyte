@@ -1,1 +1,49 @@
-<p>scaffolding works!</p>
+<h1 class="content-heading">Express Project Scaffolding</h1>
+<p class="paragraph-description">
+    Scaffolding means creating the initial project structure. Express can be started manually for full control, or with
+    a generator for a quick server-rendered application structure.
+</p>
+
+<h2 class="content-sub-heading1">Manual scaffold</h2>
+<pre><code class="language-bash">mkdir my-api
+cd my-api
+npm init -y
+npm install express
+npm install --save-dev nodemon</code></pre>
+
+<h2 class="content-sub-heading1">Suggested API structure</h2>
+<pre><code class="language-text">my-api/
+  package.json
+  src/
+    server.js
+    app.js
+    routes/
+    controllers/
+    services/
+    middleware/
+    config/</code></pre>
+
+<h2 class="content-sub-heading1">package.json scripts</h2>
+<pre><code class="language-json">{
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  }
+}</code></pre>
+
+<h2 class="content-sub-heading1">Starter files</h2>
+<pre><code class="language-javascript">// src/server.js
+const app = require('./app');
+
+app.listen(3000, () =&gt; {
+  console.log('Server running on port 3000');
+});</code></pre>
+
+<pre><code class="language-javascript">// src/app.js
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+app.get('/health', (req, res) =&gt; res.json({ ok: true }));
+
+module.exports = app;</code></pre>

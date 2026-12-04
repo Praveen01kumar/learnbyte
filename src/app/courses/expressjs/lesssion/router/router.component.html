@@ -1,1 +1,33 @@
-<p>router works!</p>
+<h1 class="content-heading">Express Router</h1>
+<p class="paragraph-description">
+    A router groups related routes into a separate module. Instead of placing every route in <code>app.js</code>, you
+    can create focused route files for users, products, orders, authentication, reports, or admin features.
+</p>
+
+<h2 class="content-sub-heading1">Feature router</h2>
+<pre><code class="language-javascript">// routes/order.routes.js
+const router = require('express').Router();
+
+router.get('/', (req, res) =&gt; {
+  res.json([{ id: 100, total: 499 }]);
+});
+
+router.get('/:id', (req, res) =&gt; {
+  res.json({ id: req.params.id, total: 499 });
+});
+
+module.exports = router;</code></pre>
+
+<h2 class="content-sub-heading1">Use in the app</h2>
+<pre><code class="language-javascript">const orderRoutes = require('./routes/order.routes');
+
+app.use('/api/orders', orderRoutes);</code></pre>
+
+<h2 class="content-sub-heading1">Route order matters</h2>
+<pre><code class="language-javascript">router.get('/new', showCreateForm);
+router.get('/:id', showOrder);</code></pre>
+
+<p class="paragraph-description">
+    Put specific routes before generic parameter routes. If <code>/:id</code> comes first, it may capture
+    <code>/new</code> as an id.
+</p>

@@ -1,1 +1,37 @@
-<p>express-urlencoded works!</p>
+<h1 class="content-heading">express.urlencoded()</h1>
+<p class="paragraph-description">
+    <code>express.urlencoded()</code> parses HTML form submissions sent with the
+    <code>application/x-www-form-urlencoded</code> content type. After parsing, form fields are available on
+    <code>req.body</code>. This middleware is useful for traditional server-rendered forms.
+</p>
+
+<h2 class="content-sub-heading1">Basic form parsing</h2>
+<pre><code class="language-javascript">const express = require('express');
+const app = express();
+
+app.use(express.urlencoded({ extended: false }));
+
+app.post('/contact', (req, res) =&gt; {
+  const { name, message } = req.body;
+  res.send(`Thanks ${name}. We received: ${message}`);
+});</code></pre>
+
+<h2 class="content-sub-heading1">extended option</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p><code>extended: false</code> parses simple key-value form data.</p></li>
+        <li><p><code>extended: true</code> supports richer nested objects using the qs parser.</p></li>
+    </ul>
+</div>
+
+<h2 class="content-sub-heading1">HTML form example</h2>
+<pre><code class="language-html">&lt;form method="post" action="/contact"&gt;
+  &lt;input name="name" placeholder="Your name"&gt;
+  &lt;textarea name="message"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<p class="paragraph-description">
+    Use <code>express.json()</code> for JSON APIs and <code>express.urlencoded()</code> for browser form submissions.
+    Many apps enable both because they accept multiple request formats.
+</p>

@@ -1,1 +1,36 @@
-<p>cookies works!</p>
+<h1 class="content-heading">Cookies in Express</h1>
+<p class="paragraph-description">
+    Cookies are small pieces of data stored by the browser and sent with future requests to the same site. In Express,
+    you can set cookies with <code>res.cookie()</code>. To read cookies easily, use the <code>cookie-parser</code>
+    middleware.
+</p>
+
+<h2 class="content-sub-heading1">Set a cookie</h2>
+<pre><code class="language-javascript">app.get('/set-theme', (req, res) =&gt; {
+  res.cookie('theme', 'dark', {
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    httpOnly: true,
+    sameSite: 'lax'
+  });
+
+  res.json({ message: 'Theme saved' });
+});</code></pre>
+
+<h2 class="content-sub-heading1">Read cookies</h2>
+<pre><code class="language-javascript">const cookieParser = require('cookie-parser');
+
+app.use(cookieParser());
+
+app.get('/preferences', (req, res) =&gt; {
+  res.json({ theme: req.cookies.theme || 'light' });
+});</code></pre>
+
+<h2 class="content-sub-heading1">Security options</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p><code>httpOnly</code> prevents browser JavaScript from reading the cookie.</p></li>
+        <li><p><code>secure</code> sends the cookie only over HTTPS.</p></li>
+        <li><p><code>sameSite</code> helps reduce cross-site request risks.</p></li>
+        <li><p><code>maxAge</code> controls how long the browser keeps the cookie.</p></li>
+    </ul>
+</div>

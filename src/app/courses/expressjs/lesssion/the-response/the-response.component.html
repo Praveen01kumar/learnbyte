@@ -1,1 +1,39 @@
-<p>the-response works!</p>
+<h1 class="content-heading">The <code>res</code> Object in Detail</h1>
+<p class="paragraph-description">
+    Express responses are chainable. You can set a status, add headers, attach cookies, and then send the final body.
+    Once a response is sent, the request is complete and you should not try to send another response.
+</p>
+
+<h2 class="content-sub-heading1">Chaining response helpers</h2>
+<pre><code class="language-javascript">app.post('/login', (req, res) =&gt; {
+  res
+    .status(200)
+    .cookie('session', 'token-value', {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production'
+    })
+    .json({ message: 'Logged in' });
+});</code></pre>
+
+<h2 class="content-sub-heading1">Headers and status</h2>
+<pre><code class="language-javascript">app.get('/cached-data', (req, res) =&gt; {
+  res.set('Cache-Control', 'public, max-age=60');
+  res.status(200).json({ value: 42 });
+});</code></pre>
+
+<h2 class="content-sub-heading1">Avoid double responses</h2>
+<pre><code class="language-javascript">app.get('/users/:id', (req, res) =&gt; {
+  const user = null;
+
+  if (!user) {
+    return res.status(404).json({ message: 'User not found' });
+  }
+
+  res.json(user);
+});</code></pre>
+
+<p class="paragraph-description">
+    The <code>return</code> before the 404 response stops the function. Without it, the handler could continue and try
+    to send a second response.
+</p>

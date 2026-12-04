@@ -1,1 +1,44 @@
-<p>express works!</p>
+<h1 class="content-heading">express()</h1>
+<p class="paragraph-description">
+    The <code>express()</code> function creates an Express application. The returned <code>app</code> object is both a
+    request handler and a configuration container. You use it to register middleware, define routes, configure settings,
+    mount routers, start the server, and handle errors.
+</p>
+
+<h2 class="content-sub-heading1">Basic application object</h2>
+<pre><code class="language-javascript">const express = require('express');
+const app = express();
+
+app.set('view engine', 'ejs');
+app.use(express.json());
+
+app.get('/health', (req, res) =&gt; {
+  res.json({ status: 'ok' });
+});
+
+module.exports = app;</code></pre>
+
+<h2 class="content-sub-heading1">Common app methods</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p><code>app.use()</code> mounts middleware or routers.</p></li>
+        <li><p><code>app.METHOD()</code> registers routes such as <code>get</code>, <code>post</code>, and <code>delete</code>.</p></li>
+        <li><p><code>app.set()</code> stores framework settings like the view engine or trust proxy option.</p></li>
+        <li><p><code>app.listen()</code> binds the app to a port and starts accepting requests.</p></li>
+    </ul>
+</div>
+
+<h2 class="content-sub-heading1">Production startup pattern</h2>
+<pre><code class="language-javascript">// server.js
+const app = require('./app');
+
+const port = process.env.PORT || 3000;
+
+app.listen(port, () =&gt; {
+  console.log(`API listening on port ${port}`);
+});</code></pre>
+
+<p class="paragraph-description">
+    Keeping <code>app.js</code> separate from <code>server.js</code> makes testing simpler because tests can import the
+    app without opening a network port.
+</p>

@@ -1,1 +1,34 @@
-<p>miscellaneous works!</p>
+<h1 class="content-heading">Express Miscellaneous Topics</h1>
+<p class="paragraph-description">
+    Real Express applications need more than basic routes. Common supporting topics include cookies, uploads,
+    middleware composition, scaffolding, template engines, environment configuration, security headers, and logging.
+</p>
+
+<h2 class="content-sub-heading1">Common production middleware</h2>
+<pre><code class="language-javascript">const express = require('express');
+const helmet = require('helmet');
+const morgan = require('morgan');
+
+const app = express();
+
+app.use(helmet());
+app.use(morgan('combined'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));</code></pre>
+
+<h2 class="content-sub-heading1">Useful checklist</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p>Store secrets in environment variables, not in source code.</p></li>
+        <li><p>Validate all client input before using it in database queries.</p></li>
+        <li><p>Use centralized error handling so failures return consistent responses.</p></li>
+        <li><p>Log enough information to debug issues without exposing sensitive data.</p></li>
+        <li><p>Enable CORS deliberately only for trusted origins.</p></li>
+    </ul>
+</div>
+
+<h2 class="content-sub-heading1">Environment configuration</h2>
+<pre><code class="language-javascript">const port = process.env.PORT || 3000;
+const isProduction = process.env.NODE_ENV === 'production';
+
+app.set('trust proxy', isProduction);</code></pre>

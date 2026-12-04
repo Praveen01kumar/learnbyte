@@ -1,1 +1,36 @@
-<p>events-mount works!</p>
+<h1 class="content-heading">Application Mount Event</h1>
+<p class="paragraph-description">
+    Express apps can be mounted inside other apps. When a sub-app is mounted, it emits a <code>mount</code> event. This
+    is useful when a reusable Express app needs to know about its parent application or perform setup at mount time.
+</p>
+
+<h2 class="content-sub-heading1">Sub-application example</h2>
+<pre><code class="language-javascript">const express = require('express');
+
+const adminApp = express();
+
+adminApp.on('mount', (parent) =&gt; {
+  console.log('Admin app mounted');
+  console.log(parent.mountpath);
+});
+
+adminApp.get('/dashboard', (req, res) =&gt; {
+  res.send('Admin dashboard');
+});
+
+const mainApp = express();
+mainApp.use('/admin', adminApp);</code></pre>
+
+<p class="paragraph-description">
+    The route <code>/dashboard</code> inside the sub-app becomes <code>/admin/dashboard</code> after mounting. The
+    parent app still controls the mount path and global middleware order.
+</p>
+
+<h2 class="content-sub-heading1">When to use mounted apps</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p>To package an admin area, API version, or internal tool as a separate Express app.</p></li>
+        <li><p>To reuse an Express application across multiple parent applications.</p></li>
+        <li><p>To isolate settings such as view engines or local middleware.</p></li>
+    </ul>
+</div>

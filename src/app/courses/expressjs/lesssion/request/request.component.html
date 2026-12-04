@@ -1,1 +1,34 @@
-<p>request works!</p>
+<h1 class="content-heading">Express Request</h1>
+<p class="paragraph-description">
+    The request object, usually named <code>req</code>, represents the HTTP request received from the client. It exposes
+    route parameters, query strings, headers, cookies, body data, protocol information, IP details, and other metadata.
+</p>
+
+<h2 class="content-sub-heading1">Common request properties</h2>
+<pre><code class="language-javascript">app.get('/users/:id', (req, res) =&gt; {
+  res.json({
+    id: req.params.id,
+    search: req.query.search,
+    userAgent: req.get('user-agent'),
+    path: req.path,
+    method: req.method
+  });
+});</code></pre>
+
+<h2 class="content-sub-heading1">Request sources</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p><code>req.params</code> contains named route placeholders such as <code>:id</code>.</p></li>
+        <li><p><code>req.query</code> contains values after the question mark in the URL.</p></li>
+        <li><p><code>req.body</code> contains parsed body data after body parsing middleware runs.</p></li>
+        <li><p><code>req.headers</code> contains HTTP headers sent by the client.</p></li>
+    </ul>
+</div>
+
+<h2 class="content-sub-heading1">Example URL</h2>
+<pre><code class="language-text">GET /users/42?search=active</code></pre>
+
+<p class="paragraph-description">
+    For this request, <code>req.params.id</code> is <code>42</code> and <code>req.query.search</code> is
+    <code>active</code>. Body data exists only for requests that send a body, commonly POST, PUT, and PATCH.
+</p>

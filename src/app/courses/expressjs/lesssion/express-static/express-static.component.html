@@ -1,1 +1,38 @@
-<p>express-static works!</p>
+<h1 class="content-heading">express.static()</h1>
+<p class="paragraph-description">
+    <code>express.static()</code> serves files directly from a folder. It is commonly used for images, CSS, JavaScript,
+    PDFs, uploaded public files, and frontend build output. Express looks for the requested file inside the configured
+    directory and sends it if it exists.
+</p>
+
+<h2 class="content-sub-heading1">Serve a public folder</h2>
+<pre><code class="language-javascript">const path = require('path');
+const express = require('express');
+const app = express();
+
+app.use(express.static(path.join(__dirname, 'public')));</code></pre>
+
+<p class="paragraph-description">
+    With this setup, <code>public/logo.png</code> is available at <code>/logo.png</code>. The folder name is not exposed
+    in the URL unless you mount it with a path prefix.
+</p>
+
+<h2 class="content-sub-heading1">Use a virtual prefix</h2>
+<pre><code class="language-javascript">app.use('/assets', express.static(path.join(__dirname, 'public')));</code></pre>
+
+<p class="paragraph-description">
+    Now <code>public/logo.png</code> is available at <code>/assets/logo.png</code>. This is useful when you want all
+    static files to sit under a clear URL namespace.
+</p>
+
+<h2 class="content-sub-heading1">Cache options</h2>
+<pre><code class="language-javascript">app.use('/assets', express.static('public', {
+  maxAge: '1d',
+  etag: true,
+  index: false
+}));</code></pre>
+
+<p class="paragraph-description">
+    In production, static assets are often fingerprinted by build tools, then cached aggressively. Do not serve private
+    user files from a public static directory unless they are safe for everyone to access.
+</p>

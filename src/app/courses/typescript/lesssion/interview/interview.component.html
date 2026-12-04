@@ -1,0 +1,15 @@
+<div class="typescript-interviews">
+  <div class="questions-container">
+    <ng-container *ngFor="let q of questions; let i = index">
+      <div class="questions" [id]="q.id">
+        <a (click)="toggleAnswer(q.id)" href="javascript:void(0)"
+          [ngStyle]="{'background-color':showAnswers[q.id]?'#ced4da':''}">{{i + 1}}. {{q.question}}</a>
+      </div>
+      <div class="answers" *ngIf="showAnswers[q.id]">
+        <div class="answer-text" [innerHTML]="q.answer"></div>
+        <prismcode *ngIf="q.code" [code]="q.code" [language]="q.language || 'typescript'">
+        </prismcode>
+      </div>
+    </ng-container>
+  </div>
+</div>

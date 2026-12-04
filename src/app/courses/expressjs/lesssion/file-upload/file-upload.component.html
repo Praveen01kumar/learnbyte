@@ -1,1 +1,41 @@
-<p>file-upload works!</p>
+<h1 class="content-heading">File Upload in Express</h1>
+<p class="paragraph-description">
+    Express does not parse multipart file uploads by itself. A common solution is <code>multer</code>, middleware that
+    handles <code>multipart/form-data</code> and gives access to uploaded files through <code>req.file</code> or
+    <code>req.files</code>.
+</p>
+
+<h2 class="content-sub-heading1">Single file upload</h2>
+<pre><code class="language-javascript">const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+
+app.post('/profile/avatar', upload.single('avatar'), (req, res) =&gt; {
+  res.status(201).json({
+    originalName: req.file.originalname,
+    storedName: req.file.filename,
+    size: req.file.size
+  });
+});</code></pre>
+
+<h2 class="content-sub-heading1">HTML form</h2>
+<pre><code class="language-html">&lt;form action="/profile/avatar" method="post" enctype="multipart/form-data"&gt;
+  &lt;input type="file" name="avatar"&gt;
+  &lt;button type="submit"&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+<h2 class="content-sub-heading1">Validate uploads</h2>
+<pre><code class="language-javascript">const uploadImage = multer({
+  dest: 'uploads/',
+  limits: { fileSize: 2 * 1024 * 1024 },
+  fileFilter(req, file, cb) {
+    if (!file.mimetype.startsWith('image/')) {
+      return cb(new Error('Only images are allowed'));
+    }
+    cb(null, true);
+  }
+});</code></pre>
+
+<p class="paragraph-description">
+    Always validate type and size. For production systems, store files in object storage or a controlled file service
+    instead of trusting user-uploaded names or paths.
+</p>

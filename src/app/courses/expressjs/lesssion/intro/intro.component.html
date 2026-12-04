@@ -1,4 +1,57 @@
-<p>intro works!</p>
+<h1 class="content-heading">Introduction to Express.js</h1>
+<p class="paragraph-description">
+    Express.js is a small, flexible web framework for Node.js. It gives structure to the HTTP server you build with
+    Node by providing routing, middleware, request helpers, response helpers, static file serving, template rendering,
+    and error handling. Express does not force a strict project structure, so it is useful for simple APIs, production
+    web applications, server-side rendered pages, and backend services.
+</p>
+
+<h2 class="content-sub-heading1">Why Express is used</h2>
+<div class="bullet-1">
+    <ul class="dot-li">
+        <li><p>It removes repetitive low-level HTTP code such as parsing URLs and writing headers manually.</p></li>
+        <li><p>It maps HTTP methods and paths to clean route handlers like <code>app.get('/users')</code>.</p></li>
+        <li><p>It uses middleware so authentication, logging, validation, parsing, and errors stay reusable.</p></li>
+        <li><p>It works well with databases, template engines, REST APIs, GraphQL, WebSockets, and frontend apps.</p></li>
+    </ul>
+</div>
+
+<h2 class="content-sub-heading1">Minimal Express server</h2>
+<pre><code class="language-javascript">const express = require('express');
+
+const app = express();
+const port = 3000;
+
+app.get('/', (req, res) =&gt; {
+  res.send('Hello from Express');
+});
+
+app.listen(port, () =&gt; {
+  console.log(`Server running at http://localhost:${port}`);
+});</code></pre>
+
+<p class="paragraph-description">
+    In this example <code>express()</code> creates the application object, <code>app.get()</code> registers a route,
+    and <code>app.listen()</code> starts the server. When the browser opens <code>/</code>, Express calls the matching
+    handler with a request object and a response object.
+</p>
+
+<h2 class="content-sub-heading1">Typical request flow</h2>
+<pre><code class="language-javascript">Client request
+  -&gt; Express app
+  -&gt; Global middleware
+  -&gt; Route-specific middleware
+  -&gt; Route handler
+  -&gt; Error middleware if something fails
+  -&gt; Response sent to client</code></pre>
+
+<h2 class="content-sub-heading1">Where Express fits</h2>
+<p class="paragraph-description">
+    Express runs on the server. A frontend application sends HTTP requests to Express, Express reads the request,
+    talks to files, services, or databases, and sends back HTML, JSON, redirects, files, or status codes. The framework
+    is intentionally minimal, which means you choose the database driver, validation library, authentication strategy,
+    and project architecture that match your application.
+</p>
 
 
 <!-- the app 

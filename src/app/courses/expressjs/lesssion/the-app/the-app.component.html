@@ -1,1 +1,34 @@
-<p>the-app works!</p>
+<h1 class="content-heading">The <code>app</code> Object</h1>
+<p class="paragraph-description">
+    The <code>app</code> object is the central API you work with in Express. It stores settings, exposes route methods,
+    controls middleware order, and can be passed directly to Node's HTTP server.
+</p>
+
+<h2 class="content-sub-heading1">Route methods</h2>
+<pre><code class="language-javascript">app.get('/users', listUsers);
+app.post('/users', createUser);
+app.put('/users/:id', replaceUser);
+app.patch('/users/:id', updateUser);
+app.delete('/users/:id', deleteUser);</code></pre>
+
+<h2 class="content-sub-heading1">Application settings</h2>
+<pre><code class="language-javascript">app.set('env', process.env.NODE_ENV || 'development');
+app.set('view engine', 'pug');
+app.set('views', './views');
+
+console.log(app.get('view engine'));</code></pre>
+
+<h2 class="content-sub-heading1">Mounting middleware</h2>
+<pre><code class="language-javascript">app.use((req, res, next) =&gt; {
+  req.requestTime = new Date().toISOString();
+  next();
+});
+
+app.get('/time', (req, res) =&gt; {
+  res.json({ requestTime: req.requestTime });
+});</code></pre>
+
+<p class="paragraph-description">
+    Treat <code>app</code> like the composition root of the backend. Put configuration and wiring there, then move
+    feature-specific code into routers, controllers, services, and middleware files.
+</p>
