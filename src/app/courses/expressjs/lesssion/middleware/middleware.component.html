@@ -1,42 +1,42 @@
 <h1 class="content-heading">Middleware in Express</h1>
 <p class="paragraph-description">
-    Middleware functions run during the request-response cycle. They receive <code>req</code>, <code>res</code>, and
-    <code>next</code>. Middleware can log requests, parse bodies, check authentication, validate input, attach data,
-    send a response, or pass control to the next function.
+  Middleware functions run during the request-response cycle. They receive <code>req</code>, <code>res</code>, and
+  <code>next</code>. Middleware can log requests, parse bodies, check authentication, validate input, attach data,
+  send a response, or pass control to the next function.
 </p>
 
 <h2 class="content-sub-heading1">Basic middleware</h2>
-<pre><code class="language-javascript">function requestLogger(req, res, next) {
-  console.log(`${req.method} ${req.originalUrl}`);
+<pre><code class="language-javascript">function requestLogger(req, res, next) {{ '{' }}
+  console.log(`${{ '{' }}req.method{{ '}' }} ${{ '{' }}req.originalUrl{{ '}' }}`);
   next();
-}
+{{ '}' }}
 
 app.use(requestLogger);</code></pre>
 
 <h2 class="content-sub-heading1">Authentication middleware</h2>
-<pre><code class="language-javascript">function requireAuth(req, res, next) {
+<pre><code class="language-javascript">function requireAuth(req, res, next) {{ '{' }}
   const token = req.get('authorization');
 
-  if (!token) {
-    return res.status(401).json({ message: 'Missing token' });
-  }
+  if (!token) {{ '{' }}
+    return res.status(401).json({{ '{' }} message: 'Missing token' {{ '}' }});
+  {{ '}' }}
 
-  req.user = { id: 1, role: 'admin' };
+  req.user = {{ '{' }} id: 1, role: 'admin' {{ '}' }};
   next();
-}
+{{ '}' }}
 
-app.get('/admin', requireAuth, (req, res) =&gt; {
-  res.json({ message: `Welcome user ${req.user.id}` });
-});</code></pre>
+app.get('/admin', requireAuth, (req, res) =&gt; {{ '{' }}
+  res.json({{ '{' }} message: `Welcome user ${{ '{' }}req.user.id{{ '}' }}` {{ '}' }});
+{{ '}' }});</code></pre>
 
 <h2 class="content-sub-heading1">Error middleware</h2>
-<pre><code class="language-javascript">app.use((err, req, res, next) =&gt; {
+<pre><code class="language-javascript">app.use((err, req, res, next) =&gt; {{ '{' }}
   console.error(err);
-  res.status(err.status || 500).json({
+  res.status(err.status || 500).json({{ '{' }}
     message: err.message || 'Internal server error'
-  });
-});</code></pre>
+  {{ '}' }});
+{{ '}' }});</code></pre>
 
 <p class="paragraph-description">
-    Error middleware has four parameters. Express recognizes it because of the <code>err</code> argument at the start.
+  Error middleware has four parameters. Express recognizes it because of the <code>err</code> argument at the start.
 </p>

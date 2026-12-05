@@ -1,21 +1,21 @@
 <h1 class="content-heading">The Router in Detail</h1>
 <p class="paragraph-description">
-    Routers are more than route lists. They can use middleware, read parameters, nest smaller routers, and isolate error
-    handling for a feature area. This makes them one of the best tools for keeping Express code maintainable.
+  Routers are more than route lists. They can use middleware, read parameters, nest smaller routers, and isolate error
+  handling for a feature area. This makes them one of the best tools for keeping Express code maintainable.
 </p>
 
 <h2 class="content-sub-heading1">Parameter middleware</h2>
 <pre><code class="language-javascript">const router = require('express').Router();
 
-router.param('userId', (req, res, next, userId) =&gt; {
-  const user = { id: userId, name: 'Demo User' };
+router.param('userId', (req, res, next, userId) =&gt; &#123;
+  const user = &#123; id: userId, name: 'Demo User' &#125;;
   req.user = user;
   next();
-});
+&#125;);
 
-router.get('/:userId', (req, res) =&gt; {
+router.get('/:userId', (req, res) =&gt; &#123;
   res.json(req.user);
-});</code></pre>
+&#125;);</code></pre>
 
 <h2 class="content-sub-heading1">Nested routers</h2>
 <pre><code class="language-javascript">const reviewRouter = require('./review.routes');
@@ -23,13 +23,13 @@ router.get('/:userId', (req, res) =&gt; {
 router.use('/:productId/reviews', reviewRouter);</code></pre>
 
 <p class="paragraph-description">
-    For nested routers that need parent parameters, create the child router with
-    <code>express.Router({ mergeParams: true })</code>.
+  For nested routers that need parent parameters, create the child router with
+  <code>express.Router(&#123; mergeParams: true &#125;)</code>.
 </p>
 
 <h2 class="content-sub-heading1">Router with authentication</h2>
 <pre><code class="language-javascript">router.use(requireAuth);
 
-router.get('/me', (req, res) =&gt; {
+router.get('/me', (req, res) =&gt; &#123;
   res.json(req.user);
-});</code></pre>
+&#125;);</code></pre>

@@ -1,37 +1,37 @@
 <h1 class="content-heading">The <code>req</code> Object in Detail</h1>
 <p class="paragraph-description">
-    Express extends Node's native request object with helpful properties and methods. Good request handling means reading
-    only trusted fields, validating user input, and keeping route handlers easy to understand.
+  Express extends Node's native request object with helpful properties and methods. Good request handling means reading
+  only trusted fields, validating user input, and keeping route handlers easy to understand.
 </p>
 
 <h2 class="content-sub-heading1">Reading params, query, and body</h2>
-<pre><code class="language-javascript">app.patch('/api/users/:id', express.json(), (req, res) =&gt; {
+<pre><code class="language-javascript">app.patch('/api/users/:id', express.json(), (req, res) =&gt; &#123;
   const userId = Number(req.params.id);
   const includeProfile = req.query.include === 'profile';
-  const { name } = req.body;
+  const &#123; name &#125; = req.body;
 
-  if (!Number.isInteger(userId)) {
-    return res.status(400).json({ message: 'Invalid user id' });
-  }
+  if (!Number.isInteger(userId)) &#123;
+    return res.status(400).json(&#123; message: 'Invalid user id' &#125;);
+  &#125;
 
-  res.json({ userId, includeProfile, name });
-});</code></pre>
+  res.json(&#123; userId, includeProfile, name &#125;);
+&#125;);</code></pre>
 
 <h2 class="content-sub-heading1">Useful request helpers</h2>
 <div class="bullet-1">
-    <ul class="dot-li">
-        <li><p><code>req.get(name)</code> reads a header case-insensitively.</p></li>
-        <li><p><code>req.is(type)</code> checks the request content type.</p></li>
-        <li><p><code>req.accepts(types)</code> checks what response formats the client accepts.</p></li>
-        <li><p><code>req.originalUrl</code> keeps the original URL even inside mounted routers.</p></li>
-    </ul>
+  <ul class="dot-li">
+    <li><p><code>req.get(name)</code> reads a header case-insensitively.</p></li>
+    <li><p><code>req.is(type)</code> checks the request content type.</p></li>
+    <li><p><code>req.accepts(types)</code> checks what response formats the client accepts.</p></li>
+    <li><p><code>req.originalUrl</code> keeps the original URL even inside mounted routers.</p></li>
+  </ul>
 </div>
 
 <h2 class="content-sub-heading1">Content negotiation example</h2>
-<pre><code class="language-javascript">app.get('/report', (req, res) =&gt; {
-  if (req.accepts('json')) {
-    return res.json({ title: 'Monthly report' });
-  }
+<pre><code class="language-javascript">app.get('/report', (req, res) =&gt; &#123;
+  if (req.accepts('json')) &#123;
+    return res.json(&#123; title: 'Monthly report' &#125;);
+  &#125;
 
   res.type('text').send('Monthly report');
-});</code></pre>
+&#125;);</code></pre>

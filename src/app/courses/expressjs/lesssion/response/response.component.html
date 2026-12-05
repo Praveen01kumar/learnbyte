@@ -1,37 +1,37 @@
 <h1 class="content-heading">Express Response</h1>
 <p class="paragraph-description">
-    The response object, usually named <code>res</code>, is used to send data back to the client. A route should send
-    one response for each request. Express provides convenient helpers for status codes, JSON, files, redirects,
-    downloads, cookies, and rendered templates.
+  The response object, usually named <code>res</code>, is used to send data back to the client. A route should send
+  one response for each request. Express provides convenient helpers for status codes, JSON, files, redirects,
+  downloads, cookies, and rendered templates.
 </p>
 
 <h2 class="content-sub-heading1">Common response methods</h2>
-<pre><code class="language-javascript">app.get('/api/profile', (req, res) =&gt; {
-  res.status(200).json({
+<pre><code class="language-javascript">app.get('/api/profile', (req, res) =&gt; &#123;
+  res.status(200).json(&#123;
     id: 1,
     name: 'Asha',
     role: 'admin'
-  });
-});</code></pre>
+  &#125;);
+&#125;);</code></pre>
 
 <h2 class="content-sub-heading1">Send different response types</h2>
-<pre><code class="language-javascript">app.get('/html', (req, res) =&gt; {
+<pre><code class="language-javascript">app.get('/html', (req, res) =&gt; &#123;
   res.type('html').send('&lt;h1&gt;Hello&lt;/h1&gt;');
-});
+&#125;);
 
-app.get('/redirect', (req, res) =&gt; {
+app.get('/redirect', (req, res) =&gt; &#123;
   res.redirect('/login');
-});
+&#125;);
 
-app.get('/download', (req, res) =&gt; {
+app.get('/download', (req, res) =&gt; &#123;
   res.download('./files/report.pdf');
-});</code></pre>
+&#125;);</code></pre>
 
 <h2 class="content-sub-heading1">Best practices</h2>
 <div class="bullet-1">
-    <ul class="dot-li">
-        <li><p>Return after sending an early response to avoid continuing handler logic.</p></li>
-        <li><p>Use accurate status codes such as <code>201</code>, <code>400</code>, <code>401</code>, and <code>404</code>.</p></li>
-        <li><p>Prefer <code>res.json()</code> for APIs because it sets the content type automatically.</p></li>
-    </ul>
+  <ul class="dot-li">
+    <li><p>Return after sending an early response to avoid continuing handler logic.</p></li>
+    <li><p>Use accurate status codes such as <code>201</code>, <code>400</code>, <code>401</code>, and <code>404</code>.</p></li>
+    <li><p>Prefer <code>res.json()</code> for APIs because it sets the content type automatically.</p></li>
+  </ul>
 </div>

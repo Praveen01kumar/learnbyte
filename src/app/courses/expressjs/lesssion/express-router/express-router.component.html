@@ -1,20 +1,20 @@
 <h1 class="content-heading">express.Router()</h1>
 <p class="paragraph-description">
-    <code>express.Router()</code> creates a modular route handler. A router behaves like a small Express app: it can
-    have middleware, routes, route parameters, and error handlers. Routers keep large applications organized by feature.
+  <code>express.Router()</code> creates a modular route handler. A router behaves like a small Express app: it can
+  have middleware, routes, route parameters, and error handlers. Routers keep large applications organized by feature.
 </p>
 
 <h2 class="content-sub-heading1">Create a router</h2>
 <pre><code class="language-javascript">const express = require('express');
 const router = express.Router();
 
-router.get('/', (req, res) =&gt; {
-  res.json([{ id: 1, title: 'Learn Express' }]);
-});
+router.get('/', (req, res) =&gt; {{ '{' }}
+  res.json([{{ '{' }} id: 1, title: 'Learn Express' {{ '}' }}]);
+{{ '}' }});
 
-router.post('/', (req, res) =&gt; {
-  res.status(201).json({ id: 2, ...req.body });
-});
+router.post('/', (req, res) =&gt; {{ '{' }}
+  res.status(201).json({{ '{' }} id: 2, ...req.body {{ '}' }});
+{{ '}' }});
 
 module.exports = router;</code></pre>
 
@@ -24,12 +24,12 @@ module.exports = router;</code></pre>
 app.use('/api/courses', courseRoutes);</code></pre>
 
 <p class="paragraph-description">
-    If the router defines <code>GET /</code>, mounting it at <code>/api/courses</code> makes the full endpoint
-    <code>GET /api/courses</code>. This lets route files stay focused on their own feature path.
+  If the router defines <code>GET /</code>, mounting it at <code>/api/courses</code> makes the full endpoint
+  <code>GET /api/courses</code>. This lets route files stay focused on their own feature path.
 </p>
 
 <h2 class="content-sub-heading1">Router-level middleware</h2>
-<pre><code class="language-javascript">router.use((req, res, next) =&gt; {
-  console.log(`Course route: ${req.method} ${req.originalUrl}`);
+<pre><code class="language-javascript">router.use((req, res, next) =&gt; {{ '{' }}
+  console.log(`Course route: ${{ '{' }}req.method{{ '}' }} ${{ '{' }}req.originalUrl{{ '}' }}`);
   next();
-});</code></pre>
+{{ '}' }});</code></pre>

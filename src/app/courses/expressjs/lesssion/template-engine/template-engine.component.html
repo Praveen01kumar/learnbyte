@@ -1,8 +1,8 @@
 <h1 class="content-heading">Template Engines in Express</h1>
 <p class="paragraph-description">
-    Template engines let Express render HTML on the server using dynamic data. Popular engines include EJS, Pug, and
-    Handlebars. Server-side rendering is useful for dashboards, admin panels, blogs, forms, emails, and pages that
-    should be ready as HTML when they reach the browser.
+  Template engines let Express render HTML on the server using dynamic data. Popular engines include EJS, Pug, and
+  Handlebars. Server-side rendering is useful for dashboards, admin panels, blogs, forms, emails, and pages that
+  should be ready as HTML when they reach the browser.
 </p>
 
 <h2 class="content-sub-heading1">Configure EJS</h2>
@@ -14,12 +14,12 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));</code></pre>
 
 <h2 class="content-sub-heading1">Render a view</h2>
-<pre><code class="language-javascript">app.get('/profile', (req, res) =&gt; {
-  res.render('profile', {
+<pre><code class="language-javascript">app.get('/profile', (req, res) =&gt; &#123;
+  res.render('profile', &#123;
     title: 'User Profile',
-    user: { name: 'Asha', role: 'Developer' }
-  });
-});</code></pre>
+    user: &#123; name: 'Asha', role: 'Developer' &#125;
+  &#125;);
+&#125;);</code></pre>
 
 <h2 class="content-sub-heading1">EJS template example</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
@@ -34,5 +34,5 @@ app.set('views', path.join(__dirname, 'views'));</code></pre>
 &lt;/html&gt;</code></pre>
 
 <p class="paragraph-description">
-    Use escaped output by default when rendering user data. This helps prevent accidental HTML injection in pages.
+  Use escaped output by default when rendering user data. This helps prevent accidental HTML injection in pages.
 </p>

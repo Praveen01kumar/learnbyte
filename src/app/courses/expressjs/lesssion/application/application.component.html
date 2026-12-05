@@ -1,18 +1,18 @@
 <h1 class="content-heading">Express Application</h1>
 <p class="paragraph-description">
-    An Express application is the top-level object that coordinates configuration, middleware, routing, rendering, and
-    error handling. It represents your server behavior before the server is attached to a port.
+  An Express application is the top-level object that coordinates configuration, middleware, routing, rendering, and
+  error handling. It represents your server behavior before the server is attached to a port.
 </p>
 
 <h2 class="content-sub-heading1">Application responsibilities</h2>
 <div class="bullet-1">
-    <ul class="dot-li">
-        <li><p>Configure global behavior with <code>app.set()</code> and <code>app.disable()</code>.</p></li>
-        <li><p>Register middleware with <code>app.use()</code>.</p></li>
-        <li><p>Define routes with <code>app.get()</code>, <code>app.post()</code>, and other HTTP methods.</p></li>
-        <li><p>Mount routers to split the app into modules.</p></li>
-        <li><p>Provide centralized error handling.</p></li>
-    </ul>
+  <ul class="dot-li">
+    <li><p>Configure global behavior with <code>app.set()</code> and <code>app.disable()</code>.</p></li>
+    <li><p>Register middleware with <code>app.use()</code>.</p></li>
+    <li><p>Define routes with <code>app.get()</code>, <code>app.post()</code>, and other HTTP methods.</p></li>
+    <li><p>Mount routers to split the app into modules.</p></li>
+    <li><p>Provide centralized error handling.</p></li>
+  </ul>
 </div>
 
 <h2 class="content-sub-heading1">Complete application example</h2>
@@ -22,24 +22,24 @@ const app = express();
 app.set('case sensitive routing', false);
 app.use(express.json());
 
-app.get('/api/status', (req, res) =&gt; {
-  res.json({
+app.get('/api/status', (req, res) =&gt; {{ '{' }}
+  res.json({{ '{' }}
     app: 'learnbyte-api',
     uptime: process.uptime()
-  });
-});
+  {{ '}' }});
+{{ '}' }});
 
-app.use((req, res) =&gt; {
-  res.status(404).json({ message: 'Route not found' });
-});
+app.use((req, res) =&gt; {{ '{' }}
+  res.status(404).json({{ '{' }} message: 'Route not found' {{ '}' }});
+{{ '}' }});
 
-app.use((err, req, res, next) =&gt; {
-  res.status(500).json({ message: err.message });
-});
+app.use((err, req, res, next) =&gt; {{ '{' }}
+  res.status(500).json({{ '{' }} message: err.message {{ '}' }});
+{{ '}' }});
 
 module.exports = app;</code></pre>
 
 <p class="paragraph-description">
-    The order matters. Middleware and routes run from top to bottom. A 404 handler should appear after routes, and error
-    middleware should appear after normal middleware.
+  The order matters. Middleware and routes run from top to bottom. A 404 handler should appear after routes, and error
+  middleware should appear after normal middleware.
 </p>

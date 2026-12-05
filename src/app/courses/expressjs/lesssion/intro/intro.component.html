@@ -1,19 +1,19 @@
 <h1 class="content-heading">Introduction to Express.js</h1>
 <p class="paragraph-description">
-    Express.js is a small, flexible web framework for Node.js. It gives structure to the HTTP server you build with
-    Node by providing routing, middleware, request helpers, response helpers, static file serving, template rendering,
-    and error handling. Express does not force a strict project structure, so it is useful for simple APIs, production
-    web applications, server-side rendered pages, and backend services.
+  Express.js is a small, flexible web framework for Node.js. It gives structure to the HTTP server you build with
+  Node by providing routing, middleware, request helpers, response helpers, static file serving, template rendering,
+  and error handling. Express does not force a strict project structure, so it is useful for simple APIs, production
+  web applications, server-side rendered pages, and backend services.
 </p>
 
 <h2 class="content-sub-heading1">Why Express is used</h2>
 <div class="bullet-1">
-    <ul class="dot-li">
-        <li><p>It removes repetitive low-level HTTP code such as parsing URLs and writing headers manually.</p></li>
-        <li><p>It maps HTTP methods and paths to clean route handlers like <code>app.get('/users')</code>.</p></li>
-        <li><p>It uses middleware so authentication, logging, validation, parsing, and errors stay reusable.</p></li>
-        <li><p>It works well with databases, template engines, REST APIs, GraphQL, WebSockets, and frontend apps.</p></li>
-    </ul>
+  <ul class="dot-li">
+    <li><p>It removes repetitive low-level HTTP code such as parsing URLs and writing headers manually.</p></li>
+    <li><p>It maps HTTP methods and paths to clean route handlers like <code>app.get('/users')</code>.</p></li>
+    <li><p>It uses middleware so authentication, logging, validation, parsing, and errors stay reusable.</p></li>
+    <li><p>It works well with databases, template engines, REST APIs, GraphQL, WebSockets, and frontend apps.</p></li>
+  </ul>
 </div>
 
 <h2 class="content-sub-heading1">Minimal Express server</h2>
@@ -22,22 +22,22 @@
 const app = express();
 const port = 3000;
 
-app.get('/', (req, res) =&gt; {
+app.get('/', (req, res) =&gt; {{ '{' }}
   res.send('Hello from Express');
-});
+{{ '}' }});
 
-app.listen(port, () =&gt; {
-  console.log(`Server running at http://localhost:${port}`);
-});</code></pre>
+app.listen(port, () =&gt; {{ '{' }}
+  console.log(`Server running at http://localhost:${{ '{' }}port{{ '}' }}`);
+{{ '}' }});</code></pre>
 
 <p class="paragraph-description">
-    In this example <code>express()</code> creates the application object, <code>app.get()</code> registers a route,
-    and <code>app.listen()</code> starts the server. When the browser opens <code>/</code>, Express calls the matching
-    handler with a request object and a response object.
+  In this example <code>express()</code> creates the application object, <code>app.get()</code> registers a route,
+  and <code>app.listen()</code> starts the server. When the browser opens <code>/</code>, Express calls the matching
+  handler with a request object and a response object.
 </p>
 
 <h2 class="content-sub-heading1">Typical request flow</h2>
-<pre><code class="language-javascript">Client request
+<pre><code class="language-text">Client request
   -&gt; Express app
   -&gt; Global middleware
   -&gt; Route-specific middleware
@@ -47,99 +47,104 @@ app.listen(port, () =&gt; {
 
 <h2 class="content-sub-heading1">Where Express fits</h2>
 <p class="paragraph-description">
-    Express runs on the server. A frontend application sends HTTP requests to Express, Express reads the request,
-    talks to files, services, or databases, and sends back HTML, JSON, redirects, files, or status codes. The framework
-    is intentionally minimal, which means you choose the database driver, validation library, authentication strategy,
-    and project architecture that match your application.
+  Express runs on the server. A frontend application sends HTTP requests to Express, Express reads the request,
+  talks to files, services, or databases, and sends back HTML, JSON, redirects, files, or status codes. The framework
+  is intentionally minimal, which means you choose the database driver, validation library, authentication strategy,
+  and project architecture that match your application.
 </p>
 
+<h2 class="content-sub-heading1">The app object</h2>
 
-<!-- the app 
-app.locals
-app.mountpath
-app.router
-app.all()
-app.delete()
-app.disable()
-app.disabled()
-app.enable()
-app.enabled()
-app.engine()
-app.get()
-app.get()
-app.listen()
-app.METHOD()
-app.param()
-app.path()
-app.post()
-app.put()
-app.render()
-app.route()
-app.set()
-app.use() -->
+<div class="bullet-1">
+  <ul class="dot-li">
+    <li><p><code>app.locals</code> – Stores application-level local variables.</p></li>
+    <li><p><code>app.mountpath</code> – Returns the mount path of a mounted application.</p></li>
+    <li><p><code>app.router</code> – Provides access to the application's router in Express 5.</p></li>
+    <li><p><code>app.all()</code> – Handles all HTTP methods for a specific path.</p></li>
+    <li><p><code>app.delete()</code> – Registers a DELETE route.</p></li>
+    <li><p><code>app.disable()</code> / <code>app.enable()</code> – Disables or enables an application setting.</p></li>
+    <li><p><code>app.disabled()</code> / <code>app.enabled()</code> – Checks whether a setting is disabled or enabled.</p></li>
+    <li><p><code>app.engine()</code> – Registers a template engine.</p></li>
+    <li><p><code>app.get()</code> – Registers a GET route or retrieves an application setting.</p></li>
+    <li><p><code>app.listen()</code> – Starts the HTTP server.</p></li>
+    <li><p><code>app.METHOD()</code> – Registers a route for a specific HTTP method.</p></li>
+    <li><p><code>app.param()</code> – Registers parameter middleware.</p></li>
+    <li><p><code>app.path()</code> – Returns the application's canonical path.</p></li>
+    <li><p><code>app.post()</code>, <code>app.put()</code> – Registers POST and PUT routes.</p></li>
+    <li><p><code>app.render()</code> – Renders a view using the configured template engine.</p></li>
+    <li><p><code>app.route()</code> – Creates chainable route handlers.</p></li>
+    <li><p><code>app.set()</code> – Sets an application setting.</p></li>
+    <li><p><code>app.use()</code> – Mounts middleware or routers.</p></li>
+  </ul>
+</div>
 
+<h2 class="content-sub-heading1">The request object</h2>
 
-<!-- the request 
-req.app
-req.baseUrl
-req.body
-req.cookies
-req.fresh
-req.host
-req.hostname
-req.ip
-req.ips
-req.method
-req.originalUrl
-req.params
-req.path
-req.protocol
-req.query
-req.res
-req.route
-req.secure
-req.signedCookies
-req.stale
-req.subdomains
-req.xhr
-req.accepts()
-req.acceptsCharsets()
-req.acceptsEncodings()
-req.acceptsLanguages()
-req.get()
-req.is()
-req.range() -->
+<div class="bullet-1">
+  <ul class="dot-li">
+    <li><p><code>req.app</code> – References the Express application.</p></li>
+    <li><p><code>req.baseUrl</code> – Returns the URL path on which a router was mounted.</p></li>
+    <li><p><code>req.body</code> – Contains parsed request body data.</p></li>
+    <li><p><code>req.cookies</code> – Contains parsed cookies when cookie-parser is configured.</p></li>
+    <li><p><code>req.fresh</code> / <code>req.stale</code> – Indicates whether the request is fresh or stale.</p></li>
+    <li><p><code>req.host</code> / <code>req.hostname</code> – Returns host information.</p></li>
+    <li><p><code>req.ip</code> / <code>req.ips</code> – Provides client IP information.</p></li>
+    <li><p><code>req.method</code> – Returns the HTTP method.</p></li>
+    <li><p><code>req.originalUrl</code> – Returns the original request URL.</p></li>
+    <li><p><code>req.params</code> – Contains route parameters.</p></li>
+    <li><p><code>req.path</code> – Returns the URL path.</p></li>
+    <li><p><code>req.protocol</code> / <code>req.secure</code> – Provides protocol information.</p></li>
+    <li><p><code>req.query</code> – Contains query string parameters.</p></li>
+    <li><p><code>req.res</code> – References the associated response object.</p></li>
+    <li><p><code>req.route</code> – Provides the matched route information.</p></li>
+    <li><p><code>req.signedCookies</code> – Contains verified signed cookies.</p></li>
+    <li><p><code>req.subdomains</code> – Returns subdomain components.</p></li>
+    <li><p><code>req.xhr</code> – Indicates whether the request is an XMLHttpRequest.</p></li>
+    <li><p><code>req.accepts()</code> – Checks accepted response content types.</p></li>
+    <li><p><code>req.acceptsCharsets()</code>, <code>req.acceptsEncodings()</code>, <code>req.acceptsLanguages()</code> – Check accepted character sets, encodings, and languages.</p></li>
+    <li><p><code>req.get()</code> – Reads an HTTP header.</p></li>
+    <li><p><code>req.is()</code> – Checks the request content type.</p></li>
+    <li><p><code>req.range()</code> – Parses HTTP range headers.</p></li>
+  </ul>
+</div>
 
-<!-- the responce 
-res.app
-res.headersSent
-res.locals
-res.append()
-res.attachment()
-res.cookie()
-res.clearCookie()
-res.download()
-res.end()
-res.format()
-res.get()
-res.json()
-res.jsonp()
-res.links()
-res.location()
-res.redirect()
-res.render()
-res.send()
-res.sendFile()
-res.sendStatus()
-res.set()
-res.status()
-res.type()
-res.vary() -->
+<h2 class="content-sub-heading1">The response object</h2>
 
-<!-- 
-the router 
-router.all()
-router.METHOD()
-router.param()
-router.route()
-router.use() -->
+<div class="bullet-1">
+  <ul class="dot-li">
+    <li><p><code>res.app</code> – References the Express application.</p></li>
+    <li><p><code>res.headersSent</code> – Indicates whether response headers have been sent.</p></li>
+    <li><p><code>res.locals</code> – Stores response-specific local variables.</p></li>
+    <li><p><code>res.append()</code> – Appends a response header.</p></li>
+    <li><p><code>res.attachment()</code> – Sets the Content-Disposition header.</p></li>
+    <li><p><code>res.cookie()</code> / <code>res.clearCookie()</code> – Sets or clears cookies.</p></li>
+    <li><p><code>res.download()</code> – Sends a file as a download.</p></li>
+    <li><p><code>res.end()</code> – Ends the response process.</p></li>
+    <li><p><code>res.format()</code> – Performs content negotiation.</p></li>
+    <li><p><code>res.get()</code> – Reads a response header.</p></li>
+    <li><p><code>res.json()</code> / <code>res.jsonp()</code> – Sends JSON or JSONP responses.</p></li>
+    <li><p><code>res.links()</code> – Sets the Link response header.</p></li>
+    <li><p><code>res.location()</code> – Sets the Location response header.</p></li>
+    <li><p><code>res.redirect()</code> – Redirects the client.</p></li>
+    <li><p><code>res.render()</code> – Renders a template.</p></li>
+    <li><p><code>res.send()</code> – Sends a response body.</p></li>
+    <li><p><code>res.sendFile()</code> – Sends a file.</p></li>
+    <li><p><code>res.sendStatus()</code> – Sends an HTTP status code with its status message.</p></li>
+    <li><p><code>res.set()</code> – Sets response headers.</p></li>
+    <li><p><code>res.status()</code> – Sets the HTTP status code.</p></li>
+    <li><p><code>res.type()</code> – Sets the Content-Type header.</p></li>
+    <li><p><code>res.vary()</code> – Adds a header to the Vary response header.</p></li>
+  </ul>
+</div>
+
+<h2 class="content-sub-heading1">The router object</h2>
+
+<div class="bullet-1">
+  <ul class="dot-li">
+    <li><p><code>router.all()</code> – Handles all HTTP methods for a route.</p></li>
+    <li><p><code>router.METHOD()</code> – Registers a route for a specific HTTP method.</p></li>
+    <li><p><code>router.param()</code> – Registers parameter middleware.</p></li>
+    <li><p><code>router.route()</code> – Creates chainable route handlers.</p></li>
+    <li><p><code>router.use()</code> – Mounts middleware or nested routers.</p></li>
+  </ul>
+</div>

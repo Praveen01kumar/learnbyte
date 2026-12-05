@@ -1,19 +1,19 @@
 <h1 class="content-heading">Express.js Architecture</h1>
 <p class="paragraph-description">
-    Express applications are built around a pipeline. A request enters the app, moves through middleware functions, and
-    eventually reaches a route handler that sends a response. This pipeline style is the most important architectural
-    idea in Express because it keeps cross-cutting behavior separate from business logic.
+  Express applications are built around a pipeline. A request enters the app, moves through middleware functions, and
+  eventually reaches a route handler that sends a response. This pipeline style is the most important architectural
+  idea in Express because it keeps cross-cutting behavior separate from business logic.
 </p>
 
 <h2 class="content-sub-heading1">Main building blocks</h2>
 <div class="bullet-1">
-    <ul class="dot-li">
-        <li><p><strong>Application:</strong> the central object created by <code>express()</code>.</p></li>
-        <li><p><strong>Router:</strong> a mini app used to group related routes.</p></li>
-        <li><p><strong>Middleware:</strong> functions that can read, change, stop, or continue a request.</p></li>
-        <li><p><strong>Request:</strong> data received from the client, including params, query, body, and headers.</p></li>
-        <li><p><strong>Response:</strong> helpers used to send JSON, HTML, files, redirects, or status codes.</p></li>
-    </ul>
+  <ul class="dot-li">
+    <li><p><strong>Application:</strong> the central object created by <code>express()</code>.</p></li>
+    <li><p><strong>Router:</strong> a mini app used to group related routes.</p></li>
+    <li><p><strong>Middleware:</strong> functions that can read, change, stop, or continue a request.</p></li>
+    <li><p><strong>Request:</strong> data received from the client, including params, query, body, and headers.</p></li>
+    <li><p><strong>Response:</strong> helpers used to send JSON, HTML, files, redirects, or status codes.</p></li>
+  </ul>
 </div>
 
 <h2 class="content-sub-heading1">Layered folder structure</h2>
@@ -40,9 +40,9 @@ const app = express();
 app.use(express.json());
 app.use('/api/users', userRoutes);
 
-app.use((err, req, res, next) =&gt; {
-  res.status(err.status || 500).json({ message: err.message });
-});
+app.use((err, req, res, next) =&gt; {{ '{' }}
+  res.status(err.status || 500).json({{ '{' }} message: err.message {{ '}' }});
+{{ '}' }});
 
 module.exports = app;</code></pre>
 
@@ -56,6 +56,6 @@ router.post('/', userController.createUser);
 module.exports = router;</code></pre>
 
 <p class="paragraph-description">
-    Routes should describe HTTP endpoints, controllers should translate HTTP input into service calls, and services
-    should hold business logic. This separation makes a project easier to test and easier to grow.
+  Routes should describe HTTP endpoints, controllers should translate HTTP input into service calls, and services
+  should hold business logic. This separation makes a project easier to test and easier to grow.
 </p>
