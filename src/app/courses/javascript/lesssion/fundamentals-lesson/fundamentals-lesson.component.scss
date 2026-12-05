@@ -1,0 +1,44 @@
+.lesson {
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+.lesson-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid #d8d8df;
+  padding-bottom: 20px;
+}
+
+.lesson-subtitle {
+  font-size: 1.15rem;
+}
+
+.lesson-section {
+  margin: 28px 0;
+}
+
+.lesson-section h2 {
+  margin-bottom: 12px;
+}
+
+.lesson-diagram,
+.lesson-note,
+.lesson-output {
+  border-radius: 6px;
+  padding: 14px 18px;
+  background: rgba(127, 127, 127, 0.1);
+  overflow-x: auto;
+}
+
+.lesson-note {
+  border-left: 4px solid #7f56d9;
+}
+
+.lesson-practice summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.lesson-summary li {
+  margin-bottom: 8px;
+}

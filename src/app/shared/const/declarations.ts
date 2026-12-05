@@ -223,6 +223,7 @@ import { ClassInheritanceComponent } from "src/app/courses/javascript/lesssion/c
 import { ClassesComponent } from "src/app/courses/javascript/lesssion/classes/classes.component";
 import { CodeEditorsComponent } from "src/app/courses/javascript/lesssion/code-editors/code-editors.component";
 import { CodeQualityComponent } from "src/app/courses/javascript/lesssion/code-quality/code-quality.component";
+import { CodeQualityTopicComponent } from "src/app/courses/javascript/lesssion/code-quality/code-quality-topic.component";
 import { CodeStructureComponent } from "src/app/courses/javascript/lesssion/code-structure/code-structure.component";
 import { CodingStyleComponent } from "src/app/courses/javascript/lesssion/coding-style/coding-style.component";
 import { CommentsComponent } from "src/app/courses/javascript/lesssion/comments/comments.component";
@@ -231,6 +232,7 @@ import { ConditionalBranchingComponent } from "src/app/courses/javascript/lesssi
 import { ConfigurationComponent } from "src/app/courses/javascript/lesssion/configuration/configuration.component";
 import { ConstructorComponent } from "src/app/courses/javascript/lesssion/constructor/constructor.component";
 import { DataTypesComponent } from "src/app/courses/javascript/lesssion/data-types/data-types.component";
+import { JavaScriptFundamentalsLessonComponent } from "src/app/courses/javascript/lesssion/fundamentals-lesson/fundamentals-lesson.component";
 import { DateAndTimeComponent } from "src/app/courses/javascript/lesssion/date-and-time/date-and-time.component";
 import { DebuggingComponent } from "src/app/courses/javascript/lesssion/debugging/debugging.component";
 import { DecoratorsComponent } from "src/app/courses/javascript/lesssion/decorators/decorators.component";
@@ -872,6 +874,7 @@ const javascriptComponents = [
     CodeEditorsComponent,
     DeveloperConsoleComponent,
     FundamentalsComponent,
+    JavaScriptFundamentalsLessonComponent,
     HelloWorldComponent,
     CodeStructureComponent,
     ModernModeComponent,
@@ -891,6 +894,7 @@ const javascriptComponents = [
     ArrowFunctionsComponent,
     JavaScriptSpecialsComponent,
     CodeQualityComponent,
+    CodeQualityTopicComponent,
     DebuggingComponent,
     CommentsComponent,
     AutomatedComponent,
@@ -1333,4 +1337,4 @@ export {
     nodejsComponents,
     sequelizeComponent,
     typescriptComponents
-} 
+}

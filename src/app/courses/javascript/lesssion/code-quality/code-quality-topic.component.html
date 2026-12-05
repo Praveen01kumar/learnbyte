@@ -1,0 +1,41 @@
+<article class="quality-lesson" *ngIf="topic as currentTopic">
+  <header class="lesson-header">
+    <h1>{{ currentTopic.title }}</h1>
+    <p class="subtitle">{{ currentTopic.subtitle }}</p>
+  </header>
+
+  <section class="lesson-section">
+    <p *ngFor="let paragraph of currentTopic.introduction">{{ paragraph }}</p>
+  </section>
+
+  <section class="lesson-section" *ngFor="let section of currentTopic.sections">
+    <h2 [id]="getSectionId(section.heading)">{{ section.heading }}</h2>
+    <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+    <pre class="diagram" *ngIf="section.diagram"><code>{{ section.diagram }}</code></pre>
+    <prismcode *ngIf="section.code" [code]="section.code" language="javascript"></prismcode>
+    <aside class="note" *ngIf="section.note">{{ section.note }}</aside>
+  </section>
+
+  <section class="lesson-section practice">
+    <h2>Practice challenge</h2>
+    <p>{{ currentTopic.practice }}</p>
+    <details>
+      <summary>Show a worked answer</summary>
+      <p>{{ currentTopic.solution }}</p>
+    </details>
+  </section>
+
+  <section class="lesson-section remember">
+    <h2>What to remember</h2>
+    <ul><li *ngFor="let point of currentTopic.remember">{{ point }}</li></ul>
+  </section>
+
+  <section class="lesson-section interview">
+    <h2>Practice and interview questions</h2>
+    <details *ngFor="let item of currentTopic.questions">
+      <summary>{{ item.question }}</summary>
+      <p>{{ item.answer }}</p>
+      <prismcode *ngIf="item.code" [code]="item.code" language="javascript"></prismcode>
+    </details>
+  </section>
+</article>

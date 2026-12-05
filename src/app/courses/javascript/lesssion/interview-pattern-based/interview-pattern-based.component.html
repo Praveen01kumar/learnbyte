@@ -1,22 +1,21 @@
-<div class="javascript-interviews">
-    <div class="content-list">
-        <div class="questions">
-            <h1>Pattern printing and numbers!</h1>
-        </div>
-        <div class="answers">
-            <ol>
-                <li>
-                    <ul style="margin-left: 16px;">
-                        <li *ngFor="let item of items; trackBy: trackByFn" [id]="item.id">
-                            <b *ngIf="item.title && item.title !== 'Example'">{{item.title}}:</b>
-                            <b *ngIf="!item.title || item.title === 'Example'">Example:</b>
-                            <prismcode [code]="item.code" language="javascript"></prismcode>
-                            <b *ngIf="item.output">Output:</b>
-                            <prismcode *ngIf="item.output" [code]="item.output" language="javascript"></prismcode>
-                        </li>
-                    </ul>
-                </li>
-            </ol>
-        </div>
-    </div>
-</div>
+<main class="javascript-interviews">
+  <header class="interview-header">
+    <h1>Pattern Printing and Number Questions</h1>
+    <p>Study the nested-loop and sequence patterns below. Try to predict the result before opening each answer.</p>
+    <p class="question-count">{{ questions.length }} examples</p>
+  </header>
+
+  <article class="pattern-card" *ngFor="let question of questions; let index = index" [id]="getQuestionId(index)">
+    <h2>Question {{ index + 1 }}: {{ question.title }}</h2>
+    <prismcode [code]="question.code" language="javascript"></prismcode>
+    <details open>
+      <summary>Show answer and explanation</summary>
+      <div class="answer-content">
+        <h3>Output</h3>
+        <pre class="pattern-output"><code>{{ question.answer }}</code></pre>
+        <h3>How it works</h3>
+        <p>{{ question.explanation }}</p>
+      </div>
+    </details>
+  </article>
+</main>

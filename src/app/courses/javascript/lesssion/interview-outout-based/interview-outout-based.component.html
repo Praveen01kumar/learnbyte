@@ -1,26 +1,26 @@
-<div class="javascript-interviews">
-    <h1>Javascript output based questions!</h1>
-    <div *ngFor="let q of questions; let i = index; trackBy: trackById" class="question-container">
-        <div class="questions">
-            <h1>{{i+1}}. {{ q.title }}</h1>
+<main class="javascript-interviews">
+  <header class="interview-header">
+    <h1>JavaScript Output Questions</h1>
+    <p>Predict the output, compare it with the options, then open the explanation to trace the JavaScript rules.</p>
+    <p class="question-count">{{ questions.length }} questions · Beginner to advanced</p>
+  </header>
+
+  <article class="question-card" *ngFor="let item of questions; let index = index">
+    <h2>Question {{ index + 1 }}: What does this code output?</h2>
+    <prismcode [code]="item.formattedCode" language="javascript"></prismcode>
+    <ol class="options" type="A">
+      <li *ngFor="let option of item.options">{{ option }}</li>
+    </ol>
+    <details>
+      <summary>Show answer and detailed explanation</summary>
+      <div class="answer-content">
+        <p class="correct-answer"><strong>Correct output:</strong> <code>{{ item.answer }}</code></p>
+        <div class="explanation">
+          <h3>Why this is the output</h3>
+          <p>{{ item.explanation }}</p>
+          <p>Work through one statement at a time. Track whether JavaScript keeps the original type, converts a value, mutates shared state, or schedules work for later; those distinctions explain many tricky outputs.</p>
         </div>
-        <div class="answers">
-            <prismcode [code]="q.code" language="javascript"></prismcode>
-            <ol>
-                <li *ngFor="let option of q.options; let i = index">{{ option }}</li>
-            </ol>
-            <div class="answer-section">
-                <p><b>Answer: </b>
-                    <button (click)="toggleAnswer(q.id)" class="show-answer-btn">
-                        {{ showAnswers[q.id] ? 'Hide' : 'Show' }}
-                    </button>
-                    <br>
-                    <span *ngIf="showAnswers[q.id]">
-                        <b>Option:</b> {{ q.answer }} : {{ q.options[q.answer - 1] }}<br>
-                        <small *ngIf="q.explanation"><b>Explanation:</b> {{ q.explanation }}</small>
-                    </span>
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
+      </div>
+    </details>
+  </article>
+</main>

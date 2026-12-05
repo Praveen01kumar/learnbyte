@@ -1,4 +1,60 @@
 .javascript-interviews {
+    line-height: 1.65;
+
+    .interview-header {
+        margin-bottom: 28px;
+        border-bottom: 1px solid #dedee5;
+        padding-bottom: 18px;
+    }
+
+    .question-count {
+        font-weight: 600;
+        opacity: 0.75;
+    }
+
+    .pattern-card {
+        margin: 22px 0;
+        padding: 18px;
+        border: 1px solid #e3e1e9;
+        border-radius: 10px;
+        background: rgba(127, 127, 127, 0.035);
+        scroll-margin-top: 70px;
+    }
+
+    .pattern-card h2 {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .pattern-card h3 {
+        margin: 14px 0 6px;
+        font-size: 1rem;
+    }
+
+    details {
+        margin-top: 14px;
+        padding: 12px 16px;
+        border: 1px solid #dedee5;
+        border-radius: 8px;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 700;
+    }
+
+    .pattern-output {
+        padding: 12px 16px;
+        border-radius: 7px;
+        background: rgba(115, 83, 181, 0.08);
+        overflow-x: auto;
+        white-space: pre;
+    }
+
+    .answer-content p {
+        margin-bottom: 0;
+    }
+
     .questions {
         margin-top: 20px;
 

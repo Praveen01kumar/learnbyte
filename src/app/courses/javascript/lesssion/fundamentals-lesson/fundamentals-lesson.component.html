@@ -1,0 +1,44 @@
+<article class="lesson" *ngIf="lesson as currentLesson">
+  <header class="lesson-header">
+    <h1>{{ currentLesson.title }}</h1>
+    <p class="lesson-subtitle">{{ currentLesson.subtitle }}</p>
+  </header>
+
+  <section class="lesson-section">
+    <p *ngFor="let paragraph of currentLesson.introduction">{{ paragraph }}</p>
+  </section>
+
+  <section class="lesson-section" *ngFor="let section of currentLesson.sections">
+    <h2 [id]="getSectionId(section.heading)">{{ section.heading }}</h2>
+    <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+    <pre class="lesson-diagram" *ngIf="section.diagram"><code>{{ section.diagram }}</code></pre>
+    <prismcode *ngIf="section.code" [code]="section.code" language="javascript"></prismcode>
+    <p class="lesson-output" *ngIf="section.output"><strong>Expected result:</strong> {{ section.output }}</p>
+    <aside class="lesson-note" *ngIf="section.note"><strong>Keep in mind:</strong> {{ section.note }}</aside>
+  </section>
+
+  <section class="lesson-section lesson-practice">
+    <h2>Practice: make the idea yours</h2>
+    <p>{{ currentLesson.challenge }}</p>
+    <details>
+      <summary>Open a worked solution</summary>
+      <prismcode [code]="currentLesson.solution" language="javascript"></prismcode>
+    </details>
+  </section>
+
+  <section class="lesson-section lesson-summary">
+    <h2>What to remember</h2>
+    <ul>
+      <li *ngFor="let point of currentLesson.summary">{{ point }}</li>
+    </ul>
+  </section>
+
+  <section class="lesson-section lesson-practice" *ngIf="currentLesson.reviewQuestions?.length">
+    <h2>Practice and interview questions</h2>
+    <details *ngFor="let item of currentLesson.reviewQuestions">
+      <summary>{{ item.question }}</summary>
+      <p>{{ item.answer }}</p>
+      <prismcode *ngIf="item.code" [code]="item.code" language="javascript"></prismcode>
+    </details>
+  </section>
+</article>

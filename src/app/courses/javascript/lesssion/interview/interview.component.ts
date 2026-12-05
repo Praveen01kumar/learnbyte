@@ -2590,20 +2590,6 @@ console.log(output2);
 
 var output_final = square(double(2));
 console.log(output_final);`;
-code358: string = ``;
-code359: string = ``;
-code360: string = ``;
-code361: string = ``;
-code362: string = ``;
-code363: string = ``;
-code364: string = ``;
-code365: string = ``;
-code366: string = ``;
-code367: string = ``;
-code368: string = ``;
-code369: string = ``;
-code370: string = ``;
-code371: string = ``;
 
 
   ngOnDestroy(): void { this.sharedService.rSidebar_Id_Data$.next([]); }

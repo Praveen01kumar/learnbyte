@@ -1,0 +1,51 @@
+.quality-lesson {
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+.lesson-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid #d8d8df;
+  padding-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 1.15rem;
+}
+
+.lesson-section {
+  margin: 28px 0;
+}
+
+.lesson-section h2 {
+  margin-bottom: 12px;
+}
+
+.diagram,
+.note {
+  border-radius: 6px;
+  padding: 14px 18px;
+  background: rgba(127, 127, 127, 0.1);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.note {
+  border-left: 4px solid #7f56d9;
+}
+
+details {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border: 1px solid #dedee5;
+  border-radius: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.remember li {
+  margin-bottom: 8px;
+}

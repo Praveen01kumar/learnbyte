@@ -1,5 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { RsideBar } from '../../interfaces/interfaces';
 
 @Component({
   selector: 'rsidebar',
@@ -8,42 +9,56 @@ import { CommonModule } from '@angular/common';
   templateUrl: './rsidebar.component.html',
   styleUrls: ['./rsidebar.component.scss']
 })
-export class RsidebarComponent implements OnInit {
-  @Input() rsidebarData: any[] = [];
+export class RsidebarComponent implements OnInit, OnChanges {
+  @Input() rsidebarData: RsideBar[] = [];
   current_Id: string = '';
-  constructor() { }
+
   ngOnInit(): void {
-    this.current_Id = this.getFirstSectionId();
+    this.updateActiveSection();
   }
 
-  scroll(id: string, duration: number = 200) {
-    const element = document.querySelector(id);
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['rsidebarData']) {
+      this.updateActiveSection();
+    }
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.updateActiveSection();
+  }
+
+  scroll(id: string, duration: number = 200): void {
+    const element = document.querySelector<HTMLElement>(id);
     this.current_Id = id;
-    if (element) {
-      const startTime = performance.now();
-      const startPosition = window.pageYOffset || document.documentElement.scrollTop;
-      const targetPosition = element.getBoundingClientRect().top + startPosition - 50;
-      const scrollStep = (timestamp: number) => {
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        window.scrollTo(0, startPosition + (targetPosition - startPosition) * progress);
-        if (progress < 1) { window.requestAnimationFrame(scrollStep); }
-      };
-      window.requestAnimationFrame(scrollStep);
+    if (!element) {
+      return;
     }
+
+    const startTime = performance.now();
+    const startPosition = window.pageYOffset || document.documentElement.scrollTop;
+    const targetPosition = element.getBoundingClientRect().top + startPosition - 50;
+    const scrollStep = (timestamp: number): void => {
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      window.scrollTo(0, startPosition + (targetPosition - startPosition) * progress);
+      if (progress < 1) {
+        window.requestAnimationFrame(scrollStep);
+      }
+    };
+    window.requestAnimationFrame(scrollStep);
   }
 
-  getFirstSectionId() {
-    const elementsWithId = document.querySelectorAll('*[id]');
-    let firstSectionId: string = '';
-    for (let i = 0; i < elementsWithId.length; i++) {
-      const element = elementsWithId[i];
-      const elementTop = element.getBoundingClientRect().top;
-      if (elementTop >= 10) { firstSectionId = element?.id; break; }
+  private updateActiveSection(): void {
+    if (!this.rsidebarData.length) {
+      this.current_Id = '';
+      return;
     }
-    return '#'+firstSectionId;
+
+    const activeItem = this.rsidebarData.reduce((active, item) => {
+      const section = document.getElementById(item.id);
+      return section && section.getBoundingClientRect().top <= 120 ? item : active;
+    }, this.rsidebarData[0]);
+    this.current_Id = `#${activeItem.id}`;
   }
-
-
-
 }

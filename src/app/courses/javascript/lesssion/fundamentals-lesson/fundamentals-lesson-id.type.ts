@@ -1,0 +1,15 @@
+export type JavaScriptFundamentalsLessonId =
+  | 'dataTypes'
+  | 'interaction'
+  | 'typeConversions'
+  | 'operators'
+  | 'comparisons'
+  | 'conditionals'
+  | 'logical'
+  | 'nullish'
+  | 'loops'
+  | 'switch'
+  | 'functions'
+  | 'expressions'
+  | 'arrowFunctions'
+  | 'specialValues';

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, Input, OnChanges, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 
 import 'prismjs';
 import 'prismjs/plugins/toolbar/prism-toolbar';
@@ -21,20 +21,22 @@ declare const Prism: any;
   imports: [CommonModule],
 })
 export class PrismcodeComponent implements AfterViewInit, OnChanges {
-  @ViewChild('codeEle') codeEle!: ElementRef;
+  @ViewChild('codeEle') codeEle!: ElementRef<HTMLElement>;
   @Input() code?: string;
   @Input() language?: string;
 
-  constructor() { }
+  get highlightedCode(): string {
+    return this.code?.replace(/^\r?\n/, '') ?? '';
+  }
 
   ngAfterViewInit() {
     Prism.highlightElement(this.codeEle.nativeElement);
   }
 
-  ngOnChanges(changes: any): void {
-    if (changes?.code) {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes?.['code']) {
       if (this.codeEle?.nativeElement) {
-        this.codeEle.nativeElement.textContent = this.code;
+        this.codeEle.nativeElement.textContent = this.highlightedCode;
         Prism.highlightElement(this.codeEle.nativeElement);
       }
     }

@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from '../header/header.component';
-import { FooterComponent } from '../footer/footer.component';
 import { LsidebarComponent } from '../lsidebar/lsidebar.component';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -17,7 +16,6 @@ import { SharedService } from '../../service/shared-service';
   imports: [
     CommonModule,
     HeaderComponent,
-    FooterComponent,
     LsidebarComponent,
     RouterModule,
     MatIconModule,

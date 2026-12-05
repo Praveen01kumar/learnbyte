@@ -1,1 +1,31 @@
-<p>code-quality works!</p>
+<section class="quality-index">
+  <header class="quality-header">
+    <h1>Code Quality</h1>
+    <p class="lead">Code quality is how easy it is to understand, trust, debug, and safely change a program.</p>
+  </header>
+
+  <section>
+    <h2>Why does code quality matter?</h2>
+    <p>A program can produce the right result today and still be difficult to maintain tomorrow. Unclear names hide intent, missing tests let regressions slip in, and tricky expressions slow down reviews. These problems become more costly as a project grows or more people work on it.</p>
+    <p>Good code quality does not mean writing the most code or following every style preference. It means making the important behavior clear, checking assumptions, and giving the next person enough evidence to change the program with confidence. That next person may be a teammate, or you returning to this code months later.</p>
+  </section>
+
+  <section>
+    <h2>What you will learn</h2>
+    <p>This section follows the lifecycle of a change. First, learn to investigate a bug. Then practice explaining intent, checking behavior automatically, and using consistent conventions. Finally, recognize code that is needlessly clever and understand how modern JavaScript can support older runtime environments.</p>
+    <ol>
+      <li><strong>Observe:</strong> reproduce a failure and use browser tools to find its cause.</li>
+      <li><strong>Explain:</strong> write comments that preserve decisions and useful context.</li>
+      <li><strong>Check:</strong> turn expected behavior into automated tests.</li>
+      <li><strong>Communicate:</strong> follow consistent coding style so changes are easier to review.</li>
+      <li><strong>Simplify:</strong> replace clever shortcuts with code that makes its intent visible.</li>
+      <li><strong>Support:</strong> use transpilation, polyfills, or fallbacks when target environments need them.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>A small example</h2>
+    <p>Suppose a checkout sometimes calculates the wrong total. A careful workflow reproduces the sequence, inspects the values and request timing in the browser debugger, and fixes the underlying state issue. A focused test preserves the corrected behavior. Clear names and a short note explain any non-obvious business rule. The result is not just a working fix; it is a fix the team can understand and verify later.</p>
+    <pre class="workflow"><code>Reproduce → Inspect → Fix → Test → Review</code></pre>
+  </section>
+</section>

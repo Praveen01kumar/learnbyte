@@ -1,0 +1,55 @@
+.quality-index {
+  max-width: 900px;
+  line-height: 1.7;
+}
+
+.quality-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid #d8d8df;
+  padding-bottom: 20px;
+}
+
+.lead {
+  font-size: 1.2rem;
+}
+
+.quality-index section {
+  margin: 30px 0;
+}
+
+.workflow {
+  padding: 16px 20px;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.1);
+  overflow-x: auto;
+}
+
+.quality-index ul {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-links a {
+  display: grid;
+  gap: 3px;
+  padding: 12px 16px;
+  border: 1px solid #dedee5;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.lesson-links a:hover,
+.lesson-links a:focus-visible {
+  border-color: #7353b5;
+}
+
+.lesson-links span {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.lesson-links a strong {
+  font-weight: 600;
+}

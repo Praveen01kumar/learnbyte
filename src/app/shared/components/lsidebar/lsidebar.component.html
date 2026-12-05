@@ -1,21 +1,20 @@
-<div class="lsidebar">
+<div class="lsidebar" *ngIf="lsidebarData as course">
     <div class="sidedata">
         <mat-accordion>
-            <mat-expansion-panel *ngFor="let sbItem of lsidebarData?.list;"
-                [expanded]="currentRoute === (lsidebarData?.route+'/v1/'+sbItem?.href)">
-                <mat-expansion-panel-header [ngStyle]="{'border-color':sbItem?.color}"
-                    (click)="gotoRout(lsidebarData?.route+'/v1/'+sbItem?.href)"
-                    [ngClass]="currentRoute1 === ('/'+lsidebarData?.route+'/v1/'+sbItem?.href)?'active1':''">
+            <mat-expansion-panel *ngFor="let sbItem of course.list"
+                [expanded]="isActiveGroup(sbItem.href)">
+                <mat-expansion-panel-header (click)="gotoRout(course.route+'/v1/'+sbItem.href)"
+                    [ngClass]="isActiveGroup(sbItem.href) ? 'active1' : ''">
                     <mat-panel-title>
-                        <span>{{sbItem?.list_title}}</span>
+                        <span>{{sbItem.list_title}}</span>
                     </mat-panel-title>
                 </mat-expansion-panel-header>
                 <div class="expansion-body">
                     <ul class="expansion-body-item">
-                        <li class="expansion-item" *ngFor="let subItem of sbItem?.sub_list;"
-                            [routerLink]="sbItem?.href+'/'+subItem?.href" routerLinkActive='active'
-                            (click)="openedInnerPanel()">
-                            <a href="javascript:void(0);">{{subItem?.sub_title}}</a>
+                        <li class="expansion-item" *ngFor="let subItem of sbItem.sub_list"
+                            [routerLink]="['/', course.route, 'v1', sbItem.href, subItem.href]"
+                            [ngClass]="isActiveSubItem(sbItem.href, subItem.href) ? 'active' : ''">
+                            <a href="javascript:void(0);">{{subItem.sub_title}}</a>
                         </li>
                     </ul>
                 </div>

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SeoService } from './shared/service/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'learnbyte';
+
+  constructor(private readonly seoService: SeoService) { }
 }

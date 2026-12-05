@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { filter } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
+import { Content } from '../../interfaces/interfaces';
 
 @Component({
   selector: 'lsidebar',
@@ -18,36 +19,50 @@ import { filter } from 'rxjs';
   styleUrls: ['./lsidebar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class LsidebarComponent implements OnInit {
-  @Input() lsidebarData: any;
-  panelOpenState = false;
-  currentRoute: string = '';
-  currentRoute1: string = '';
+export class LsidebarComponent implements OnInit, OnChanges, OnDestroy {
+  @Input() lsidebarData?: Content;
+  currentRoute = '';
+  private readonly routeSubscription: Subscription;
 
   constructor(
-    private router: Router,
-  ) { }
+    private readonly router: Router,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {
+    this.routeSubscription = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(event => this.updateCurrentRoute(event.urlAfterRedirects));
+  }
 
   ngOnInit(): void {
-    this.openedPanel(this.router?.url);
+    this.updateCurrentRoute(this.router.url);
   }
 
-  openedPanel(url: string) {
-    this.currentRoute1 = url;
-    this.currentRoute = url?.replace(/^\/|\/$/g, "");
-    this.currentRoute = this.currentRoute.substring(0, this.currentRoute.lastIndexOf('/'));
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['lsidebarData']) {
+      this.changeDetector.markForCheck();
+    }
   }
 
-  gotoRout(url: string) {
-    this.router.navigate([url]);
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe((event: any) => {
-      this.openedPanel(event?.url);
-    });
+  isActiveGroup(groupHref: string): boolean {
+    const groupRoute = `${this.lsidebarData?.route}/v1/${groupHref}`;
+    return this.currentRoute === groupRoute || this.currentRoute.startsWith(`${groupRoute}/`);
   }
 
-  openedInnerPanel() {
-    this.openedPanel(this.router?.url);
+  isActiveSubItem(groupHref: string, subItemHref: string): boolean {
+    const subItemRoute = `${this.lsidebarData?.route}/v1/${groupHref}/${subItemHref}`;
+    return this.currentRoute === subItemRoute || this.currentRoute.startsWith(`${subItemRoute}/`);
   }
 
+  gotoRout(url: string): void {
+    this.router.navigateByUrl(url.startsWith('/') ? url : `/${url}`);
+  }
 
+  ngOnDestroy(): void {
+    this.routeSubscription.unsubscribe();
+  }
+
+  private updateCurrentRoute(url: string): void {
+    this.currentRoute = url.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
+    this.changeDetector.markForCheck();
+  }
 }

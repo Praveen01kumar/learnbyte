@@ -1,4 +1,2 @@
 
-<pre *ngIf="language" class="language-{{ language }}">
-    <code #codeEle class="language-{{ language }}">{{code}}</code>
-</pre>
+<pre *ngIf="language" class="language-{{ language }}"><code #codeEle class="language-{{ language }}">{{ highlightedCode }}</code></pre>
