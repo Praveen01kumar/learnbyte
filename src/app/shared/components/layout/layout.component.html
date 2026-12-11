@@ -20,6 +20,7 @@
             'margin-left':((screenWidth > 650 )&&LsidebarTog)?'200px':'0px', 
             'margin-right':((screenWidth > 650 )&&RsidebarTog)?'200px':'0px'
             }">
+            <h1 class="page-heading" *ngIf="pageHeading && !lessonOwnsHeading">{{ pageHeading }}</h1>
             <router-outlet></router-outlet>
         </div>
         <div class="r-arrow" *ngIf="rsidebarData?.length">

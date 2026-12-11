@@ -223,7 +223,6 @@ import { ClassInheritanceComponent } from "src/app/courses/javascript/lesssion/c
 import { ClassesComponent } from "src/app/courses/javascript/lesssion/classes/classes.component";
 import { CodeEditorsComponent } from "src/app/courses/javascript/lesssion/code-editors/code-editors.component";
 import { CodeQualityComponent } from "src/app/courses/javascript/lesssion/code-quality/code-quality.component";
-import { CodeQualityTopicComponent } from "src/app/courses/javascript/lesssion/code-quality/code-quality-topic.component";
 import { CodeStructureComponent } from "src/app/courses/javascript/lesssion/code-structure/code-structure.component";
 import { CodingStyleComponent } from "src/app/courses/javascript/lesssion/coding-style/coding-style.component";
 import { CommentsComponent } from "src/app/courses/javascript/lesssion/comments/comments.component";
@@ -894,7 +893,6 @@ const javascriptComponents = [
     ArrowFunctionsComponent,
     JavaScriptSpecialsComponent,
     CodeQualityComponent,
-    CodeQualityTopicComponent,
     DebuggingComponent,
     CommentsComponent,
     AutomatedComponent,

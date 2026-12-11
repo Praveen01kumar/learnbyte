@@ -7,6 +7,8 @@ import { RsideBar } from '../interfaces/interfaces';
 })
 export class SharedService {
     public rSidebar_Id_Data$: BehaviorSubject<RsideBar[]> = new BehaviorSubject<RsideBar[]>([]);
+    /** True while a lesson component renders its own <h1>; the layout then skips its fallback heading. */
+    public ownsPageHeading$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
     constructor() { }
 
 }

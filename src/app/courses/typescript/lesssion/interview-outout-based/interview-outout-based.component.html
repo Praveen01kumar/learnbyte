@@ -1,8 +1,8 @@
 <div class="javascript-interviews">
-    <h1>Javascript output based questions!</h1>
+    <h2>Javascript output based questions!</h2>
     <div *ngFor="let q of questions; let i = index; trackBy: trackById" class="question-container">
         <div class="questions">
-            <h1>{{i+1}}. {{ q.title }}</h1>
+            <h2>{{i+1}}. {{ q.title }}</h2>
         </div>
         <div class="answers">
             <prismcode [code]="q.code" language="javascript"></prismcode>

@@ -1,20 +1,75 @@
-<article class="lesson" *ngIf="lesson as currentLesson">
+<ng-container *ngIf="{ value: lesson$ | async } as state">
+<div class="lesson-skeleton" *ngIf="state.value === undefined" aria-busy="true" aria-label="Loading lesson"></div>
+<p class="lesson-missing" *ngIf="state.value === null">This lesson could not be loaded. Please go back to the course menu and try again.</p>
+<article class="lesson" *ngIf="state.value as currentLesson">
   <header class="lesson-header">
     <h1>{{ currentLesson.title }}</h1>
     <p class="lesson-subtitle">{{ currentLesson.subtitle }}</p>
+    <p class="lesson-meta" *ngIf="currentLesson.level || currentLesson.readTime">
+      <span *ngIf="currentLesson.level" class="lesson-badge">{{ currentLesson.level }}</span>
+      <span *ngIf="currentLesson.readTime">{{ currentLesson.readTime }} min read</span>
+    </p>
   </header>
 
   <section class="lesson-section">
-    <p *ngFor="let paragraph of currentLesson.introduction">{{ paragraph }}</p>
+    <p *ngFor="let paragraph of currentLesson.introduction; trackBy: trackByIndex">{{ paragraph }}</p>
   </section>
 
-  <section class="lesson-section" *ngFor="let section of currentLesson.sections">
+  <section class="lesson-section lesson-prereq" *ngIf="currentLesson.prerequisites?.length">
+    <h2 [id]="anchor('prerequisites')">Before you start</h2>
+    <ul><li *ngFor="let item of currentLesson.prerequisites; trackBy: trackByIndex">{{ item }}</li></ul>
+  </section>
+
+  <nav class="lesson-toc" *ngIf="currentLesson.sections.length > 3" aria-label="In this lesson">
+    <p class="lesson-toc-title">In this lesson</p>
+    <ol>
+      <li *ngFor="let section of currentLesson.sections; trackBy: trackByHeading">
+        <a [href]="'#' + getSectionId(section.heading)">{{ section.heading }}</a>
+      </li>
+    </ol>
+  </nav>
+
+  <section class="lesson-section" *ngFor="let section of currentLesson.sections; trackBy: trackByHeading">
     <h2 [id]="getSectionId(section.heading)">{{ section.heading }}</h2>
-    <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+    <p *ngFor="let paragraph of section.paragraphs; trackBy: trackByIndex">{{ paragraph }}</p>
+    <aside class="lesson-analogy" *ngIf="section.analogy"><strong>In everyday terms:</strong> {{ section.analogy }}</aside>
     <pre class="lesson-diagram" *ngIf="section.diagram"><code>{{ section.diagram }}</code></pre>
-    <prismcode *ngIf="section.code" [code]="section.code" language="javascript"></prismcode>
+    <prismcode *ngIf="section.code" [code]="section.code" [language]="codeLanguage(section.code)"></prismcode>
     <p class="lesson-output" *ngIf="section.output"><strong>Expected result:</strong> {{ section.output }}</p>
     <aside class="lesson-note" *ngIf="section.note"><strong>Keep in mind:</strong> {{ section.note }}</aside>
+
+    <div class="lesson-subsection" *ngFor="let sub of section.subsections; trackBy: trackByHeading">
+      <h3 [id]="getSectionId(sub.heading)">{{ sub.heading }}</h3>
+      <p *ngFor="let paragraph of sub.paragraphs; trackBy: trackByIndex">{{ paragraph }}</p>
+      <aside class="lesson-analogy" *ngIf="sub.analogy"><strong>In everyday terms:</strong> {{ sub.analogy }}</aside>
+      <prismcode *ngIf="sub.code" [code]="sub.code" [language]="codeLanguage(sub.code)"></prismcode>
+      <p class="lesson-output" *ngIf="sub.output"><strong>Expected result:</strong> {{ sub.output }}</p>
+      <aside class="lesson-note" *ngIf="sub.note"><strong>Keep in mind:</strong> {{ sub.note }}</aside>
+    </div>
+
+    <div class="lesson-mistakes" *ngIf="section.mistakes?.length">
+      <h3>Common mistakes here</h3>
+      <ul><li *ngFor="let mistake of section.mistakes; trackBy: trackByIndex">{{ mistake }}</li></ul>
+    </div>
+  </section>
+
+  <section class="lesson-section lesson-project" *ngIf="currentLesson.miniProject as project">
+    <h2 [id]="anchor('mini-project')">Mini-project: {{ project.title }}</h2>
+    <p *ngFor="let paragraph of project.description; trackBy: trackByIndex">{{ paragraph }}</p>
+    <prismcode [code]="project.code" [language]="codeLanguage(project.code)"></prismcode>
+    <p class="lesson-output" *ngIf="project.output"><strong>Expected result:</strong> {{ project.output }}</p>
+  </section>
+
+  <section class="lesson-section" *ngIf="currentLesson.commonMistakes?.length || currentLesson.bestPractices?.length">
+    <h2 [id]="anchor('mistakes-practices')">Common mistakes and best practices</h2>
+    <ng-container *ngIf="currentLesson.commonMistakes?.length">
+      <h3>Mistakes that bite people</h3>
+      <ul><li *ngFor="let item of currentLesson.commonMistakes; trackBy: trackByIndex">{{ item }}</li></ul>
+    </ng-container>
+    <ng-container *ngIf="currentLesson.bestPractices?.length">
+      <h3>Habits worth building</h3>
+      <ul><li *ngFor="let item of currentLesson.bestPractices; trackBy: trackByIndex">{{ item }}</li></ul>
+    </ng-container>
   </section>
 
   <section class="lesson-section lesson-practice">
@@ -22,23 +77,50 @@
     <p>{{ currentLesson.challenge }}</p>
     <details>
       <summary>Open a worked solution</summary>
-      <prismcode [code]="currentLesson.solution" language="javascript"></prismcode>
+      <prismcode [code]="currentLesson.solution" [language]="codeLanguage(currentLesson.solution)"></prismcode>
     </details>
   </section>
 
   <section class="lesson-section lesson-summary">
     <h2>What to remember</h2>
     <ul>
-      <li *ngFor="let point of currentLesson.summary">{{ point }}</li>
+      <li *ngFor="let point of currentLesson.summary; trackBy: trackByIndex">{{ point }}</li>
     </ul>
   </section>
 
   <section class="lesson-section lesson-practice" *ngIf="currentLesson.reviewQuestions?.length">
     <h2>Practice and interview questions</h2>
-    <details *ngFor="let item of currentLesson.reviewQuestions">
+    <details *ngFor="let item of currentLesson.reviewQuestions; trackBy: trackByIndex">
       <summary>{{ item.question }}</summary>
       <p>{{ item.answer }}</p>
-      <prismcode *ngIf="item.code" [code]="item.code" language="javascript"></prismcode>
+      <prismcode *ngIf="item.code" [code]="item.code" [language]="codeLanguage(item.code)"></prismcode>
     </details>
   </section>
+
+  <section class="lesson-section lesson-faq" *ngIf="currentLesson.faq?.length">
+    <h2 [id]="anchor('faq')">Frequently asked questions</h2>
+    <div *ngFor="let item of currentLesson.faq; trackBy: trackByIndex">
+      <h3>{{ item.question }}</h3>
+      <p>{{ item.answer }}</p>
+      <prismcode *ngIf="item.code" [code]="item.code" [language]="codeLanguage(item.code)"></prismcode>
+    </div>
+  </section>
+
+  <section class="lesson-section lesson-related" *ngIf="currentLesson.related?.length">
+    <h2>Related lessons</h2>
+    <ul>
+      <li *ngFor="let link of currentLesson.related; trackBy: trackByIndex"><a [routerLink]="link.path">{{ link.label }}</a></li>
+    </ul>
+  </section>
+
+  <section class="lesson-section lesson-reading" *ngIf="currentLesson.furtherReading?.length">
+    <h2>Further reading</h2>
+    <ul>
+      <li *ngFor="let ref of currentLesson.furtherReading; trackBy: trackByIndex">
+        <a [href]="ref.url" target="_blank" rel="noopener noreferrer">{{ ref.label }}</a>
+      </li>
+    </ul>
+  </section>
 </article>
+
+</ng-container>

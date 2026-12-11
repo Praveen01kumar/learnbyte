@@ -976,6 +976,7 @@ export const JavaScriptContent: Content = {
         href: jsTopics?.prototypes,
         sub_list: [
             { sub_title: "Prototypal inheritance", href: jsTopics?.prototypal },
+            { sub_title: 'F.prototype and constructors', href: jsTopics?.prototypes },
             { sub_title: 'Native prototypes', href: jsTopics?.native_prototypes },
             { sub_title: 'Prototype methods, objects without __proto__', href: jsTopics?.prototype_methods },
         ]
@@ -988,9 +989,9 @@ export const JavaScriptContent: Content = {
             { sub_title: 'Class inheritance', href: jsTopics?.class_inheritance },
             { sub_title: 'Static properties and methods', href: jsTopics?.static_properties },
             { sub_title: 'Private and protected properties and methods', href: jsTopics?.private_and_protected },
-            { sub_title: 'Extending built-in ', href: jsTopics?.extending_built },
+            { sub_title: 'Extending built-in classes', href: jsTopics?.extending_built },
             { sub_title: 'Class checking: "instanceof"', href: jsTopics?.class_checking },
-            { sub_title: 'Mixins"', href: jsTopics?.mixins },
+            { sub_title: 'Mixins', href: jsTopics?.mixins },
         ]
     },
     {
@@ -1005,10 +1006,10 @@ export const JavaScriptContent: Content = {
         list_title: "Promises, async/await",
         href: jsTopics?.promises,
         sub_list: [
-            { sub_title: "duction: callbacks", href: jsTopics?.callbacks },
+            { sub_title: "Introduction: callbacks", href: jsTopics?.callbacks },
             { sub_title: "Promise", href: jsTopics?.promise },
             { sub_title: "Promises chaining", href: jsTopics?.promises_chaining },
-            { sub_title: "Error handling with ", href: jsTopics?.error_handling_with },
+            { sub_title: "Error handling with promises", href: jsTopics?.error_handling_with },
             { sub_title: "Promise API", href: jsTopics?.promise_API },
             { sub_title: "Promisification", href: jsTopics?.promisification },
             { sub_title: "Microtasks", href: jsTopics?.microtasks },
@@ -1027,7 +1028,7 @@ export const JavaScriptContent: Content = {
         list_title: "Modules",
         href: jsTopics?.modules,
         sub_list: [
-            { sub_title: "Modules, duction", href: jsTopics?.modules_duction },
+            { sub_title: "Modules, introduction", href: jsTopics?.modules_duction },
             { sub_title: "Export and Import", href: jsTopics?.export_and_import },
             { sub_title: "Dynamic imports", href: jsTopics?.dynamic_imports }
         ]
@@ -1038,7 +1039,7 @@ export const JavaScriptContent: Content = {
         sub_list: [
             {sub_title: "Concept based questions", href: jsTopics?.inter_views_concept_based},
             {sub_title: "Output based questions", href: jsTopics?.inter_views_output_based},
-            {sub_title: "Pattren based questions", href: jsTopics?.inter_views_pattern_based}
+            {sub_title: "Pattern based questions", href: jsTopics?.inter_views_pattern_based}
         ]
     },
     ]

@@ -9,6 +9,7 @@ import { HLayOut, RsideBar } from '../../interfaces/interfaces';
 import { MatIconModule } from '@angular/material/icon';
 import { RsidebarComponent } from '../rsidebar/rsidebar.component';
 import { SharedService } from '../../service/shared-service';
+import { SeoService } from '../../service/seo.service';
 
 @Component({
   selector: 'app-layout',
@@ -33,6 +34,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
   lsidebarData: any;
   rsidebarData: RsideBar[] = [];
   sub: Subscription[] = [];
+  pageHeading = '';
+  lessonOwnsHeading = false;
   showScroll: boolean = false;
   showScrollHeight = 300;
   hideScrollHeight = 10;
@@ -40,7 +43,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     public sharedService: SharedService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private seoService: SeoService
   ) { this.screenWidth = window?.innerWidth; }
 
   @HostListener('window:resize', ['$event'])
@@ -71,6 +75,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
       this.cdr.detectChanges();
     });
     this.sub.push(sideBardata);
+    this.sub.push(this.seoService.pageHeading$.subscribe(heading => { queueMicrotask(() => { if (this.destroyed) { return; } this.pageHeading = heading; this.cdr.detectChanges(); }); }));
+    this.sub.push(this.sharedService.ownsPageHeading$.subscribe(owns => { queueMicrotask(() => { if (this.destroyed) { return; } this.lessonOwnsHeading = owns; this.cdr.detectChanges(); }); }));
 
     const data = this.route.data.subscribe((v: any) => {
       if (v) {
@@ -124,6 +130,8 @@ export class LayoutComponent implements OnInit, OnDestroy {
   // }
 
 
-  ngOnDestroy() { this.sub.forEach((s: Subscription) => { s.unsubscribe() }); }
+  private destroyed = false;
+
+  ngOnDestroy() { this.destroyed = true; this.sub.forEach((s: Subscription) => { s.unsubscribe() }); }
 
 }
