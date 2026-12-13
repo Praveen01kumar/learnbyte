@@ -1,0 +1,36 @@
+<div class="pg-http" *ngIf="store.runInfo$ | async as info">
+  <form class="pg-req" (ngSubmit)="send()">
+    <div class="pg-url-row">
+      <select name="method" [(ngModel)]="method" aria-label="HTTP method"><option *ngFor="let m of methods" [value]="m">{{ m }}</option></select>
+      <input name="url" [(ngModel)]="url" aria-label="Request URL" spellcheck="false" placeholder="http://localhost:3000/">
+      <button type="submit" class="pg-send" [disabled]="sending">{{ sending ? 'Sending…' : 'Send' }}</button>
+    </div>
+    <div class="pg-ports" *ngIf="info.ports.length">
+      <span>Listening on</span>
+      <button type="button" *ngFor="let p of info.ports; trackBy: trackPort" (click)="usePort(p)">:{{ p }}</button>
+    </div>
+    <p class="pg-hint" *ngIf="!info.ports.length">Run an Express or Node server first. Requests go to the server running in your browser, not the internet.</p>
+    <label class="pg-label" for="pg-headers">Headers (one per line)</label>
+    <textarea id="pg-headers" name="headers" rows="3" [(ngModel)]="headersText" spellcheck="false"></textarea>
+    <ng-container *ngIf="hasBody">
+      <label class="pg-label" for="pg-body">Body</label>
+      <textarea id="pg-body" name="body" rows="5" [(ngModel)]="body" spellcheck="false" placeholder='{"title": "Buy milk"}'></textarea>
+    </ng-container>
+    <ul class="pg-history" *ngIf="history.length" aria-label="Request history">
+      <li *ngFor="let h of history; trackBy: trackHistory">
+        <button type="button" (click)="replay(h)"><b>{{ h.spec.method }}</b> {{ h.spec.url }} <span [class.pg-bad]="!h.status || h.status >= 400">{{ h.status ?? 'ERR' }}</span></button>
+      </li>
+    </ul>
+  </form>
+  <section class="pg-res" aria-live="polite">
+    <p class="pg-empty" *ngIf="!response && !error">The response shows up here.</p>
+    <p class="pg-err" *ngIf="error" role="alert">{{ error }}</p>
+    <ng-container *ngIf="response as res">
+      <div class="pg-meta"><span class="pg-code" [class.pg-bad]="res.status >= 400">{{ res.status }} {{ res.statusText }}</span><span>{{ res.ms }} ms</span><span>{{ res.size }} B</span></div>
+      <pre class="pg-body">{{ prettyBody(res) }}</pre>
+      <details><summary>Response headers ({{ headerList(res).length }})</summary>
+        <dl><ng-container *ngFor="let h of headerList(res)"><dt>{{ h.key }}</dt><dd>{{ h.value }}</dd></ng-container></dl>
+      </details>
+    </ng-container>
+  </section>
+</div>

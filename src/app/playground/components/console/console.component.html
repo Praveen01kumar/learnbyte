@@ -1,0 +1,14 @@
+<div class="pg-console" *ngIf="{ entries: (store.consoleEntries$ | async) ?? [], waiting: store.stdinWaiting$ | async, busy: store.status$ | async } as vm">
+  <div class="pg-console-bar">
+    <button type="button" (click)="store.clearConsole()" matTooltip="Clear console" aria-label="Clear console"><mat-icon>block</mat-icon></button>
+  </div>
+  <div class="pg-lines" #scroller role="log" aria-live="polite" aria-label="Program output" tabindex="0">
+    <p class="pg-empty" *ngIf="!vm.entries.length">Output appears here. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or the Run button.</p>
+    <div *ngFor="let e of vm.entries; trackBy: trackEntry" class="pg-line" [attr.data-level]="e.level"><span class="pg-text">{{ e.text }}</span></div>
+    <form *ngIf="vm.waiting" class="pg-stdin" (ngSubmit)="submit()">
+      <span class="pg-prompt" aria-hidden="true">&gt;</span>
+      <input #stdinInput name="stdin" [(ngModel)]="stdinText" autocomplete="off" spellcheck="false" aria-label="Program input: type a line and press Enter" placeholder="The program is waiting for input. Type here and press Enter">
+      <button type="button" class="pg-eof" (click)="store.endStdin()" matTooltip="Close input (Ctrl+D)">End</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+:host { display: block; height: 100%; }
+.pg-http { height: 100%; display: grid; grid-template-columns: minmax(280px, 42%) 1fr; background: var(--pg-editor-bg); color: var(--pg-fg); font: 13px system-ui, sans-serif;
+  .pg-req, .pg-res { overflow: auto; padding: 10px 12px; min-width: 0; }
+  .pg-req { border-right: 1px solid var(--pg-border); }
+  .pg-url-row { display: flex; gap: 6px; }
+  select, input, textarea { background: var(--pg-input); color: var(--pg-fg); border: 1px solid var(--pg-border); border-radius: 5px; font: inherit; padding: 5px 8px; outline: none; &:focus { border-color: var(--pg-accent); } }
+  input { flex: 1; min-width: 0; }
+  textarea { width: 100%; box-sizing: border-box; font: 12.5px 'Cascadia Code', Consolas, monospace; resize: vertical; }
+  .pg-send { background: var(--pg-accent); color: #fff; border: 0; border-radius: 5px; padding: 0 16px; font-weight: 600; cursor: pointer; &:disabled { opacity: .6; } }
+  .pg-ports { display: flex; align-items: center; gap: 6px; margin: 8px 0; color: var(--pg-muted);
+    button { background: #3fb95022; color: #3fb950; border: 1px solid #3fb95055; border-radius: 10px; padding: 1px 9px; cursor: pointer; font: inherit; } }
+  .pg-hint { color: var(--pg-muted); margin: 8px 0; line-height: 1.4; }
+  .pg-label { display: block; margin: 8px 0 3px; color: var(--pg-muted); font-size: 12px; }
+  .pg-history { list-style: none; margin: 10px 0 0; padding: 0; li button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--pg-muted); cursor: pointer; padding: 2px 0; font: 12px monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; &:hover { color: var(--pg-fg); } } }
+  .pg-bad { color: #f85149; }
+  .pg-empty { color: var(--pg-muted); }
+  .pg-err { color: #f85149; white-space: pre-wrap; }
+  .pg-meta { display: flex; gap: 14px; margin-bottom: 8px; color: var(--pg-muted); .pg-code { color: #3fb950; font-weight: 700; &.pg-bad { color: #f85149; } } }
+  .pg-body { margin: 0 0 10px; padding: 8px; background: var(--pg-input); border-radius: 5px; font: 12.5px/1.5 'Cascadia Code', Consolas, monospace; white-space: pre-wrap; word-break: break-word; max-height: 55%; overflow: auto; }
+  details summary { cursor: pointer; color: var(--pg-muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0; font: 12px monospace; dt { color: #58a6ff; } dd { margin: 0; word-break: break-all; } }
+}
+@media (max-width: 760px) { .pg-http { grid-template-columns: 1fr; overflow: auto; } }

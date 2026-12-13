@@ -1,0 +1,8 @@
+:host { display: block; }
+.pg-status { display: flex; align-items: center; gap: 2px; height: 24px; padding: 0 8px; background: var(--pg-status-bg); color: #fff; font: 12px system-ui, sans-serif; overflow: hidden; white-space: nowrap;
+  .pg-spacer { flex: 1; }
+  .pg-item { display: inline-flex; align-items: center; gap: 3px; padding: 0 8px; height: 100%; background: none; border: 0; color: inherit; font: inherit;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; } }
+  button.pg-item { cursor: pointer; &:hover { background: #ffffff26; } &:focus-visible { outline: 1px solid #fff; outline-offset: -2px; } }
+  .pg-run[data-state='failed'] { font-weight: 600; } }
+@media (max-width: 600px) { .pg-status .pg-item:nth-last-child(-n+2) { display: none; } }

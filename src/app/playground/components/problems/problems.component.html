@@ -1,0 +1,12 @@
+<div class="pg-problems" *ngIf="(store.diagnostics$ | async) ?? [] as list">
+  <p class="pg-ok" *ngIf="!list.length"><mat-icon>check_circle</mat-icon> No problems found in this project.</p>
+  <ul role="list" *ngIf="list.length">
+    <li *ngFor="let d of list; trackBy: trackDiag">
+      <button type="button" (click)="go(d)" [attr.aria-label]="d.severity + ' in ' + d.file + ' line ' + d.line + ': ' + d.message">
+        <mat-icon [attr.data-sev]="d.severity">{{ icon(d.severity) }}</mat-icon>
+        <span class="pg-msg">{{ d.message }}</span>
+        <span class="pg-where">{{ d.file }} [{{ d.line }}:{{ d.col }}]<ng-container *ngIf="d.code"> · TS{{ d.code }}</ng-container></span>
+      </button>
+    </li>
+  </ul>
+</div>

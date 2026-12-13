@@ -29,7 +29,22 @@
               "src/favicon.ico",
               "src/robots.txt",
               "src/sitemap.xml",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "typescript.js",
+                "input": "node_modules/typescript/lib",
+                "output": "assets/playground/vendor"
+              },
+              {
+                "glob": "{lib.es*.d.ts,lib.dom*.d.ts,lib.decorators*.d.ts,lib.webworker.importscripts.d.ts,lib.scripthost.d.ts}",
+                "input": "node_modules/typescript/lib",
+                "output": "assets/playground/vendor/lib"
+              },
+              {
+                "glob": "rxjs.umd.min.js",
+                "input": "node_modules/rxjs/dist/bundles",
+                "output": "assets/playground/vendor"
+              }
             ],
             "styles": [
               "@angular/material/prebuilt-themes/deeppurple-amber.css",
@@ -47,8 +62,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "6kb"
+                  "maximumWarning": "10kb",
+                  "maximumError": "12kb"
                 }
               ],
               "outputHashing": "all"

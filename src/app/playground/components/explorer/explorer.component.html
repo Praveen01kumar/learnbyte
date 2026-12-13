@@ -1,0 +1,38 @@
+<nav class="pg-explorer" aria-label="Project files" *ngIf="{ files: (store.files$ | async) ?? [], active: store.activePath$ | async, entry: store.entry$ | async, template: store.template$ | async, modified: store.modifiedFromTemplate$ | async } as vm">
+  <section class="pg-about" *ngIf="vm.template as t">
+    <h2>{{ t.title }}</h2>
+    <span class="pg-level" [attr.data-level]="t.level">{{ t.level }}</span>
+    <span class="pg-modified" *ngIf="vm.modified">edited</span>
+    <p>{{ t.description }}</p>
+  </section>
+
+  <div class="pg-head">
+    <span>Files</span>
+    <button type="button" (click)="startAdd()" matTooltip="New file" aria-label="New file"><mat-icon>note_add</mat-icon></button>
+  </div>
+
+  <ul class="pg-files" role="list">
+    <li *ngFor="let f of vm.files; trackBy: trackPath" [class.pg-active]="f.path === vm.active">
+      <ng-container *ngIf="renaming !== f.path; else renameTpl">
+        <button type="button" class="pg-file" (click)="store.openFile(f.path)" (dblclick)="startRename(f.path)" [attr.aria-current]="f.path === vm.active ? 'true' : null">
+          <span class="pg-ico" [attr.data-ext]="icon(f.path)">{{ icon(f.path) }}</span>
+          <span class="pg-name">{{ f.path }}</span>
+          <mat-icon *ngIf="f.path === vm.entry" class="pg-entry" matTooltip="Entry file: this is where the program starts">play_circle</mat-icon>
+        </button>
+        <span class="pg-actions">
+          <button type="button" *ngIf="canBeEntry(f.path) && f.path !== vm.entry" (click)="store.setEntry(f.path)" matTooltip="Run this file first" [attr.aria-label]="'Set ' + f.path + ' as entry file'"><mat-icon>play_circle_outline</mat-icon></button>
+          <button type="button" (click)="startRename(f.path)" matTooltip="Rename" [attr.aria-label]="'Rename ' + f.path"><mat-icon>edit</mat-icon></button>
+          <button type="button" (click)="remove(f.path)" matTooltip="Delete" [attr.aria-label]="'Delete ' + f.path"><mat-icon>delete_outline</mat-icon></button>
+        </span>
+      </ng-container>
+      <ng-template #renameTpl>
+        <input class="pg-rename-input" [(ngModel)]="renameValue" (keydown.enter)="commitRename()" (keydown.escape)="cancelRename()" (blur)="cancelRename()" aria-label="New file name">
+      </ng-template>
+    </li>
+    <li *ngIf="adding" class="pg-new">
+      <input class="pg-new-input" [(ngModel)]="newName" placeholder="folder/name.ext" (keydown.enter)="commitAdd()" (keydown.escape)="cancelAdd()" (blur)="commitAdd()" aria-label="New file name">
+    </li>
+  </ul>
+  <p class="pg-error" *ngIf="error" role="alert">{{ error }}</p>
+  <p class="pg-hint">Double-click a file to rename it. Your edits are saved in this browser.</p>
+</nav>

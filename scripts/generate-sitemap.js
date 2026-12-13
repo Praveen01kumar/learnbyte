@@ -24,6 +24,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
   { loc: '/courses', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/playground', priority: '0.7', changefreq: 'monthly' },
   { loc: '/posts', priority: '0.6', changefreq: 'weekly' },
   { loc: '/contact', priority: '0.3', changefreq: 'yearly' },
 ];

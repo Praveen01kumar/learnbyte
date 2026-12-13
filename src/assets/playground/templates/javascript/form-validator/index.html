@@ -1,0 +1,32 @@
+<main class="app">
+  <h1>Join the book club</h1>
+
+  <form id="signup" novalidate>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+      <small class="error" id="name-error" aria-live="polite"></small>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+      <small class="error" id="email-error" aria-live="polite"></small>
+    </div>
+
+    <div class="field">
+      <label for="password">Password (8+ characters, one number)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error">
+      <small class="error" id="password-error" aria-live="polite"></small>
+    </div>
+
+    <div class="field">
+      <label for="confirm">Repeat password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error">
+      <small class="error" id="confirm-error" aria-live="polite"></small>
+    </div>
+
+    <button type="submit">Create account</button>
+    <p id="result" role="status"></p>
+  </form>
+</main>

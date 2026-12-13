@@ -1,0 +1,15 @@
+<section class="pg-panel" *ngIf="{ tab: store.panelTab$ | async, diags: (store.diagnostics$ | async) ?? [] } as vm" aria-label="Output panel">
+  <div class="pg-tabbar" role="tablist" aria-label="Output panel tabs">
+    <button *ngFor="let t of tabs; let i = index; trackBy: trackTab" type="button" role="tab" [id]="'pg-tab-' + t.id" [attr.aria-selected]="vm.tab === t.id"
+      [attr.aria-controls]="'pg-pane-' + t.id" [attr.tabindex]="vm.tab === t.id ? 0 : -1" [class.pg-active]="vm.tab === t.id"
+      (click)="store.setPanelTab(t.id)" (keydown)="onKey($event, i)">
+      {{ t.label }}<span class="pg-badge" *ngIf="t.id === PanelTab.Problems && problemCount(vm.diags)">{{ problemCount(vm.diags) }}</span>
+    </button>
+  </div>
+  <div class="pg-panes">
+    <div class="pg-pane" id="pg-pane-console" role="tabpanel" aria-labelledby="pg-tab-console" [hidden]="vm.tab !== PanelTab.Console"><pg-console></pg-console></div>
+    <div class="pg-pane" id="pg-pane-problems" role="tabpanel" aria-labelledby="pg-tab-problems" [hidden]="vm.tab !== PanelTab.Problems"><pg-problems></pg-problems></div>
+    <div class="pg-pane" id="pg-pane-preview" role="tabpanel" aria-labelledby="pg-tab-preview" [hidden]="vm.tab !== PanelTab.Preview"><pg-preview></pg-preview></div>
+    <div class="pg-pane" id="pg-pane-http" role="tabpanel" aria-labelledby="pg-tab-http" [hidden]="vm.tab !== PanelTab.HttpClient"><pg-http-client></pg-http-client></div>
+  </div>
+</section>

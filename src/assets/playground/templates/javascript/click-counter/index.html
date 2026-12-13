@@ -1,0 +1,22 @@
+<main class="app">
+  <h1>Tea stall tally</h1>
+  <p class="hint">Count cups sold. The number lives in a JavaScript variable, so it resets if you press Run again.</p>
+
+  <div class="display" id="count" role="status" aria-live="polite">0</div>
+  <p id="message" class="message"></p>
+
+  <div class="buttons">
+    <button type="button" id="minus" aria-label="Remove one">-</button>
+    <button type="button" id="plus" aria-label="Add one">+</button>
+  </div>
+
+  <div class="options">
+    <label for="step">Step size</label>
+    <select id="step">
+      <option value="1">1</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+    </select>
+    <button type="button" id="reset" class="secondary">Reset</button>
+  </div>
+</main>

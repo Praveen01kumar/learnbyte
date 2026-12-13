@@ -1,0 +1,19 @@
+<main class="app">
+  <h1>Weekend to-do list</h1>
+
+  <form id="todo-form" autocomplete="off">
+    <label for="todo-input" class="sr-only">New task</label>
+    <input id="todo-input" type="text" placeholder="e.g. Water the balcony plants" maxlength="60">
+    <button type="submit">Add</button>
+  </form>
+
+  <p id="summary" aria-live="polite"></p>
+
+  <ul id="todo-list"></ul>
+
+  <div class="filters" role="group" aria-label="Filter tasks">
+    <button type="button" data-filter="all" class="active">All</button>
+    <button type="button" data-filter="open">Open</button>
+    <button type="button" data-filter="done">Done</button>
+  </div>
+</main>

@@ -1,0 +1,32 @@
+<app-header></app-header>
+<div class="pg-page" *ngIf="{ settings: store.settings$ | async, files: (store.files$ | async) ?? [], open: (store.openPaths$ | async) ?? [], active: store.activePath$ | async, diags: (store.diagnostics$ | async) ?? [], reveal: store.reveal$ | async, loading: store.loading$ | async } as vm"
+  [attr.data-theme]="vm.settings?.theme" [style.--pg-sidebar-w.px]="vm.settings?.sidebarWidth" [style.--pg-panel-h.px]="vm.settings?.panelHeight">
+  <h1 class="pg-sr">Online code playground for JavaScript, TypeScript, Angular, NodeJs, ExpressJs, Sequelize and NestJs</h1>
+  <pg-toolbar></pg-toolbar>
+
+  <div class="pg-workspace">
+    <aside class="pg-sidebar" *ngIf="vm.settings?.sidebarOpen"><pg-explorer></pg-explorer></aside>
+    <div class="pg-split pg-split-v" *ngIf="vm.settings?.sidebarOpen" role="separator" aria-orientation="vertical" aria-label="Resize explorer" tabindex="0"
+      (pointerdown)="startDrag($event, 'sidebar')" (keydown)="nudge('sidebar', $event)"></div>
+
+    <main class="pg-main">
+      <pg-editor-tabs></pg-editor-tabs>
+      <div class="pg-editors">
+        <p class="pg-loading" *ngIf="vm.loading">Loading example…</p>
+        <p class="pg-loading" *ngIf="!vm.loading && !vm.open.length">No file is open. Pick one from the explorer.</p>
+        <ng-container *ngIf="vm.settings">
+          <pg-code-editor *ngFor="let p of vm.open; trackBy: trackPath" [path]="p" [content]="contentOf(vm.files, p)" [active]="p === vm.active" [settings]="vm.settings"
+            [diagnostics]="vm.diags" [reveal]="vm.reveal"
+            (contentChange)="store.updateFile(p, $event)" (cursorChange)="onCursor($event)" (runRequested)="store.run()"
+            (formatRequested)="store.formatActiveFile()" (fontSizeChange)="onFontSize($event)"></pg-code-editor>
+        </ng-container>
+      </div>
+      <div class="pg-split pg-split-h" role="separator" aria-orientation="horizontal" aria-label="Resize output panel" tabindex="0"
+        (pointerdown)="startDrag($event, 'panel')" (keydown)="nudge('panel', $event)"></div>
+      <div class="pg-bottom"><pg-bottom-panel></pg-bottom-panel></div>
+    </main>
+  </div>
+
+  <pg-status-bar></pg-status-bar>
+  <div class="pg-toast" *ngIf="toast" role="status">{{ toast }}</div>
+</div>

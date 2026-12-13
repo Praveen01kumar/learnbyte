@@ -1,0 +1,9 @@
+export const PLAYGROUND_ASSET_ROOT = 'assets/playground';
+export const RUNTIME_PATH = `${PLAYGROUND_ASSET_ROOT}/runtime`;
+export const TEMPLATE_PATH = `${PLAYGROUND_ASSET_ROOT}/templates`;
+export const MAX_CONSOLE_ENTRIES = 3000;
+export const HEARTBEAT_TIMEOUT_MS = 6500;
+export const HEARTBEAT_CHECK_MS = 1000;
+export const FRAME_LOOP_LIMIT_MS = 4000;
+export const WORKER_LIBS_VENDOR = ['rxjs.umd.min'];
+export const STORAGE_PREFIX = 'lb-pg:v1';

@@ -1,0 +1,9 @@
+<div class="pg-tabs" role="tablist" aria-label="Open files" *ngIf="{ open: (store.openPaths$ | async) ?? [], active: store.activePath$ | async, entry: store.entry$ | async } as vm">
+  <div class="pg-tab" *ngFor="let p of vm.open; trackBy: trackPath" role="tab" [attr.aria-selected]="p === vm.active" [class.pg-active]="p === vm.active"
+    (auxclick)="onAuxClick($event, p)">
+    <button type="button" class="pg-tab-main" (click)="store.openFile(p)" [title]="p">
+      <span class="pg-ico" [attr.data-ext]="icon(p)">{{ icon(p) }}</span>{{ baseName(p) }}<span *ngIf="p === vm.entry" class="pg-dot" title="Entry file"></span>
+    </button>
+    <button type="button" class="pg-close" (click)="store.closeFile(p)" [attr.aria-label]="'Close ' + p"><mat-icon>close</mat-icon></button>
+  </div>
+</div>

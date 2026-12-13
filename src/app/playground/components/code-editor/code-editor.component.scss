@@ -1,0 +1,102 @@
+.pg-editor {
+  --bg: #1e1e1e; --fg: #d4d4d4; --gutter-fg: #6e7681; --gutter-active: #c6c6c6; --cur-line: #ffffff0f; --sel: #3d8bfd66;
+  --caret: #aeafad; --pop-bg: #252526; --pop-fg: #cccccc; --pop-border: #454545; --pop-active: #04395e; --input-bg: #3c3c3c;
+  --t-comment: #6a9955; --t-keyword: #569cd6; --t-string: #ce9178; --t-number: #b5cea8; --t-func: #dcdcaa; --t-class: #4ec9b0;
+  --t-prop: #9cdcfe; --t-regex: #d16969; --t-sel: #d7ba7d; --t-punct: #d4d4d4; --t-ctrl: #c586c0;
+  position: relative; height: 100%; min-height: 0; background: var(--bg); color: var(--fg);
+  font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'SFMono-Regular', Menlo, monospace; font-size: var(--pg-font-size, 14px);
+  font-variant-ligatures: none;
+
+  &[data-theme='light'] {
+    --bg: #ffffff; --fg: #1f2328; --gutter-fg: #8c959f; --gutter-active: #1f2328; --cur-line: #0000000a; --sel: #0078d740; --caret: #000;
+    --pop-bg: #f3f3f3; --pop-fg: #1f2328; --pop-border: #c8c8c8; --pop-active: #d6ebff; --input-bg: #ffffff;
+    --t-comment: #008000; --t-keyword: #0000ff; --t-string: #a31515; --t-number: #098658; --t-func: #795e26; --t-class: #267f99;
+    --t-prop: #001080; --t-regex: #811f3f; --t-sel: #800000; --t-punct: #1f2328; --t-ctrl: #af00db;
+  }
+  &.pg-hidden { display: none; }
+
+  .pg-probe { position: absolute; visibility: hidden; white-space: pre; pointer-events: none; font: inherit; }
+  .pg-scroller { height: 100%; overflow: auto; position: relative; scrollbar-color: #79797966 transparent; }
+  .pg-canvas { display: flex; min-height: 100%; width: max-content; min-width: 100%; }
+  .pg-gutter {
+    position: sticky; left: 0; z-index: 4; flex: none; background: var(--bg); color: var(--gutter-fg);
+    text-align: right; user-select: none; box-shadow: 1px 0 0 #8884;
+    pre { margin: 0; padding: var(--pg-pad-y, 8px) 14px var(--pg-pad-y, 8px) 6px; font: inherit; line-height: var(--pg-line-height); position: relative; z-index: 1; }
+    .pg-gutter-cur { position: absolute; left: 0; right: 0; background: var(--cur-line); }
+  }
+  .pg-code { position: relative; flex: none; cursor: text; }
+  .pg-cur-line { position: absolute; left: 0; right: 0; background: var(--cur-line); pointer-events: none; }
+  .pg-decos { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .pg-deco { position: absolute; display: block; }
+  .pg-match { background: #ffd33d55; border-radius: 2px; }
+  .pg-match-cur { background: #ff9632aa; outline: 1px solid #ff9632; }
+  .pg-bracket { background: #7f7f7f40; outline: 1px solid #8888; border-radius: 2px; }
+  .pg-sq { background-repeat: repeat-x; background-position: left calc(100% - 2px); background-size: 6px 3px; height: auto; }
+  .pg-sq-error { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Cpath d='M0 3 L1.5 0 L3 3 L4.5 0 L6 3' fill='none' stroke='%23f14c4c' stroke-width='1'/%3E%3C/svg%3E"); }
+  .pg-sq-warn { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Cpath d='M0 3 L1.5 0 L3 3 L4.5 0 L6 3' fill='none' stroke='%23cca700' stroke-width='1'/%3E%3C/svg%3E"); }
+  .pg-sq-info { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Cpath d='M0 3 L1.5 0 L3 3 L4.5 0 L6 3' fill='none' stroke='%233794ff' stroke-width='1'/%3E%3C/svg%3E"); }
+  .pg-hl, .pg-ta {
+    position: absolute; inset: 0; margin: 0; border: 0; padding: var(--pg-pad-y, 8px) var(--pg-pad-x, 12px); font: inherit; letter-spacing: 0;
+    line-height: var(--pg-line-height); white-space: pre; word-wrap: normal; overflow: hidden; tab-size: 2;
+  }
+  .pg-hl { z-index: 2; pointer-events: none; color: var(--fg); background: transparent; }
+  .pg-ta {
+    z-index: 3; width: 100%; height: 100%; resize: none; outline: none; background: transparent; color: transparent; caret-color: var(--caret);
+    // The textarea sits above the highlighted <pre>, so an opaque selection colour would hide the
+    // tokens underneath. Keep the selection translucent so the coloured code shows through.
+    &::selection { background: var(--sel); color: transparent; }
+  }
+
+  .token {
+    &.comment, &.prolog, &.doctype, &.cdata { color: var(--t-comment); font-style: italic; }
+    &.keyword, &.boolean, &.atrule, &.tag, &.null { color: var(--t-keyword); }
+    &.control, &.module, &.import, &.from { color: var(--t-ctrl); }
+    &.string, &.attr-value, &.template-string, &.char, &.url { color: var(--t-string); }
+    &.number { color: var(--t-number); }
+    &.function, &.function-variable { color: var(--t-func); }
+    &.class-name, &.builtin, &.namespace, &.maybe-class-name { color: var(--t-class); }
+    &.property, &.attr-name, &.parameter, &.constant, &.variable { color: var(--t-prop); }
+    &.regex, &.important { color: var(--t-regex); }
+    &.selector { color: var(--t-sel); }
+    &.punctuation, &.operator { color: var(--t-punct); }
+    &.interpolation-punctuation, &.template-punctuation.interpolation-punctuation { color: var(--t-keyword); }
+    &.template-punctuation { color: var(--t-string); }
+    &.entity { cursor: help; }
+  }
+
+  .pg-find-input, .pg-find-btn { font: 13px/1.2 system-ui, sans-serif; }
+  .pg-find {
+    position: absolute; top: 6px; right: 22px; z-index: 12; background: var(--pop-bg); color: var(--pop-fg); border: 1px solid var(--pop-border);
+    border-radius: 6px; padding: 6px; box-shadow: 0 6px 20px #0006; display: flex; flex-direction: column; gap: 4px;
+    .pg-find-row { display: flex; align-items: center; gap: 4px; }
+    .pg-find-input { background: var(--input-bg); color: var(--pop-fg); border: 1px solid var(--pop-border); border-radius: 3px; padding: 4px 6px; width: 190px; outline: none;
+      &:focus { border-color: #007fd4; } }
+    .pg-find-btn { background: transparent; color: inherit; border: 1px solid transparent; border-radius: 3px; min-width: 24px; height: 24px; cursor: pointer;
+      &:hover { background: #7f7f7f33; } &.pg-on { border-color: #007fd4; background: #007fd433; } &.pg-find-text { padding: 0 8px; border-color: var(--pop-border); } }
+    .pg-find-count { min-width: 64px; text-align: center; font: 12px system-ui, sans-serif; opacity: .8; }
+  }
+
+  .pg-completion {
+    position: absolute; z-index: 20; display: flex; align-items: flex-start; gap: 4px; font: 13px/1.5 system-ui, sans-serif;
+    .pg-comp-list { list-style: none; margin: 0; padding: 2px; min-width: 220px; max-width: 380px; overflow-y: auto; background: var(--pop-bg); color: var(--pop-fg);
+      border: 1px solid var(--pop-border); border-radius: 4px; box-shadow: 0 6px 20px #0006;
+      li { display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 22px; cursor: pointer; white-space: nowrap; border-radius: 2px;
+        &.pg-active { background: var(--pop-active); } &.pg-deprecated .pg-label { text-decoration: line-through; opacity: .7; } }
+      .pg-kind { width: 16px; text-align: center; font-weight: 700; color: #b180d7; flex: none;
+        &[data-kind='function'], &[data-kind='method'] { color: #b180d7; } &[data-kind='class'] { color: #ee9d28; } &[data-kind='property'] { color: #75beff; }
+        &[data-kind='snippet'] { color: #8ab4f8; } &[data-kind='keyword'] { color: #569cd6; } &[data-kind='word'] { opacity: .6; } }
+      .pg-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+      .pg-detail { opacity: .55; font-size: 12px; margin-left: auto; padding-left: 8px; }
+    }
+    .pg-comp-detail { margin: 0; max-width: 340px; max-height: 190px; overflow: auto; padding: 8px 10px; background: var(--pop-bg); color: var(--pop-fg); border: 1px solid var(--pop-border);
+      border-radius: 4px; font: 12px/1.45 inherit; white-space: pre-wrap; font-family: 'Cascadia Code', Consolas, monospace; box-shadow: 0 6px 20px #0006; }
+  }
+
+  .pg-signature, .pg-hover {
+    position: absolute; z-index: 18; max-width: 520px; background: var(--pop-bg); color: var(--pop-fg); border: 1px solid var(--pop-border); border-radius: 4px;
+    padding: 6px 10px; box-shadow: 0 6px 20px #0006; font: 12.5px/1.5 'Cascadia Code', Consolas, monospace; pointer-events: none;
+    pre { margin: 0; white-space: pre-wrap; font: inherit; } p { margin: 6px 0 0; font: 12px/1.45 system-ui, sans-serif; opacity: .85; white-space: pre-wrap; }
+    .pg-param-active { font-weight: 700; color: #4fc1ff; text-decoration: underline; }
+  }
+  .pg-hover-error { border-color: #f14c4c; }
+}

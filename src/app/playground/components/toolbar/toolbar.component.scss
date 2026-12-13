@@ -1,0 +1,32 @@
+.pg-toolbar {
+  display: flex; align-items: center; gap: 6px; padding: 0 10px; height: 44px; background: var(--pg-bar); color: var(--pg-fg);
+  border-bottom: 1px solid var(--pg-border); overflow-x: auto; scrollbar-width: none;
+  .pg-spacer { flex: 1; }
+  .pg-sep { width: 1px; height: 20px; background: var(--pg-border); margin: 0 4px; }
+  .pg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pg-field { display: flex; align-items: center; gap: 6px; flex: none; }
+  .pg-subject-icon { border-radius: 4px; object-fit: cover; }
+  select {
+    height: 30px; border-radius: 6px; border: 1px solid var(--pg-border); background: var(--pg-input); color: var(--pg-fg); padding: 0 8px;
+    font: 500 13px system-ui, sans-serif; cursor: pointer; max-width: 260px;
+    &:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 1px; }
+  }
+  .pg-field-wide select { min-width: 200px; }
+  .pg-icon-btn {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--pg-fg); cursor: pointer; flex: none;
+    mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    &:hover:not(:disabled) { background: var(--pg-hover); }
+    &:disabled { opacity: .35; cursor: default; }
+    &:focus-visible { outline: 2px solid var(--pg-accent); }
+  }
+  .pg-run {
+    display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 14px 0 8px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #2ea043; color: #fff; font: 600 13px system-ui, sans-serif; flex: none;
+    mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    &:hover { background: #3fb950; }
+    &.pg-stop { background: #d73a49; &:hover { background: #e5534b; } }
+    &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  }
+}
+@media (max-width: 700px) { .pg-toolbar { flex-wrap: wrap; height: auto; padding: 4px 8px; overflow: visible; } .pg-toolbar .pg-spacer { display: none; } .pg-toolbar .pg-field-wide { flex: 1; } .pg-toolbar .pg-field-wide select { width: 100%; max-width: none; } .pg-toolbar .pg-sep { display: none; } .pg-toolbar .pg-run span { display: none; } .pg-toolbar .pg-run { padding: 0 6px; } .pg-toolbar .pg-field-wide select { min-width: 120px; } }

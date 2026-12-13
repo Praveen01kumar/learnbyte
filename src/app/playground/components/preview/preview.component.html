@@ -1,0 +1,5 @@
+<div class="pg-preview" *ngIf="{ meta: store.template$ | async, doc: store.frame$ | async } as vm">
+  <p class="pg-note" *ngIf="vm.meta && vm.meta.mode !== RunMode.Frame">This example prints to the Console tab. Web page examples (JavaScript → Web page, Angular) render here.</p>
+  <p class="pg-note" *ngIf="vm.meta && vm.meta.mode === RunMode.Frame && !vm.doc">Press Run to render the page.</p>
+  <iframe #frame class="pg-frame" title="Live preview of your program" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+</div>

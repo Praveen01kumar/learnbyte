@@ -1,0 +1,223 @@
+{
+  "templates": [
+    {
+      "id": "tip-calculator",
+      "title": "Tip calculator",
+      "description": "Interpolation, property and event binding, and class toggling in a single standalone component.",
+      "level": "beginner",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "library-shelf",
+      "title": "Library shelf",
+      "description": "Render a list with *ngFor and trackBy, branch with *ngIf/else and ngSwitch, and filter the data.",
+      "level": "beginner",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "book.model.ts",
+        "shelf.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "cart-input-output",
+      "title": "Cart items with @Input and @Output",
+      "description": "A parent owns the basket while a child row receives data through @Input and reports clicks through @Output.",
+      "level": "beginner",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "cart-item.component.ts",
+        "cart.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "notification-service",
+      "title": "Shared notification service",
+      "description": "One root-provided service injected into two components, one producing toasts and one showing them.",
+      "level": "intermediate",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "notification.service.ts",
+        "save-panel.component.ts",
+        "toast-list.component.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "template-driven-form",
+      "title": "Template-driven booking form",
+      "description": "ngModel, validation messages, ng-valid/ng-touched classes and ngForm for a hotel booking.",
+      "level": "intermediate",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "signup-reactive-form",
+      "title": "Reactive signup form",
+      "description": "FormBuilder, built-in and custom validators, a cross-field password check and valueChanges.",
+      "level": "intermediate",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "validators.ts",
+        "signup.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "pipes-showcase",
+      "title": "Pipes and a custom pipe",
+      "description": "Built-in currency, date, percent, slice and keyvalue pipes plus a hand-written timeAgo pipe.",
+      "level": "intermediate",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "time-ago.pipe.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "search-box-rxjs",
+      "title": "Search box with RxJS",
+      "description": "debounceTime, distinctUntilChanged and switchMap against a slow fake API, with error handling inside the stream.",
+      "level": "advanced",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "recipe-api.service.ts",
+        "search.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "http-interceptor",
+      "title": "HttpClient with interceptors",
+      "description": "provideHttpClient with two functional interceptors: one adds a header, one acts as an offline mock backend.",
+      "level": "advanced",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "auth-header.interceptor.ts",
+        "mock-api.interceptor.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "http-jsonplaceholder",
+      "title": "HttpClient against a real API (needs internet)",
+      "description": "GET with HttpParams and POST with observe: 'response' against jsonplaceholder.typicode.com, so it needs an internet connection.",
+      "level": "intermediate",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "app.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "signals-todo",
+      "title": "Signals to-do list",
+      "description": "signal(), computed() and effect() drive a filtered chore list without any manual bookkeeping.",
+      "level": "advanced",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "todo.component.ts",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "ngmodule-bootstrap",
+      "title": "NgModule bootstrap",
+      "description": "The classic module-based setup: declarations, a custom pipe and directive, a provided service and bootstrapModule.",
+      "level": "advanced",
+      "mode": "frame",
+      "entry": "main.ts",
+      "libs": [
+        "rxjs.umd.min",
+        "angular-lib"
+      ],
+      "files": [
+        "main.ts",
+        "app.module.ts",
+        "app.component.ts",
+        "badge.component.ts",
+        "initials.pipe.ts",
+        "highlight.directive.ts",
+        "staff.service.ts",
+        "styles.css"
+      ]
+    }
+  ]
+}

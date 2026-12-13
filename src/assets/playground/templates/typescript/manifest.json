@@ -1,0 +1,161 @@
+{
+  "templates": [
+    { "id": "types-and-annotations",
+      "title": "Types and annotations: bus ticket counter",
+      "description": "Annotate variables, tuples and function signatures, and see where inference already does the work for you.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "read-the-compiler-errors",
+      "title": "Read the compiler errors",
+      "description": "Three classic type mistakes, each explained next to the red underline, so error messages stop feeling cryptic.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "interfaces-vs-type-aliases",
+      "title": "Interfaces vs type aliases",
+      "description": "Model a hostel mess menu and learn when interface, type, extends, intersections and declaration merging fit best.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "unions-narrowing",
+      "title": "Unions, narrowing and discriminated unions",
+      "description": "Track parcel events with union types, typeof/in/instanceof checks and an exhaustive switch that the compiler verifies.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "enums-const-assertions",
+      "title": "Enums and const assertions",
+      "description": "Compare numeric enums, string enums and as const objects using a plant watering schedule.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "utility-types",
+      "title": "Utility types",
+      "description": "Use Partial, Pick, Omit, Record, Required, Readonly, ReturnType, Parameters and Awaited on a student marks service.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "generics-repository",
+      "title": "Generics: a typed repository",
+      "description": "Write one Repository<T> class with constraints that serves both books and members of a library desk.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "classes-access-modifiers",
+      "title": "Classes, access modifiers and abstract classes",
+      "description": "Build a bank wallet with private, protected, readonly, #private fields, abstract methods and implements.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "modules-across-files",
+      "title": "Modules across files",
+      "description": "Split a cinema booking flow into models, pricing and utils files using named, default and type-only imports.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts",
+        "models.ts",
+        "pricing.ts",
+        "utils/format.ts"
+      ]
+    },
+    { "id": "type-guards-satisfies",
+      "title": "Type guards, assertion functions and satisfies",
+      "description": "Validate unknown data safely, narrow with asserts, and keep precise types with the satisfies operator.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "typed-event-emitter",
+      "title": "A type-safe event emitter",
+      "description": "Tie event names to payload types with generics and keyof so a typo or wrong payload fails at compile time.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "mapped-conditional-template-types",
+      "title": "Mapped, conditional and template-literal types",
+      "description": "Transform types with mapped keys, infer, distributive conditionals and template literals, with type-level assertions.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "decorators-logger",
+      "title": "Decorators: a method logger",
+      "description": "Write class and method decorators (experimental) that register classes, log calls and limit how often a method runs.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    },
+    { "id": "typed-api-client",
+      "title": "Typed API client with fetch",
+      "description": "Call a local virtual HTTP server through a generic, discriminated-result client that stays fully typed.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": [],
+      "files": [
+        "main.ts"
+      ]
+    }
+  ]
+}

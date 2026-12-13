@@ -1,0 +1,11 @@
+<footer class="pg-status" *ngIf="{ d: (store.diagnostics$ | async) ?? [], c: store.cursor$ | async, s: store.status$ | async, i: store.runInfo$ | async, p: store.activePath$ | async, v: ts.version$ | async, ready: ts.ready$ | async, failed: ts.failed$ | async } as vm">
+  <button type="button" class="pg-item" (click)="store.setPanelTab(PanelTab.Problems)" aria-label="Show problems">
+    <mat-icon>error_outline</mat-icon>{{ count(vm.d, Severity.Error) }}
+    <mat-icon>warning_amber</mat-icon>{{ count(vm.d, Severity.Warning) }}
+  </button>
+  <span class="pg-item pg-run" [attr.data-state]="vm.s">{{ statusText(vm.s ?? RunStatus.Idle, vm.i?.ms ?? null, vm.i?.code ?? null) }}</span>
+  <span class="pg-spacer"></span>
+  <span class="pg-item" *ngIf="vm.p">Ln {{ vm.c?.line }}, Col {{ vm.c?.col }}<ng-container *ngIf="vm.c?.selected"> ({{ vm.c?.selected }} selected)</ng-container></span>
+  <span class="pg-item" *ngIf="vm.p">{{ language(vm.p) }}</span>
+  <span class="pg-item">{{ vm.failed ? 'TypeScript unavailable' : vm.ready ? 'TypeScript ' + (vm.v || '') : 'Loading TypeScript…' }}</span>
+</footer>

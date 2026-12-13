@@ -6,6 +6,7 @@ export const routeConfig = {
     courses: 'courses',
     posts: 'posts',
     contact: 'contact',
+    playground: 'playground',
     auth: 'auth',
     version: 'v1',
     veiled: '**'

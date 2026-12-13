@@ -1,0 +1,62 @@
+<div class="pg-editor" [attr.data-theme]="theme" [class.pg-hidden]="!active">
+  <div class="pg-scroller" #scroller (scroll)="onScroll()">
+    <div class="pg-canvas">
+      <div class="pg-gutter" aria-hidden="true">
+        <div class="pg-gutter-cur" #gutterCur></div>
+        <pre #gutterText></pre>
+      </div>
+      <div class="pg-code" #code (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
+        <div class="pg-cur-line" #curLine></div>
+        <div class="pg-decos" #decos aria-hidden="true"></div>
+        <pre class="pg-hl" #hl aria-hidden="true"></pre>
+        <textarea #ta class="pg-ta" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+          [attr.aria-label]="'Code editor: ' + path" (input)="onInput($event)" (keydown)="onKeydown($event)"
+          (keyup)="onKeyup($event)" (pointerup)="onPointerUp()" (blur)="onBlur()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="pg-find" *ngIf="find.open" role="search" (keydown)="$event.stopPropagation()">
+    <div class="pg-find-row">
+      <input #findInput class="pg-find-input" type="text" placeholder="Find" aria-label="Find" [ngModel]="find.query"
+        (ngModelChange)="onFindQueryChange($event)" (keydown)="onFindKeydown($event)">
+      <button type="button" class="pg-find-btn" [class.pg-on]="find.matchCase" (click)="toggleFindOption('matchCase')"
+        title="Match case" aria-label="Match case">Aa</button>
+      <button type="button" class="pg-find-btn" [class.pg-on]="find.regex" (click)="toggleFindOption('regex')"
+        title="Use regular expression" aria-label="Use regular expression">.*</button>
+      <span class="pg-find-count">{{ findLabel }}</span>
+      <button type="button" class="pg-find-btn" (click)="stepMatch(-1)" title="Previous match (Shift+Enter)" aria-label="Previous match">↑</button>
+      <button type="button" class="pg-find-btn" (click)="stepMatch(1)" title="Next match (Enter)" aria-label="Next match">↓</button>
+      <button type="button" class="pg-find-btn" (click)="showReplace = !showReplace" title="Toggle replace" aria-label="Toggle replace">⇄</button>
+      <button type="button" class="pg-find-btn" (click)="closeFind()" title="Close (Esc)" aria-label="Close find">✕</button>
+    </div>
+    <div class="pg-find-row" *ngIf="showReplace">
+      <input class="pg-find-input" type="text" placeholder="Replace" aria-label="Replace with" [(ngModel)]="find.replace"
+        (keydown.enter)="replaceOne()">
+      <button type="button" class="pg-find-btn pg-find-text" (click)="replaceOne()">Replace</button>
+      <button type="button" class="pg-find-btn pg-find-text" (click)="replaceAll()">All</button>
+    </div>
+  </div>
+
+  <div class="pg-completion pg-open" *ngIf="completion.visible" [style.left.px]="completion.x" [style.top.px]="completion.y">
+    <ul class="pg-comp-list" role="listbox" [style.max-height.px]="completionRows * lineHeightPx">
+      <li *ngFor="let item of completion.items; let i = index; trackBy: trackItem" role="option" [class.pg-active]="i === completion.index"
+        [class.pg-deprecated]="item.deprecated" (mousedown)="pickCompletion($event, i)">
+        <span class="pg-kind" [attr.data-kind]="item.kind">{{ kindGlyph(item.kind) }}</span>
+        <span class="pg-label">{{ item.label }}</span>
+        <span class="pg-detail" *ngIf="item.detail">{{ item.detail }}</span>
+      </li>
+    </ul>
+    <pre class="pg-comp-detail" *ngIf="completionDetail">{{ completionDetail }}</pre>
+  </div>
+
+  <div class="pg-signature" *ngIf="signature" [style.left.px]="signaturePos.x" [style.top.px]="signaturePos.y">
+    <code>{{ signature.prefix }}<ng-container *ngFor="let p of signature.params; let i = index"><span [class.pg-param-active]="i === signature.activeParam">{{ p }}</span><ng-container *ngIf="i < signature.params.length - 1">{{ signature.separator }}</ng-container></ng-container>{{ signature.suffix }}</code>
+    <p *ngIf="signature.documentation">{{ signature.documentation }}</p>
+  </div>
+
+  <div class="pg-hover" *ngIf="hover" [class.pg-hover-error]="hover.isDiagnostic" [style.left.px]="hover.x" [style.top.px]="hover.y" role="tooltip">
+    <pre>{{ hover.text }}</pre>
+    <p *ngIf="hover.documentation">{{ hover.documentation }}</p>
+  </div>
+</div>

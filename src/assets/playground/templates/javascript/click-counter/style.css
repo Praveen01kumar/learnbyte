@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff7ec; color: #3b2a1a; text-align: center; }
+.app { max-width: 340px; margin: 28px auto; padding: 20px; }
+h1 { font-size: 1.4rem; margin: 0 0 6px; }
+.hint { font-size: 0.85rem; color: #7a6652; margin-top: 0; }
+.display { font-size: 4rem; font-weight: 700; margin: 12px 0 4px; transition: color 0.2s; }
+.display.low { color: #c0392b; }
+.display.high { color: #1e8e4f; }
+.message { min-height: 1.3em; font-size: 0.9rem; color: #7a6652; }
+.buttons { display: flex; justify-content: center; gap: 14px; margin: 14px 0; }
+.buttons button { width: 72px; height: 72px; font-size: 2rem; border-radius: 50%; border: 0; background: #d9822b; color: #fff; cursor: pointer; }
+.buttons button:active { transform: scale(0.95); }
+.options { display: flex; align-items: center; justify-content: center; gap: 8px; }
+select { padding: 6px; border-radius: 6px; border: 1px solid #c9b79f; }
+.secondary { padding: 6px 12px; border: 1px solid #c9b79f; border-radius: 6px; background: #fff; cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 3px solid #1e6bd6; outline-offset: 2px; }

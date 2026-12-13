@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; padding: 24px; max-width: 420px; margin: 0 auto; }
+input { width: 100%; box-sizing: border-box; padding: 8px; }
+.state { color: #6b7280; }
+.error { color: #b91c1c; }
+.none { color: #9ca3af; list-style: none; }
+.count { font-size: .8rem; color: #9ca3af; }

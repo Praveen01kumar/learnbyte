@@ -1,0 +1,104 @@
+{
+  "templates": [
+    {
+      "id": "connect-first-model",
+      "title": "Connect and define your first model",
+      "description": "Open a connection, define a Plant model, sync the table and watch the SQL Sequelize generates.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "crud-bookstore",
+      "title": "CRUD on a bookstore catalogue",
+      "description": "Create, read, update, delete and count books, including findOrCreate, bulkCreate and increment.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "validation-errors",
+      "title": "Validation, constraints and error handling",
+      "description": "Catch notNull, validator, unique and custom validation failures and read the error details.",
+      "level": "beginner",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "where-order-pagination",
+      "title": "Filtering, sorting and pagination",
+      "description": "Use Op operators, nested or/and conditions, ordering, limit/offset pages and aggregate helpers on a shop inventory.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "one-to-many-include",
+      "title": "One-to-many associations and eager loading",
+      "description": "Link authors to posts with hasMany/belongsTo, use the generated accessors and load related rows with include.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "many-to-many-through",
+      "title": "Many-to-many with a through table",
+      "description": "Enrol students in courses through a join model that carries its own columns such as grade.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "typescript-model-class",
+      "title": "TypeScript model classes",
+      "description": "Declare a typed Model class with InferAttributes, CreationOptional and a few typed queries.",
+      "level": "intermediate",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": ["sequelize-lib"],
+      "files": ["main.ts"]
+    },
+    {
+      "id": "hooks-and-scopes",
+      "title": "Hooks, scopes and soft deletes",
+      "description": "Normalise data with lifecycle hooks, reuse query fragments as scopes and restore paranoid rows.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js"]
+    },
+    {
+      "id": "typescript-wallet-transactions",
+      "title": "Transactions: wallet transfers with rollback",
+      "description": "Move money between wallets in a managed transaction and watch a failed transfer roll back cleanly.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.ts",
+      "libs": ["sequelize-lib"],
+      "files": ["main.ts"]
+    },
+    {
+      "id": "inventory-service",
+      "title": "Inventory service split across files",
+      "description": "Organise models and a service module in separate files, run a migration-style setup and a raw SQL report.",
+      "level": "advanced",
+      "mode": "worker",
+      "entry": "main.js",
+      "libs": ["sequelize-lib"],
+      "files": ["main.js", "models/index.js", "models/product.js", "models/stock-move.js", "services/inventory-service.js"]
+    }
+  ]
+}
