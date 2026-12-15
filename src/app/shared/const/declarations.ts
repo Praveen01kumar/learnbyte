@@ -578,6 +578,7 @@ import { InterfacesComponent } from "src/app/courses/typescript/lesssion/interfa
 import { IntersectionTypesComponent } from "src/app/courses/typescript/lesssion/intersection-types/intersection-types.component";
 import { TypescriptIntroComponent } from "src/app/courses/typescript/lesssion/intro/intro.component";
 import { IntroductionToDecoratorsComponent } from "src/app/courses/typescript/lesssion/introduction-to-decorators/introduction-to-decorators.component";
+import { TypeScriptLessonComponent } from "src/app/courses/typescript/lesssion/ts-lesson/ts-lesson.component";
 import { KeyofComponent } from "src/app/courses/typescript/lesssion/keyof/keyof.component";
 import { LiteralInferenceTypeComponent } from "src/app/courses/typescript/lesssion/literal-inference-type/literal-inference-type.component";
 import { LowercaseTypeComponent } from "src/app/courses/typescript/lesssion/lowercase-type/lowercase-type.component";
@@ -1185,6 +1186,7 @@ const sequelizeComponent = [
 
 const typescriptComponents = [
     TypescriptDashboardComponent,
+    TypeScriptLessonComponent,
     TypescriptIntroComponent,
     InstallingTypeScriptComponent,
     TypescriptVariablesComponent,

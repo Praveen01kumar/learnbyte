@@ -1,0 +1,74 @@
+<ng-template #blockTpl let-block>
+  <p *ngFor="let paragraph of block.paragraphs; trackBy: trackByIndex">{{ paragraph }}</p>
+  <aside class="lesson-analogy" *ngIf="block.analogy"><strong>In everyday terms:</strong> {{ block.analogy }}</aside>
+  <pre class="lesson-diagram" *ngIf="block.diagram"><code>{{ block.diagram }}</code></pre>
+  <ng-container *ngIf="block.tsconfig">
+    <p class="lesson-label">tsconfig.json</p>
+    <prismcode [code]="block.tsconfig" language="json"></prismcode>
+  </ng-container>
+  <ng-container *ngIf="block.shell">
+    <p class="lesson-label">Terminal</p>
+    <prismcode [code]="block.shell" language="bash"></prismcode>
+  </ng-container>
+  <ng-container *ngIf="block.wrongCode">
+    <p class="lesson-label lesson-label-wrong">Wrong way</p>
+    <prismcode [code]="block.wrongCode" language="typescript"></prismcode>
+    <ng-container *ngIf="block.compilerError">
+      <p class="lesson-label lesson-label-wrong">Compiler error</p>
+      <pre class="lesson-console lesson-console-error"><code>{{ block.compilerError }}</code></pre>
+    </ng-container>
+  </ng-container>
+  <ng-container *ngIf="block.code">
+    <p class="lesson-label lesson-label-right" *ngIf="block.wrongCode; else plainLabel">Right way</p>
+    <ng-template #plainLabel><p class="lesson-label">TypeScript</p></ng-template>
+    <prismcode [code]="block.code" language="typescript"></prismcode>
+  </ng-container>
+  <ng-container *ngIf="block.compilerResult">
+    <p class="lesson-label">Compiler result</p>
+    <pre class="lesson-console"><code>{{ block.compilerResult }}</code></pre>
+  </ng-container>
+  <ng-container *ngIf="block.emittedJs">
+    <p class="lesson-label">Emitted JavaScript</p>
+    <prismcode [code]="block.emittedJs" language="javascript"></prismcode>
+  </ng-container>
+  <ng-container *ngIf="block.output">
+    <p class="lesson-label">Runtime output</p>
+    <pre class="lesson-console"><code>{{ block.output }}</code></pre>
+  </ng-container>
+  <aside class="lesson-note" *ngIf="block.note"><strong>Keep in mind:</strong> {{ block.note }}</aside>
+</ng-template>
+
+<section class="lesson-section" [attr.aria-busy]="state.loaded ? 'false' : 'true'" [attr.aria-labelledby]="topicId">
+  <h2 [id]="topicId">{{ outline.heading }}<span class="lesson-badge lesson-badge-inline">{{ outline.level }}</span></h2>
+
+  <ng-container *ngIf="section as loadedSection">
+    <ng-container *ngTemplateOutlet="blockTpl; context: { $implicit: loadedSection }"></ng-container>
+
+    <div class="lesson-subsection" *ngFor="let sub of loadedSection.subsections; let i = index; trackBy: trackByHeading">
+      <!-- Marks the middle of the topic: reaching it prefetches the next topic. -->
+      <div class="half-marker" *ngIf="i === halfIndex(loadedSection)" appInView inViewRootMargin="0px" (inView)="onHalfVisible()"></div>
+      <h3 [id]="subtopicId(i)">{{ sub.heading }}<span class="lesson-badge lesson-badge-inline" *ngIf="sub.level">{{ sub.level }}</span></h3>
+      <ng-container *ngTemplateOutlet="blockTpl; context: { $implicit: sub }"></ng-container>
+    </div>
+
+    <div class="lesson-mistakes" *ngIf="loadedSection.mistakes?.length">
+      <h3>Common mistakes here</h3>
+      <ul><li *ngFor="let mistake of loadedSection.mistakes; trackBy: trackByIndex">{{ mistake }}</li></ul>
+    </div>
+    <div class="lesson-mistakes" *ngIf="loadedSection.edgeCases?.length">
+      <h3>Edge cases and performance notes</h3>
+      <ul><li *ngFor="let item of loadedSection.edgeCases; trackBy: trackByIndex">{{ item }}</li></ul>
+    </div>
+  </ng-container>
+
+  <div *ngIf="!section" class="topic-skeleton" [ngClass]="skeletonClass" appInView (inView)="load()">
+    <p class="topic-skeleton-text" *ngIf="state.loading">Loading this topic...</p>
+    <ul class="topic-skeleton-outline" aria-label="Subtopics in this topic">
+      <li *ngFor="let sub of outline.subtopics; let i = index; trackBy: trackByIndex" [id]="subtopicId(i)">{{ sub.heading }}</li>
+    </ul>
+    <div class="topic-skeleton-error" *ngIf="state.error" role="alert">
+      <p>This topic could not be loaded.</p>
+      <button type="button" (click)="retry()">Retry</button>
+    </div>
+  </div>
+</section>

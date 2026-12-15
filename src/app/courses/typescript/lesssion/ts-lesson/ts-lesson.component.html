@@ -1,0 +1,178 @@
+<ng-container *ngIf="{ value: lesson$ | async } as state">
+<div class="lesson-skeleton" *ngIf="state.value === undefined" aria-busy="true" aria-label="Loading lesson"></div>
+<p class="lesson-missing" *ngIf="state.value === null">This lesson could not be loaded. Please go back to the course menu and try again.</p>
+
+<article class="lesson" *ngIf="state.value as currentLesson">
+  <header class="lesson-header">
+    <h1>{{ currentLesson.title }}</h1>
+    <p class="lesson-subtitle">{{ currentLesson.subtitle }}</p>
+    <p class="lesson-meta">
+      <span class="lesson-badge">{{ currentLesson.level }}</span>
+      <span>{{ currentLesson.readTime }} min read</span>
+      <span>Updated {{ currentLesson.updated }}</span>
+      <span>{{ currentLesson.versions }}</span>
+    </p>
+  </header>
+
+  <section class="lesson-section">
+    <p *ngFor="let paragraph of currentLesson.introduction; trackBy: trackByIndex">{{ paragraph }}</p>
+  </section>
+
+  <section class="lesson-section lesson-prereq" *ngIf="currentLesson.prerequisites.length">
+    <h2 id="prerequisites">Before you start</h2>
+    <ul><li *ngFor="let item of currentLesson.prerequisites; trackBy: trackByIndex">{{ item }}</li></ul>
+  </section>
+
+  <nav class="lesson-toc" aria-label="In this lesson">
+    <p class="lesson-toc-title">In this lesson</p>
+    <ol>
+      <li *ngFor="let topic of currentLesson.topics; let t = index; trackBy: trackByIndex">
+        <a [href]="hrefFor(topicAnchor(t + 1))" (click)="goTo($event, topicAnchor(t + 1))">{{ topic.heading }}</a>
+        <ul *ngIf="topic.subtopics.length">
+          <li *ngFor="let sub of topic.subtopics; let s = index; trackBy: trackByIndex">
+            <a [href]="hrefFor(topicAnchor(t + 1, s + 1))" (click)="goTo($event, topicAnchor(t + 1, s + 1))">{{ sub.heading }}</a>
+          </li>
+        </ul>
+      </li>
+    </ol>
+  </nav>
+
+  <app-lazy-topic
+    *ngFor="let topic of currentLesson.topics; let t = index; trackBy: trackByIndex"
+    [lessonId]="lessonId"
+    [topicNumber]="t + 1"
+    [outline]="topic"
+    [eager]="t === 0"
+    [requested]="isTopicRequested(t + 1)"
+    (loaded)="onTopicLoaded($event)"
+    (halfVisible)="prefetchNext($event)"></app-lazy-topic>
+
+  <section class="lesson-section lesson-project" [attr.aria-busy]="blockStates['mini-project'].loaded ? 'false' : 'true'">
+    <h2 id="mini-project">Mini-project: {{ currentLesson.miniProjectTitle }}</h2>
+    <ng-container *ngIf="miniProject as project; else miniPending">
+      <p *ngFor="let paragraph of project.description; trackBy: trackByIndex">{{ paragraph }}</p>
+      <ng-container *ngIf="project.setup">
+        <p class="lesson-label">Project setup</p>
+        <prismcode [code]="project.setup" language="bash"></prismcode>
+      </ng-container>
+      <p class="lesson-label">TypeScript</p>
+      <prismcode [code]="project.code" language="typescript"></prismcode>
+      <ng-container *ngIf="project.compilerResult">
+        <p class="lesson-label">Compiler result</p>
+        <pre class="lesson-console"><code>{{ project.compilerResult }}</code></pre>
+      </ng-container>
+      <ng-container *ngIf="project.emittedJs">
+        <p class="lesson-label">Emitted JavaScript</p>
+        <prismcode [code]="project.emittedJs" language="javascript"></prismcode>
+      </ng-container>
+      <ng-container *ngIf="project.output">
+        <p class="lesson-label">Runtime output</p>
+        <pre class="lesson-console"><code>{{ project.output }}</code></pre>
+      </ng-container>
+    </ng-container>
+    <ng-template #miniPending>
+      <div class="block-skeleton block-skeleton-lg" appInView (inView)="loadBlock('mini-project')">
+        <p *ngIf="blockStates['mini-project'].loading">Loading the mini-project...</p>
+        <div *ngIf="blockStates['mini-project'].error" role="alert">
+          <p>The mini-project could not be loaded.</p>
+          <button type="button" (click)="loadBlock('mini-project')">Retry</button>
+        </div>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="lesson-section">
+    <h2 id="mistakes-practices">Common mistakes and best practices</h2>
+    <h3>Mistakes that bite people</h3>
+    <ul><li *ngFor="let item of currentLesson.commonMistakes; trackBy: trackByIndex">{{ item }}</li></ul>
+    <h3>Habits worth building</h3>
+    <ul><li *ngFor="let item of currentLesson.bestPractices; trackBy: trackByIndex">{{ item }}</li></ul>
+  </section>
+
+  <section class="lesson-section lesson-practice" [attr.aria-busy]="blockStates.exercises.loaded ? 'false' : 'true'">
+    <h2 id="exercises">Practice exercises</h2>
+    <ng-container *ngIf="exercises as items; else exercisesPending">
+      <details *ngFor="let exercise of items; let i = index; trackBy: trackByIndex">
+        <summary>Exercise {{ i + 1 }}: {{ exercise.title }}</summary>
+        <p>{{ exercise.task }}</p>
+        <p *ngIf="exercise.hint"><em>Hint:</em> {{ exercise.hint }}</p>
+        <p class="lesson-label">Worked solution</p>
+        <prismcode [code]="exercise.solution" language="typescript"></prismcode>
+        <ng-container *ngIf="exercise.expectedOutput">
+          <p class="lesson-label">Expected result</p>
+          <pre class="lesson-console"><code>{{ exercise.expectedOutput }}</code></pre>
+        </ng-container>
+      </details>
+    </ng-container>
+    <ng-template #exercisesPending>
+      <div class="block-skeleton block-skeleton-md" appInView (inView)="loadBlock('exercises')">
+        <p>{{ currentLesson.exerciseCount }} exercises, from warm-up to challenge.</p>
+        <p *ngIf="blockStates.exercises.loading">Loading the exercises...</p>
+        <div *ngIf="blockStates.exercises.error" role="alert">
+          <p>The exercises could not be loaded.</p>
+          <button type="button" (click)="loadBlock('exercises')">Retry</button>
+        </div>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="lesson-section lesson-practice" [attr.aria-busy]="blockStates.interview.loaded ? 'false' : 'true'">
+    <h2 id="interview">Interview questions</h2>
+    <ng-container *ngIf="interviewQuestions as questions; else interviewPending">
+      <details *ngFor="let item of questions; trackBy: trackByIndex">
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+        <prismcode *ngIf="item.code" [code]="item.code" language="typescript"></prismcode>
+      </details>
+    </ng-container>
+    <ng-template #interviewPending>
+      <div class="block-skeleton block-skeleton-sm" appInView (inView)="loadBlock('interview')">
+        <p>{{ currentLesson.interviewCount }} questions with model answers.</p>
+        <p *ngIf="blockStates.interview.loading">Loading the questions...</p>
+        <div *ngIf="blockStates.interview.error" role="alert">
+          <p>The interview questions could not be loaded.</p>
+          <button type="button" (click)="loadBlock('interview')">Retry</button>
+        </div>
+      </div>
+    </ng-template>
+  </section>
+
+  <section class="lesson-section lesson-summary">
+    <h2>Key takeaways</h2>
+    <ul>
+      <li *ngFor="let point of currentLesson.summary; trackBy: trackByIndex">{{ point }}</li>
+    </ul>
+  </section>
+
+  <section class="lesson-section lesson-faq" *ngIf="currentLesson.faq?.length">
+    <h2 id="faq">Frequently asked questions</h2>
+    <div *ngFor="let item of currentLesson.faq; trackBy: trackByIndex">
+      <h3>{{ item.question }}</h3>
+      <p>{{ item.answer }}</p>
+      <prismcode *ngIf="item.code" [code]="item.code" language="typescript"></prismcode>
+    </div>
+  </section>
+
+  <section class="lesson-section lesson-reading">
+    <h2>Further reading</h2>
+    <ul>
+      <li *ngFor="let ref of currentLesson.furtherReading; trackBy: trackByIndex">
+        <a [href]="ref.url" target="_blank" rel="noopener noreferrer">{{ ref.label }}</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="lesson-section lesson-related" *ngIf="currentLesson.related.length">
+    <h2>Related lessons</h2>
+    <ul>
+      <li *ngFor="let link of currentLesson.related; trackBy: trackByIndex"><a [routerLink]="link.path">{{ link.label }}</a></li>
+    </ul>
+  </section>
+
+  <nav class="lesson-pager" aria-label="Previous and next lesson">
+    <a *ngIf="currentLesson.previous as prev" class="lesson-pager-prev" [routerLink]="prev.path" rel="prev">&larr; Previous: {{ prev.label }}</a>
+    <a *ngIf="currentLesson.next as next" class="lesson-pager-next" [routerLink]="next.path" rel="next">Next: {{ next.label }} &rarr;</a>
+  </nav>
+</article>
+
+</ng-container>

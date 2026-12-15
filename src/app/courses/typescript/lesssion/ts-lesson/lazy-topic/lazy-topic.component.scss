@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.lesson-section {
+  margin: 28px 0;
+}
+
+.lesson-section h2 {
+  margin-bottom: 12px;
+}
+
+.lesson-section h3 {
+  margin: 10px 0 6px;
+}
+
+.lesson-subsection {
+  margin: 20px 0 20px 12px;
+  padding-left: 14px;
+  border-left: 3px solid rgba(127, 86, 217, 0.35);
+}
+
+.lesson-analogy {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: rgba(255, 193, 7, 0.14);
+}
+
+.lesson-diagram,
+.lesson-note,
+.lesson-console {
+  border-radius: 6px;
+  padding: 14px 18px;
+  background: rgba(127, 127, 127, 0.1);
+  overflow-x: auto;
+}
+
+.lesson-note {
+  border-left: 4px solid #7f56d9;
+}
+
+.lesson-console {
+  margin: 4px 0 12px;
+  padding: 12px 16px;
+  background: rgba(127, 127, 127, 0.12);
+  white-space: pre;
+  font-size: 0.9rem;
+}
+
+.lesson-console-error {
+  border-left: 4px solid #c0392b;
+}
+
+.lesson-label {
+  margin: 14px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.lesson-label-wrong {
+  color: #c0392b;
+}
+
+.lesson-label-right {
+  color: #1e8449;
+}
+
+.lesson-badge {
+  text-transform: capitalize;
+  border-radius: 12px;
+  padding: 2px 10px;
+  background: rgba(127, 86, 217, 0.15);
+}
+
+.lesson-badge-inline {
+  margin-left: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.lesson-mistakes {
+  margin-top: 14px;
+}
+
+/* Reserved height keeps the page from jumping when the real topic replaces the skeleton. */
+.topic-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(127, 127, 127, 0.06), rgba(127, 127, 127, 0.14), rgba(127, 127, 127, 0.06));
+  padding: 12px 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.skeleton-s {
+  min-height: 3600px;
+}
+
+.skeleton-m {
+  min-height: 4200px;
+}
+
+.skeleton-l {
+  min-height: 4800px;
+}
+
+.topic-skeleton-outline {
+  margin: 0;
+  padding-left: 20px;
+  opacity: 0.55;
+  list-style: none;
+}
+
+.topic-skeleton-text {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.topic-skeleton-error {
+  margin-top: 12px;
+
+  button {
+    cursor: pointer;
+    padding: 6px 16px;
+    border-radius: 6px;
+    border: 1px solid #7f56d9;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+}
+
+.half-marker {
+  height: 1px;
+}

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { TypescriptDashboardComponent } from './dashboard/dashboard.component';
+import { TypeScriptLessonComponent } from './lesssion/ts-lesson/ts-lesson.component';
 import { TypescriptIntroComponent } from './lesssion/intro/intro.component';
 import { courceRoute, routeConfig, tsTopics } from 'src/app/shared/const/const';
 import { LayoutComponent } from 'src/app/shared/components/layout/layout.component';
@@ -150,6 +151,20 @@ const routes: Routes = [
     {
         path: routeConfig?.version, component: LayoutComponent,
         children: [
+            {
+                path: tsTopics?.fundamentals,
+                children: [
+                    { path: routeConfig?.empty, redirectTo: tsTopics?.setup_and_tsc, pathMatch: 'full' },
+                    { path: tsTopics?.setup_and_tsc, component: TypeScriptLessonComponent, data: { lessonId: 'setup-and-tsc' } },
+                    { path: tsTopics?.annotations_and_inference, component: TypeScriptLessonComponent, data: { lessonId: 'annotations-and-inference' } },
+                    { path: tsTopics?.primitive_types, component: TypeScriptLessonComponent, data: { lessonId: 'primitive-types' } },
+                    { path: tsTopics?.arrays_and_tuples, component: TypeScriptLessonComponent, data: { lessonId: 'arrays-and-tuples' } },
+                    { path: tsTopics?.any_unknown_never_void, component: TypeScriptLessonComponent, data: { lessonId: 'any-unknown-never-void' } },
+                    { path: tsTopics?.function_types, component: TypeScriptLessonComponent, data: { lessonId: 'function-types' } },
+                    { path: tsTopics?.object_types, component: TypeScriptLessonComponent, data: { lessonId: 'object-types' } },
+                    { path: tsTopics?.optional_and_readonly, component: TypeScriptLessonComponent, data: { lessonId: 'optional-and-readonly' } },
+                ],
+            },
             {
                 path: tsTopics?.tsintro,
                 children: [

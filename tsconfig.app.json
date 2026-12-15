@@ -9,7 +9,8 @@
     "src/main.ts"
   ],
   "include": [
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "src/app/courses/typescript/lesssion/ts-lessons/**/*.data.ts"
   ],
   "exclude": [
     "src/assets/**"

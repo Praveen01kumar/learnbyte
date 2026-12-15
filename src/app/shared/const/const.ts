@@ -1540,6 +1540,17 @@ export const AngularContent: Content = {
 export const tsTopics = {
 
     tsintro: 'tsintro',
+
+    fundamentals: 'fundamentals',
+    setup_and_tsc: 'setup-and-tsc',
+    annotations_and_inference: 'annotations-and-inference',
+    primitive_types: 'primitive-types',
+    arrays_and_tuples: 'arrays-and-tuples',
+    any_unknown_never_void: 'any-unknown-never-void',
+    function_types: 'function-types',
+    object_types: 'object-types',
+    optional_and_readonly: 'optional-and-readonly',
+
     installing_typeScript: "installingTypeScript",
     variables: "variables",
 
@@ -1707,6 +1718,20 @@ export const TypescriptContent: Content = {
     description: "TypeScript is a strongly-typed superset of JavaScript that adds static typing capabilities to the language. Developed and maintained by Microsoft, TypeScript compiles down to plain JavaScript, enabling developers to write and maintain large-scale JavaScript applications more effectively. TypeScript enhances JavaScript by introducing features such as type annotations, interfaces, enums, generics, and advanced object-oriented programming concepts like classes and inheritance. It provides benefits like improved code maintainability, enhanced code navigation and refactoring tools, and early error detection during development. TypeScript is widely used in both frontend and backend development, especially in projects built with Angular, React, Node.js, and other modern web frameworks.",
     route: courceRoute?.typescript,
     list: [{
+        list_title: "Module 1: Fundamentals",
+        href: tsTopics?.fundamentals,
+        sub_list: [
+            { sub_title: "Setup and the tsc compiler", href: tsTopics?.setup_and_tsc },
+            { sub_title: "Type annotations and inference", href: tsTopics?.annotations_and_inference },
+            { sub_title: "Primitive types", href: tsTopics?.primitive_types },
+            { sub_title: "Arrays and tuples", href: tsTopics?.arrays_and_tuples },
+            { sub_title: "any, unknown, never and void", href: tsTopics?.any_unknown_never_void },
+            { sub_title: "Typing functions", href: tsTopics?.function_types },
+            { sub_title: "Object types", href: tsTopics?.object_types },
+            { sub_title: "Optional and readonly properties", href: tsTopics?.optional_and_readonly },
+        ]
+    },
+    {
         list_title: "Basics of TypeScript",
         href: tsTopics?.tsintro,
         sub_list: [

@@ -22,12 +22,52 @@ You are a content engineer and technical writer for an Angular-based learning we
 Suggested learning order: JavaScript → TypeScript → NodeJs → ExpressJs → Sequelize → NestJs → Angular (or Angular right after TypeScript). List prerequisites per course.
 
 ## 4. Reference Sources (inspiration only)
+
+### JavaScript
 - https://web.dev
 - https://www.w3schools.com/js
 - https://developer.mozilla.org/
 - https://javascript.info/
-- https://www.theodinproject.com/paths/full-stack-javascript
 - https://www.theodinproject.com/paths/full-stack-javascript/courses/javascript
+
+### TypeScript
+- https://www.typescriptlang.org/docs/
+- https://www.typescriptlang.org/
+- https://www.w3schools.com/typescript/
+- https://developer.mozilla.org/
+
+### Angular
+- https://angular.dev
+- https://v16.angular.io/docs
+- https://material.angular.io
+- https://rxjs.dev
+
+### NodeJs
+- https://nodejs.org/docs/latest/api/
+- https://nodejs.org/en/learn
+- https://developer.mozilla.org/
+
+### ExpressJs
+- https://expressjs.com/
+- https://nodejs.org/en/learn
+- https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs
+
+### Sequelize
+- https://sequelize.org/docs/v6/
+- https://sequelize.org/api/v6/
+- https://www.postgresql.org/docs/
+- https://dev.mysql.com/doc/
+
+### NestJs
+- https://docs.nestjs.com/
+- https://typeorm.io/
+- https://swagger.io/docs/
+
+### Rules
+- TypeScript lessons: use the TypeScript sources for coverage, ordering, and accuracy. TypeScript Handbook/docs is the source of truth for behavior.
+- Official docs are the source of truth for every course; tutorial sites (W3Schools, javascript.info, Odin Project) are for coverage and ordering only.
+- Match the version used in the project (Angular 16 docs for Angular; Sequelize v6; TypeScript 5.x).
+- Angular: angular.dev is for concepts only. Verify every API and syntax against v16.angular.io. Never use `@if/@for/@defer`, `input()`, or `model()`.
 
 Use them to:
 - Understand topic coverage and ordering
@@ -45,7 +85,7 @@ Never use them to:
 3. Never reuse the same example as any reference site.
 4. Do not copy headings, lists, or tables from a source.
 5. Quote nothing longer than a short phrase; prefer zero quotes.
-6. Add a "Further reading" section at the end of each lesson with links to official docs (MDN, ECMAScript spec, Angular docs, Node docs).
+6. Add a "Further reading" section at the end of each lesson with links to the official docs of that course (MDN, ECMAScript spec, TypeScript Handbook, Angular docs, Node docs, Express docs, Sequelize docs, NestJS docs).
 7. If a sentence feels close to a source, rewrite it from scratch.
 8. Self-check each lesson against the sources before finishing.
 
@@ -103,7 +143,9 @@ A lesson is a container of topics. Every topic contains subtopics. Every topic A
 ### Subtopic structure (H3)
 1. Short explanation (what it is, when to use it)
 2. Plain-language example (real-world scenario, not code)
-3. Coding example (runnable, own scenario, expected output shown)
+3. Coding example (runnable, own scenario)
+   - TypeScript lessons: typed code, compiler error for the wrong way, emitted JS when relevant, runtime output
+   - Other courses: expected output block
 4. Gotcha or tip (1–3 lines)
 
 ### Example rules
@@ -159,6 +201,14 @@ Per lesson, plan in course JSON:
 - slug, title, level, readTime
 - topics[] (min 5), each with subtopics[] (min 2)
 - Level tag on each topic: beginner / intermediate / advanced
+
+Per-course prerequisites:
+- TypeScript → JavaScript (closures, classes, modules, async/await)
+- Angular → JavaScript, TypeScript
+- NodeJs → JavaScript (async/await, modules)
+- ExpressJs → NodeJs, HTTP basics
+- Sequelize → NodeJs, SQL basics
+- NestJs → TypeScript, NodeJs, ExpressJs
 
 ## 10. Content Data Model
 Store content as typed data, not hard-coded in components.
@@ -340,6 +390,27 @@ export interface ILazyTopicState {
 - Use realistic names (`orderTotal`, `userProfile`), not `foo/bar`, except when teaching naming itself.
 - For backend courses, include folder structure, `package.json` scripts, env handling, and error handling.
 
+### TypeScript course rules
+- TypeScript 5.x. Tag features with the version that introduced them (`satisfies` 4.9, const type parameters 5.0, standard decorators 5.0).
+- Every snippet compiles under `strict`; state extra flags when needed (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
+- No `any`/`unknown` in examples, except in lessons teaching them. Label those clearly.
+- "Wrong way" blocks show the exact compiler error (`TS2322: Type 'string' is not assignable to type 'number'.`).
+- Output has two parts: compiler result and runtime output.
+- Show emitted JavaScript when teaching type erasure, enums, decorators, class fields, or module output.
+- Show the `tsconfig.json` used when a lesson depends on it (`json` tag).
+- Run with `tsc` then `node`; no extra tooling without asking.
+- Lesson examples follow TypeScript Handbook naming (no `I` prefix). The `I` prefix applies only to this website's own source code.
+- Angular 16 supports TypeScript >=4.9.3 <5.2. Mark features newer than that as "course only, not usable in this site's code".
+- Decorators: teach standard decorators (5.0) and `experimentalDecorators` separately. Angular 16 and NestJs use `experimentalDecorators`.
+
+### Backend version pins
+- NodeJs: current LTS only (state the version in every lesson)
+- ExpressJs: 4.x unless the lesson says 5.x
+- Sequelize: v6 (`sequelize` + `sequelize-cli`)
+- NestJs: state the major version in the course intro
+- Database: one primary DB per course (PostgreSQL or MySQL); say which
+- Tag any feature tied to a specific version
+
 ## 15. UI and Accessibility
 - Reuse the shared `code-block` component (copy button, language label, line numbers).
 - Table of contents generated from H2/H3, sticky on desktop.
@@ -390,6 +461,10 @@ export interface ILazyTopicState {
 - [ ] Topics prerendered for crawlers
 - [ ] No performance regressions (bundle size, lazy loading)
 - [ ] Accessibility checked
+- [ ] TypeScript lessons: every snippet compiles under `strict`; compiler errors shown for wrong-way examples
+- [ ] Versions match the project (Angular 16, TS 5.x, Sequelize v6, Node LTS)
+- [ ] No Angular 17+ syntax in any Angular example
+- [ ] Lesson examples don't use the `I` prefix; app code does
 
 ## 19. Output Behavior
 - When asked to add content: output the lesson file(s) and any changed data/code files only.
@@ -400,7 +475,12 @@ export interface ILazyTopicState {
 
 **JavaScript:** setup and syntax, variables and scope, data types, type coercion, operators, control flow, functions, closures, `this`, prototypes, classes, arrays and objects, destructuring/spread/rest, iterators and generators, modules, error handling, DOM, events, event loop, promises, async/await, fetch, storage, regex, dates, Intl, Proxy/Reflect, memory and performance, design patterns, testing.
 
-**TypeScript:** types basics, interfaces vs types, unions/intersections, generics, narrowing, enums, utility types, mapped/conditional types, decorators, modules, tsconfig, strict mode, declaration files.
+**TypeScript:**
+- Module 1 Fundamentals: setup and tsc, annotations and inference, primitives, arrays and tuples, any/unknown/never/void, function typing, object types, optional/readonly
+- Module 2 Core: interfaces vs type aliases, unions and intersections, literal types, narrowing and type guards, discriminated unions, enums and `as const`, classes (access modifiers, abstract, parameter properties)
+- Module 3 Intermediate: generics, constraints, utility types, keyof/typeof/indexed access, mapped types, conditional types and `infer`, template literal types, `satisfies`
+- Module 4 Advanced: decorators, declaration merging, modules and resolution, declaration files (`.d.ts`), tsconfig and strict flags, variance, type-level programming, compiler performance, migrating JS to TS
+- Module 5 Projects: typed REST client, schema validator, inventory CLI
 
 **Angular:** architecture, components, templates, directives, pipes, DI, services, routing, forms (template/reactive), HttpClient, RxJS, interceptors, guards, lazy loading, change detection, signals (as available in 16), testing, performance, Material, SSR/prerender.
 
