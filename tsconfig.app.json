@@ -10,7 +10,7 @@
   ],
   "include": [
     "src/**/*.d.ts",
-    "src/app/courses/typescript/lesssion/ts-lessons/**/*.data.ts"
+    "src/app/courses/typescript/lesson/ts-lessons/**/*.data.ts"
   ],
   "exclude": [
     "src/assets/**"

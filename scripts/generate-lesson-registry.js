@@ -1,6 +1,6 @@
 const ts = require('typescript'), fs = require('fs'), path = require('path');
 process.chdir(path.resolve(__dirname, '..'));
-const dir='src/app/courses/javascript/lesssion/js-lessons';
+const dir='src/app/courses/javascript/lesson/js-lessons';
 const files=fs.readdirSync(dir).filter(f=>f.endsWith('.data.ts')).sort();
 const idToFile=Object.create(null);
 for(const f of files){const out=ts.transpileModule(fs.readFileSync(path.join(dir,f),'utf8'),{compilerOptions:{module:'commonjs',target:'es2020'}});

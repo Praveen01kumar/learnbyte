@@ -1708,6 +1708,30 @@ export const tsTopics = {
     interfaces_type: "interfacesType",
     return_type_void: "returnTypeVoid",
 
+    template_literal_types: "templateLiteralTypes",
+    parameters_nonnullable_instancetype: "parametersNonnullableInstancetype",
+
+    async_and_errors: "asyncAndErrors",
+    async_typing: "asyncTyping",
+    iterators_and_generators: "iteratorsAndGenerators",
+    error_handling_patterns: "errorHandlingPatterns",
+
+    tooling: "tooling",
+    tsconfig_in_depth: "tsconfigInDepth",
+    declaration_files: "declarationFiles",
+    testing_and_linting: "testingAndLinting",
+    migrating_to_typescript: "migratingToTypescript",
+
+    ts_in_practice: "typescriptInPractice",
+    dom_and_event_typing: "domAndEventTyping",
+    typescript_with_node: "typescriptWithNode",
+    typescript_with_angular: "typescriptWithAngular",
+
+    ts_projects: "projects",
+    project_rest_client: "projectRestClient",
+    project_schema_validator: "projectSchemaValidator",
+    project_inventory_cli: "projectInventoryCli",
+
     inter_views: "inter-views",
     inter_views_concept_based: "inter-views-concept-based",
     inter_views_output_based: "inter-views-output-based"
@@ -1735,7 +1759,6 @@ export const TypescriptContent: Content = {
         list_title: "Basics of TypeScript",
         href: tsTopics?.tsintro,
         sub_list: [
-            { sub_title: "Installing TypeScript", href: tsTopics?.installing_typeScript },
             { sub_title: "Variables", href: tsTopics?.variables },
         ]
     },
@@ -1761,9 +1784,6 @@ export const TypescriptContent: Content = {
         list_title: "Interfaces",
         href: tsTopics?.interfaces,
         sub_list: [
-            { sub_title: "Object shape", href: tsTopics?.object_shape },
-            { sub_title: "Optional properties", href: tsTopics?.optional_properties },
-            { sub_title: 'Readonly properties', href: tsTopics?.readonly_properties },
             { sub_title: "Extending interfaces", href: tsTopics?.extending_interfaces },
             { sub_title: "Interface vs. type alias", href: tsTopics?.interface_vs_type_alias },
         ]
@@ -1804,7 +1824,6 @@ export const TypescriptContent: Content = {
         list_title: "Modules",
         href: tsTopics?.modules,
         sub_list: [
-            { sub_title: "Module Basics", href: tsTopics?.module_basics },
             { sub_title: "Exporting/Importing", href: tsTopics?.export_and_import },
             { sub_title: "Default Exports", href: tsTopics?.default_exports },
             { sub_title: "Namespace Imports", href: tsTopics?.namespace_imports },
@@ -1815,7 +1834,6 @@ export const TypescriptContent: Content = {
         list_title: "Namespaces",
         href: tsTopics?.namespaces,
         sub_list: [
-            { sub_title: "Namespaces in TypeScript", href: tsTopics?.namespaces_in_typeScript },
             { sub_title: "Nested Namespaces", href: tsTopics?.nested_namespaces },
             { sub_title: "Declaring Ambient Modules", href: tsTopics?.declaring_ambient_modules },
             { sub_title: "Merging Namespaces", href: tsTopics?.merging_namespaces },
@@ -1825,7 +1843,6 @@ export const TypescriptContent: Content = {
         list_title: "Decorators",
         href: tsTopics?.decorators,
         sub_list: [
-            { sub_title: "Introduction to Decorators", href: tsTopics?.introduction_to_decorators },
             { sub_title: "Class Decorators", href: tsTopics?.class_decorators },
             { sub_title: "Method Decorators", href: tsTopics?.method_decorators },
             { sub_title: "Property Decorators", href: tsTopics?.property_decorators },
@@ -1837,7 +1854,6 @@ export const TypescriptContent: Content = {
         list_title: "Mixins",
         href: tsTopics?.mixins,
         sub_list: [
-            { sub_title: "Implementing Mixins in TypeScript", href: tsTopics?.mixins_in_typeScript },
             { sub_title: "Composition over Inheritance", href: tsTopics?.composition_over_inheritance },
         ]
     },
@@ -1880,11 +1896,7 @@ export const TypescriptContent: Content = {
             { sub_title: "Keyof", href: tsTopics?.keyof },
             { sub_title: "Typeof", href: tsTopics?.typeof },
             { sub_title: "Infer type", href: tsTopics?.infer_type },
-            { sub_title: "Partial type", href: tsTopics?.partial_type },
-            { sub_title: "Required type", href: tsTopics?.required_type },
-            { sub_title: "Extract type", href: tsTopics?.extract_type },
-            { sub_title: "Exclude type", href: tsTopics?.exclude_type },
-            { sub_title: "Duck-Typing", href: tsTopics?.duck_typing },
+            { sub_title: "Template literal types", href: tsTopics?.template_literal_types },
         ]
     },
     {
@@ -1905,24 +1917,20 @@ export const TypescriptContent: Content = {
             { sub_title: "Creating Types from Utility Type", href: tsTopics?.creating_types },
             { sub_title: "Exclude<UnionType, ExcludedMembers>", href: tsTopics?.ut_exclude_type },
             { sub_title: "Uncapitalize<StringType> Template Literal Type", href: tsTopics?.uncapitalize_type },
+            { sub_title: "Parameters, NonNullable and InstanceType", href: tsTopics?.parameters_nonnullable_instancetype },
         ]
     },
     {
         list_title: "Object Oriented Programming",
         href: tsTopics?.oo_programming,
         sub_list: [
-            { sub_title: "Classes & Objects", href: tsTopics?.classes_objects },
             { sub_title: "Standalone Objects", href: tsTopics?.standalone_objects },
-            { sub_title: "Constructors", href: tsTopics?.oo_constructors },
             { sub_title: "Property Modifiers", href: tsTopics?.property_modifiers },
-            { sub_title: "Access Modifiers", href: tsTopics?.oo_access_modifiers },
             { sub_title: "Parameter Properties", href: tsTopics?.parameter_properties },
             { sub_title: "Getters & Setters", href: tsTopics?.getters_setters },
             { sub_title: "Static Methods", href: tsTopics?.static_methods },
             { sub_title: "Index Signatures", href: tsTopics?.index_signatures },
-            { sub_title: "Inheritance", href: tsTopics?.oo_inheritance },
             { sub_title: "Composition", href: tsTopics?.composition },
-            { sub_title: "Interfaces", href: tsTopics?.oo_interfaces },
         ]
     },
     {
@@ -1945,23 +1953,56 @@ export const TypescriptContent: Content = {
             { sub_title: "Generic Object Types", href: tsTopics?.generic_object_types },
             { sub_title: "Call Signatures", href: tsTopics?.call_signatures },
             { sub_title: "Declaring this in a Function", href: tsTopics?.declaring_this_in_function },
-            { sub_title: "Constraints", href: tsTopics?.constraints },
             { sub_title: "Construct Signatures", href: tsTopics?.construct_signatures },
             { sub_title: "Generic Parameter Defaults", href: tsTopics?.generic_parameter_defaults },
             { sub_title: "Unknown Function", href: tsTopics?.unknown_function },
             { sub_title: "Non-null Assertion Operator (Postfix !) Type", href: tsTopics?.non_null_assertion },
-            { sub_title: "Object Type Optional Properties", href: tsTopics?.object_type_optional },
             { sub_title: "strictNullChecks on Type", href: tsTopics?.strictnullchecks_on_type },
             { sub_title: "strictNullChecks off Type", href: tsTopics?.strictnullchecks_off_type },
-            { sub_title: "Accessor", href: tsTopics?.accessor },
             { sub_title: "Ambients Declaration", href: tsTopics?.ambients_declaration },
             { sub_title: "Exhaustiveness checking", href: tsTopics?.exhaustiveness_checking },
             { sub_title: "Writing Good Overloads", href: tsTopics?.writing_good_overloads },
             { sub_title: "Aliases Type", href: tsTopics?.aliases_type },
             { sub_title: "Specifying Type Arguments", href: tsTopics?.specifying_type_arguments },
             { sub_title: "Literal Inference Type", href: tsTopics?.literal_inference_type },
-            { sub_title: "Interfaces Type", href: tsTopics?.interfaces_type },
             { sub_title: "Return type void", href: tsTopics?.return_type_void },
+        ]
+    },
+    {
+        list_title: "Async, Iterators and Errors",
+        href: tsTopics?.async_and_errors,
+        sub_list: [
+            { sub_title: "Typing promises and async/await", href: tsTopics?.async_typing },
+            { sub_title: "Iterators and generators", href: tsTopics?.iterators_and_generators },
+            { sub_title: "Error handling patterns", href: tsTopics?.error_handling_patterns },
+        ]
+    },
+    {
+        list_title: "Tooling and Configuration",
+        href: tsTopics?.tooling,
+        sub_list: [
+            { sub_title: "tsconfig in depth", href: tsTopics?.tsconfig_in_depth },
+            { sub_title: "Writing and publishing .d.ts files", href: tsTopics?.declaration_files },
+            { sub_title: "Testing and linting typed code", href: tsTopics?.testing_and_linting },
+            { sub_title: "Migrating JavaScript to TypeScript", href: tsTopics?.migrating_to_typescript },
+        ]
+    },
+    {
+        list_title: "TypeScript in Practice",
+        href: tsTopics?.ts_in_practice,
+        sub_list: [
+            { sub_title: "DOM and event typing", href: tsTopics?.dom_and_event_typing },
+            { sub_title: "TypeScript with Node.js", href: tsTopics?.typescript_with_node },
+            { sub_title: "TypeScript with Angular", href: tsTopics?.typescript_with_angular },
+        ]
+    },
+    {
+        list_title: "TypeScript Projects",
+        href: tsTopics?.ts_projects,
+        sub_list: [
+            { sub_title: "Project: typed REST client", href: tsTopics?.project_rest_client },
+            { sub_title: "Project: schema validator", href: tsTopics?.project_schema_validator },
+            { sub_title: "Project: inventory CLI", href: tsTopics?.project_inventory_cli },
         ]
     },
     {

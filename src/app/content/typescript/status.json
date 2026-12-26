@@ -1,0 +1,1117 @@
+{
+  "course": "typescript",
+  "items": [
+    {
+      "title": "Getting Started with TypeScript: Setup, the tsc Compiler and tsconfig.json",
+      "slug": "setup-and-tsc",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/setup-and-tsc",
+      "status": "done",
+      "order": 1
+    },
+    {
+      "title": "TypeScript Type Annotations and Type Inference Explained",
+      "slug": "annotations-and-inference",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/annotations-and-inference",
+      "status": "done",
+      "order": 2
+    },
+    {
+      "title": "TypeScript Primitive Types: string, number, boolean, bigint, symbol, null and undefined",
+      "slug": "primitive-types",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/primitive-types",
+      "status": "done",
+      "order": 3
+    },
+    {
+      "title": "TypeScript Arrays and Tuples: Typed Lists, readonly Arrays and Fixed-Length Tuples",
+      "slug": "arrays-and-tuples",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/arrays-and-tuples",
+      "status": "done",
+      "order": 4
+    },
+    {
+      "title": "TypeScript any, unknown, never and void: The Special Types Explained",
+      "slug": "any-unknown-never-void",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/any-unknown-never-void",
+      "status": "done",
+      "order": 5
+    },
+    {
+      "title": "Typing Functions in TypeScript: Parameters, Return Types, Overloads and Callbacks",
+      "slug": "function-types",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/function-types",
+      "status": "done",
+      "order": 6
+    },
+    {
+      "title": "TypeScript Object Types: Shapes, Interfaces, Type Aliases and Index Signatures",
+      "slug": "object-types",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/object-types",
+      "status": "done",
+      "order": 7
+    },
+    {
+      "title": "TypeScript Optional and readonly Properties: ?, readonly, Readonly<T> and as const",
+      "slug": "optional-and-readonly",
+      "componentPath": "src/app/courses/typescript/lesson/ts-lesson/ts-lesson.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/optional-and-readonly",
+      "status": "done",
+      "order": 8
+    },
+    {
+      "title": "Basics of TypeScript",
+      "slug": "tsintro",
+      "componentPath": "src/app/courses/typescript/lesson/intro/intro.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/intro",
+      "status": "done",
+      "order": 9
+    },
+    {
+      "title": "Variables",
+      "slug": "tsintro/variables",
+      "componentPath": "src/app/courses/typescript/lesson/variables/variables.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/variables",
+      "status": "done",
+      "order": 10
+    },
+    {
+      "title": "Data types",
+      "slug": "dataTypes",
+      "componentPath": "src/app/courses/typescript/lesson/data-types/data-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/data-types",
+      "status": "done",
+      "order": 11
+    },
+    {
+      "title": "Functions",
+      "slug": "functions",
+      "componentPath": "src/app/courses/typescript/lesson/functions/functions.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/functions",
+      "status": "done",
+      "order": 12
+    },
+    {
+      "title": "Function declarations",
+      "slug": "functions/declarations",
+      "componentPath": "src/app/courses/typescript/lesson/declarations/declarations.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/declarations",
+      "status": "done",
+      "order": 13
+    },
+    {
+      "title": "Arrow functions",
+      "slug": "functions/arrowFunctions",
+      "componentPath": "src/app/courses/typescript/lesson/arrow-functions/arrow-functions.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/arrow-functions",
+      "status": "done",
+      "order": 14
+    },
+    {
+      "title": "Optional and default parameters",
+      "slug": "functions/parameters",
+      "componentPath": "src/app/courses/typescript/lesson/parameters/parameters.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/parameters",
+      "status": "done",
+      "order": 15
+    },
+    {
+      "title": "Rest parameters",
+      "slug": "functions/restParameters",
+      "componentPath": "src/app/courses/typescript/lesson/rest-parameters/rest-parameters.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/rest-parameters",
+      "status": "done",
+      "order": 16
+    },
+    {
+      "title": "toFixed() Function",
+      "slug": "functions/tofixedFunction",
+      "componentPath": "src/app/courses/typescript/lesson/tofixed-function/tofixed-function.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/tofixed-function",
+      "status": "done",
+      "order": 17
+    },
+    {
+      "title": "toLocaleString() Function",
+      "slug": "functions/tolocalestringFunction",
+      "componentPath": "src/app/courses/typescript/lesson/tolocalestring-function/tolocalestring-function.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/tolocalestring-function",
+      "status": "done",
+      "order": 18
+    },
+    {
+      "title": "toPrecision() Function",
+      "slug": "functions/toprecisionFunction",
+      "componentPath": "src/app/courses/typescript/lesson/toprecision-function/toprecision-function.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/toprecision-function",
+      "status": "done",
+      "order": 19
+    },
+    {
+      "title": "Interfaces",
+      "slug": "interfaces",
+      "componentPath": "src/app/courses/typescript/lesson/interfaces/interfaces.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/interfaces",
+      "status": "done",
+      "order": 20
+    },
+    {
+      "title": "Extending interfaces",
+      "slug": "interfaces/extendingInterfaces",
+      "componentPath": "src/app/courses/typescript/lesson/extending-interfaces/extending-interfaces.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/extending-interfaces",
+      "status": "done",
+      "order": 21
+    },
+    {
+      "title": "Interface vs. type alias",
+      "slug": "interfaces/interfaceVsTypeAlias",
+      "componentPath": "src/app/courses/typescript/lesson/interface-vs-type-alias/interface-vs-type-alias.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/interface-vs-type-alias",
+      "status": "done",
+      "order": 22
+    },
+    {
+      "title": "Classes",
+      "slug": "classes",
+      "componentPath": "src/app/courses/typescript/lesson/classes/classes.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/classes",
+      "status": "done",
+      "order": 23
+    },
+    {
+      "title": "Constructors",
+      "slug": "classes/constructors",
+      "componentPath": "src/app/courses/typescript/lesson/constructors/constructors.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/constructors",
+      "status": "done",
+      "order": 24
+    },
+    {
+      "title": "Properties",
+      "slug": "classes/properties",
+      "componentPath": "src/app/courses/typescript/lesson/properties/properties.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/properties",
+      "status": "done",
+      "order": 25
+    },
+    {
+      "title": "Methods",
+      "slug": "classes/methods",
+      "componentPath": "src/app/courses/typescript/lesson/methods/methods.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/methods",
+      "status": "done",
+      "order": 26
+    },
+    {
+      "title": "Inheritance",
+      "slug": "classes/inheritance",
+      "componentPath": "src/app/courses/typescript/lesson/inheritance/inheritance.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/inheritance",
+      "status": "done",
+      "order": 27
+    },
+    {
+      "title": "Access modifiers",
+      "slug": "classes/accessModifiers",
+      "componentPath": "src/app/courses/typescript/lesson/access-modifiers/access-modifiers.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/access-modifiers",
+      "status": "done",
+      "order": 28
+    },
+    {
+      "title": "Generics",
+      "slug": "generics",
+      "componentPath": "src/app/courses/typescript/lesson/generics/generics.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generics",
+      "status": "done",
+      "order": 29
+    },
+    {
+      "title": "Generic functions",
+      "slug": "generics/genericFunctions",
+      "componentPath": "src/app/courses/typescript/lesson/generic-functions/generic-functions.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-functions",
+      "status": "done",
+      "order": 30
+    },
+    {
+      "title": "Generic classes",
+      "slug": "generics/genericClasses",
+      "componentPath": "src/app/courses/typescript/lesson/generic-classes/generic-classes.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-classes",
+      "status": "done",
+      "order": 31
+    },
+    {
+      "title": "Generic constraints",
+      "slug": "generics/genericConstraints",
+      "componentPath": "src/app/courses/typescript/lesson/generic-constraints/generic-constraints.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-constraints",
+      "status": "done",
+      "order": 32
+    },
+    {
+      "title": "Type inference with generics",
+      "slug": "generics/typeInferenceWithGenerics",
+      "componentPath": "src/app/courses/typescript/lesson/type-inference-with-generics/type-inference-with-generics.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/type-inference-with-generics",
+      "status": "done",
+      "order": 33
+    },
+    {
+      "title": "Generic utilities",
+      "slug": "generics/genericUtilities",
+      "componentPath": "src/app/courses/typescript/lesson/generic-utilities/generic-utilities.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-utilities",
+      "status": "done",
+      "order": 34
+    },
+    {
+      "title": "Enums",
+      "slug": "enums",
+      "componentPath": "src/app/courses/typescript/lesson/enums/enums.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/enums",
+      "status": "done",
+      "order": 35
+    },
+    {
+      "title": "Numeric enums",
+      "slug": "enums/numericEnums",
+      "componentPath": "src/app/courses/typescript/lesson/numeric-enums/numeric-enums.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/numeric-enums",
+      "status": "done",
+      "order": 36
+    },
+    {
+      "title": "String enums",
+      "slug": "enums/stringEnums",
+      "componentPath": "src/app/courses/typescript/lesson/string-enums/string-enums.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/string-enums",
+      "status": "done",
+      "order": 37
+    },
+    {
+      "title": "Computed and constant members",
+      "slug": "enums/computedAndConstantMembers",
+      "componentPath": "src/app/courses/typescript/lesson/computed-and-constant-members/computed-and-constant-members.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/computed-and-constant-members",
+      "status": "done",
+      "order": 38
+    },
+    {
+      "title": "Reverse mapping",
+      "slug": "enums/reverseMapping",
+      "componentPath": "src/app/courses/typescript/lesson/reverse-mapping/reverse-mapping.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/reverse-mapping",
+      "status": "done",
+      "order": 39
+    },
+    {
+      "title": "Modules",
+      "slug": "modules",
+      "componentPath": "src/app/courses/typescript/lesson/modules/modules.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/modules",
+      "status": "done",
+      "order": 40
+    },
+    {
+      "title": "Exporting/Importing",
+      "slug": "modules/exportAndImport",
+      "componentPath": "src/app/courses/typescript/lesson/export-and-import/export-and-import.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/export-and-import",
+      "status": "done",
+      "order": 41
+    },
+    {
+      "title": "Default Exports",
+      "slug": "modules/defaultExports",
+      "componentPath": "src/app/courses/typescript/lesson/default-exports/default-exports.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/default-exports",
+      "status": "done",
+      "order": 42
+    },
+    {
+      "title": "Namespace Imports",
+      "slug": "modules/namespaceImports",
+      "componentPath": "src/app/courses/typescript/lesson/namespace-imports/namespace-imports.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/namespace-imports",
+      "status": "done",
+      "order": 43
+    },
+    {
+      "title": "Re-Exporting",
+      "slug": "modules/reExporting",
+      "componentPath": "src/app/courses/typescript/lesson/re-exporting/re-exporting.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/re-exporting",
+      "status": "done",
+      "order": 44
+    },
+    {
+      "title": "Namespaces",
+      "slug": "namespaces",
+      "componentPath": "src/app/courses/typescript/lesson/namespaces/namespaces.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/namespaces",
+      "status": "done",
+      "order": 45
+    },
+    {
+      "title": "Nested Namespaces",
+      "slug": "namespaces/nestedNamespaces",
+      "componentPath": "src/app/courses/typescript/lesson/nested-namespaces/nested-namespaces.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/nested-namespaces",
+      "status": "done",
+      "order": 46
+    },
+    {
+      "title": "Declaring Ambient Modules",
+      "slug": "namespaces/declaringAmbientModules",
+      "componentPath": "src/app/courses/typescript/lesson/declaring-ambient-modules/declaring-ambient-modules.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/declaring-ambient-modules",
+      "status": "done",
+      "order": 47
+    },
+    {
+      "title": "Merging Namespaces",
+      "slug": "namespaces/mergingNamespaces",
+      "componentPath": "src/app/courses/typescript/lesson/merging-namespaces/merging-namespaces.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/merging-namespaces",
+      "status": "done",
+      "order": 48
+    },
+    {
+      "title": "Decorators",
+      "slug": "decorators",
+      "componentPath": "src/app/courses/typescript/lesson/decorators/decorators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/decorators",
+      "status": "done",
+      "order": 49
+    },
+    {
+      "title": "Class Decorators",
+      "slug": "decorators/classDecorators",
+      "componentPath": "src/app/courses/typescript/lesson/class-decorators/class-decorators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/class-decorators",
+      "status": "done",
+      "order": 50
+    },
+    {
+      "title": "Method Decorators",
+      "slug": "decorators/methodDecorators",
+      "componentPath": "src/app/courses/typescript/lesson/method-decorators/method-decorators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/method-decorators",
+      "status": "done",
+      "order": 51
+    },
+    {
+      "title": "Property Decorators",
+      "slug": "decorators/propertyDecorators",
+      "componentPath": "src/app/courses/typescript/lesson/property-decorators/property-decorators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/property-decorators",
+      "status": "done",
+      "order": 52
+    },
+    {
+      "title": "Parameter Decorators",
+      "slug": "decorators/parameterDecorators",
+      "componentPath": "src/app/courses/typescript/lesson/parameter-decorators/parameter-decorators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/parameter-decorators",
+      "status": "done",
+      "order": 53
+    },
+    {
+      "title": "Decorator Factories",
+      "slug": "decorators/decoratorFactories",
+      "componentPath": "src/app/courses/typescript/lesson/decorator-factories/decorator-factories.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/decorator-factories",
+      "status": "done",
+      "order": 54
+    },
+    {
+      "title": "Mixins",
+      "slug": "mixins",
+      "componentPath": "src/app/courses/typescript/lesson/mixins/mixins.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/mixins",
+      "status": "done",
+      "order": 55
+    },
+    {
+      "title": "Composition over Inheritance",
+      "slug": "mixins/compositionOverInheritance",
+      "componentPath": "src/app/courses/typescript/lesson/composition-over-inheritance/composition-over-inheritance.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/composition-over-inheritance",
+      "status": "done",
+      "order": 56
+    },
+    {
+      "title": "Contextual typing",
+      "slug": "typeInference/contextualTyping",
+      "componentPath": "src/app/courses/typescript/lesson/contextual-typing/contextual-typing.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/contextual-typing",
+      "status": "done",
+      "order": 57
+    },
+    {
+      "title": "Best common type",
+      "slug": "typeInference/bestCommonType",
+      "componentPath": "src/app/courses/typescript/lesson/best-common-type/best-common-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/best-common-type",
+      "status": "done",
+      "order": 58
+    },
+    {
+      "title": "Type widening and narrowing",
+      "slug": "typeInference/typeWideningAndNarrowing",
+      "componentPath": "src/app/courses/typescript/lesson/type-widening-and-narrowing/type-widening-and-narrowing.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/type-widening-and-narrowing",
+      "status": "done",
+      "order": 59
+    },
+    {
+      "title": "Definite assignment assertions",
+      "slug": "typeInference/definiteAssignmentAssertions",
+      "componentPath": "src/app/courses/typescript/lesson/definite-assignment-assertions/definite-assignment-assertions.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/definite-assignment-assertions",
+      "status": "done",
+      "order": 60
+    },
+    {
+      "title": "Type Guards",
+      "slug": "typeGuards",
+      "componentPath": "src/app/courses/typescript/lesson/type-guards/type-guards.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/type-guards",
+      "status": "done",
+      "order": 61
+    },
+    {
+      "title": "typeof type guards",
+      "slug": "typeGuards/typeofTypeGuards",
+      "componentPath": "src/app/courses/typescript/lesson/typeof-type-guards/typeof-type-guards.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/typeof-type-guards",
+      "status": "done",
+      "order": 62
+    },
+    {
+      "title": "instanceof type guards",
+      "slug": "typeGuards/instanceofTypeGuards",
+      "componentPath": "src/app/courses/typescript/lesson/instanceof-type-guards/instanceof-type-guards.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/instanceof-type-guards",
+      "status": "done",
+      "order": 63
+    },
+    {
+      "title": "User-defined type guards",
+      "slug": "typeGuards/userDefinedTypeGuards",
+      "componentPath": "src/app/courses/typescript/lesson/user-defined-type-guards/user-defined-type-guards.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/user-defined-type-guards",
+      "status": "done",
+      "order": 64
+    },
+    {
+      "title": "Union and Intersection Types",
+      "slug": "unionAndIntersectionTypes",
+      "componentPath": "src/app/courses/typescript/lesson/union-and-intersection-types/union-and-intersection-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/union-and-intersection-types",
+      "status": "done",
+      "order": 65
+    },
+    {
+      "title": "Union types",
+      "slug": "unionAndIntersectionTypes/unionTypes",
+      "componentPath": "src/app/courses/typescript/lesson/union-types/union-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/union-types",
+      "status": "done",
+      "order": 66
+    },
+    {
+      "title": "Intersection types",
+      "slug": "unionAndIntersectionTypes/intersectionTypes",
+      "componentPath": "src/app/courses/typescript/lesson/intersection-types/intersection-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/intersection-types",
+      "status": "done",
+      "order": 67
+    },
+    {
+      "title": "Discriminated unions",
+      "slug": "unionAndIntersectionTypes/discriminatedUnions",
+      "componentPath": "src/app/courses/typescript/lesson/discriminated-unions/discriminated-unions.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/discriminated-unions",
+      "status": "done",
+      "order": 68
+    },
+    {
+      "title": "Advanced Types",
+      "slug": "advancedTypes",
+      "componentPath": "src/app/courses/typescript/lesson/advanced-types/advanced-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/advanced-types",
+      "status": "done",
+      "order": 69
+    },
+    {
+      "title": "Conditional types",
+      "slug": "advancedTypes/conditionalTypes",
+      "componentPath": "src/app/courses/typescript/lesson/conditional-types/conditional-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/conditional-types",
+      "status": "done",
+      "order": 70
+    },
+    {
+      "title": "Mapped types",
+      "slug": "advancedTypes/mappedTypes",
+      "componentPath": "src/app/courses/typescript/lesson/mapped-types/mapped-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/mapped-types",
+      "status": "done",
+      "order": 71
+    },
+    {
+      "title": "Index types",
+      "slug": "advancedTypes/indexTypes",
+      "componentPath": "src/app/courses/typescript/lesson/index-types/index-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/index-types",
+      "status": "done",
+      "order": 72
+    },
+    {
+      "title": "Tuple types",
+      "slug": "advancedTypes/tupleTypes",
+      "componentPath": "src/app/courses/typescript/lesson/tuple-types/tuple-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/tuple-types",
+      "status": "done",
+      "order": 73
+    },
+    {
+      "title": "Keyof",
+      "slug": "advancedTypes/keyof",
+      "componentPath": "src/app/courses/typescript/lesson/keyof/keyof.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/keyof",
+      "status": "done",
+      "order": 74
+    },
+    {
+      "title": "Typeof",
+      "slug": "advancedTypes/typeof",
+      "componentPath": "src/app/courses/typescript/lesson/typeof/typeof.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/typeof",
+      "status": "done",
+      "order": 75
+    },
+    {
+      "title": "Infer type",
+      "slug": "advancedTypes/inferType",
+      "componentPath": "src/app/courses/typescript/lesson/infer-type/infer-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/infer-type",
+      "status": "done",
+      "order": 76
+    },
+    {
+      "title": "Template literal types",
+      "slug": "advancedTypes/templateLiteralTypes",
+      "componentPath": "src/app/courses/typescript/lesson/template-literal-types/template-literal-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/template-literal-types",
+      "status": "done",
+      "order": 77
+    },
+    {
+      "title": "Utility Type",
+      "slug": "utilityType",
+      "componentPath": "src/app/courses/typescript/lesson/utility-type/utility-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/utility-type",
+      "status": "done",
+      "order": 78
+    },
+    {
+      "title": "Partial<Type>",
+      "slug": "utilityType/utPartialType",
+      "componentPath": "src/app/courses/typescript/lesson/ut-partial-type/ut-partial-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/ut-partial-type",
+      "status": "done",
+      "order": 79
+    },
+    {
+      "title": "Record<Keys, Type>",
+      "slug": "utilityType/recordType",
+      "componentPath": "src/app/courses/typescript/lesson/record-type/record-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/record-type",
+      "status": "done",
+      "order": 80
+    },
+    {
+      "title": "Awaited<Type>",
+      "slug": "utilityType/awaitedType",
+      "componentPath": "src/app/courses/typescript/lesson/awaited-type/awaited-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/awaited-type",
+      "status": "done",
+      "order": 81
+    },
+    {
+      "title": "Required<Type>",
+      "slug": "utilityType/utRequiredType",
+      "componentPath": "src/app/courses/typescript/lesson/ut-required-type/ut-required-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/ut-required-type",
+      "status": "done",
+      "order": 82
+    },
+    {
+      "title": "Omit<Type, Keys>",
+      "slug": "utilityType/omitType",
+      "componentPath": "src/app/courses/typescript/lesson/omit-type/omit-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/omit-type",
+      "status": "done",
+      "order": 83
+    },
+    {
+      "title": "Pick<Type, Keys>",
+      "slug": "utilityType/pickType",
+      "componentPath": "src/app/courses/typescript/lesson/pick-type/pick-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/pick-type",
+      "status": "done",
+      "order": 84
+    },
+    {
+      "title": "Extract<Type, Union>",
+      "slug": "utilityType/utExtractType",
+      "componentPath": "src/app/courses/typescript/lesson/ut-extract-type/ut-extract-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/ut-extract-type",
+      "status": "done",
+      "order": 85
+    },
+    {
+      "title": "Capitalize <StringType>",
+      "slug": "utilityType/capitalizeType",
+      "componentPath": "src/app/courses/typescript/lesson/capitalize-type/capitalize-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/capitalize-type",
+      "status": "done",
+      "order": 86
+    },
+    {
+      "title": "Lowercase <StringType>",
+      "slug": "utilityType/lowercaseType",
+      "componentPath": "src/app/courses/typescript/lesson/lowercase-type/lowercase-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/lowercase-type",
+      "status": "done",
+      "order": 87
+    },
+    {
+      "title": "ConstructorParameters<Type>",
+      "slug": "utilityType/constructorParametersType",
+      "componentPath": "src/app/courses/typescript/lesson/constructor-parameters-type/constructor-parameters-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/constructor-parameters-type",
+      "status": "done",
+      "order": 88
+    },
+    {
+      "title": "ReturnType <Type>",
+      "slug": "utilityType/returntype",
+      "componentPath": "src/app/courses/typescript/lesson/returntype/returntype.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/returntype",
+      "status": "done",
+      "order": 89
+    },
+    {
+      "title": "Creating Types from Utility Type",
+      "slug": "utilityType/creatingTypes",
+      "componentPath": "src/app/courses/typescript/lesson/creating-types/creating-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/creating-types",
+      "status": "done",
+      "order": 90
+    },
+    {
+      "title": "Exclude<UnionType, ExcludedMembers>",
+      "slug": "utilityType/utExcludeType",
+      "componentPath": "src/app/courses/typescript/lesson/ut-exclude-type/ut-exclude-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/ut-exclude-type",
+      "status": "done",
+      "order": 91
+    },
+    {
+      "title": "Uncapitalize<StringType> Template Literal Type",
+      "slug": "utilityType/uncapitalizeType",
+      "componentPath": "src/app/courses/typescript/lesson/uncapitalize-type/uncapitalize-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/uncapitalize-type",
+      "status": "done",
+      "order": 92
+    },
+    {
+      "title": "Parameters, NonNullable and InstanceType",
+      "slug": "utilityType/parametersNonnullableInstancetype",
+      "componentPath": "src/app/courses/typescript/lesson/parameters-nonnullable-instancetype/parameters-nonnullable-instancetype.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/parameters-nonnullable-instancetype",
+      "status": "done",
+      "order": 93
+    },
+    {
+      "title": "Object Oriented Programming",
+      "slug": "ooProgramming",
+      "componentPath": "src/app/courses/typescript/lesson/oo-programming/oo-programming.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/oo-programming",
+      "status": "done",
+      "order": 94
+    },
+    {
+      "title": "Standalone Objects",
+      "slug": "ooProgramming/standaloneObjects",
+      "componentPath": "src/app/courses/typescript/lesson/standalone-objects/standalone-objects.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/standalone-objects",
+      "status": "done",
+      "order": 95
+    },
+    {
+      "title": "Property Modifiers",
+      "slug": "ooProgramming/propertyModifiers",
+      "componentPath": "src/app/courses/typescript/lesson/property-modifiers/property-modifiers.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/property-modifiers",
+      "status": "done",
+      "order": 96
+    },
+    {
+      "title": "Parameter Properties",
+      "slug": "ooProgramming/parameterProperties",
+      "componentPath": "src/app/courses/typescript/lesson/parameter-properties/parameter-properties.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/parameter-properties",
+      "status": "done",
+      "order": 97
+    },
+    {
+      "title": "Getters & Setters",
+      "slug": "ooProgramming/gettersSetters",
+      "componentPath": "src/app/courses/typescript/lesson/getters-setters/getters-setters.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/getters-setters",
+      "status": "done",
+      "order": 98
+    },
+    {
+      "title": "Static Methods",
+      "slug": "ooProgramming/staticMethods",
+      "componentPath": "src/app/courses/typescript/lesson/static-methods/static-methods.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/static-methods",
+      "status": "done",
+      "order": 99
+    },
+    {
+      "title": "Index Signatures",
+      "slug": "ooProgramming/indexSignatures",
+      "componentPath": "src/app/courses/typescript/lesson/index-signatures/index-signatures.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/index-signatures",
+      "status": "done",
+      "order": 100
+    },
+    {
+      "title": "Composition",
+      "slug": "ooProgramming/composition",
+      "componentPath": "src/app/courses/typescript/lesson/composition/composition.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/composition",
+      "status": "done",
+      "order": 101
+    },
+    {
+      "title": "Methods",
+      "slug": "methodsM",
+      "componentPath": "src/app/courses/typescript/lesson/methods-m/methods-m.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/methods-m",
+      "status": "done",
+      "order": 102
+    },
+    {
+      "title": "Number valueOf() Method",
+      "slug": "methodsM/valueOfMethod",
+      "componentPath": "src/app/courses/typescript/lesson/value-of-method/value-of-method.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/value-of-method",
+      "status": "done",
+      "order": 103
+    },
+    {
+      "title": "Array toString() Method",
+      "slug": "methodsM/tostringMethod",
+      "componentPath": "src/app/courses/typescript/lesson/tostring-method/tostring-method.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/tostring-method",
+      "status": "done",
+      "order": 104
+    },
+    {
+      "title": "toExponential() Method",
+      "slug": "methodsM/toexponentialMethod",
+      "componentPath": "src/app/courses/typescript/lesson/toexponential-method/toexponential-method.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/toexponential-method",
+      "status": "done",
+      "order": 105
+    },
+    {
+      "title": "Method Overriding",
+      "slug": "methodsM/methodOverriding",
+      "componentPath": "src/app/courses/typescript/lesson/method-overriding/method-overriding.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/method-overriding",
+      "status": "done",
+      "order": 106
+    },
+    {
+      "title": "Array Methods",
+      "slug": "methodsM/arrayMethods",
+      "componentPath": "src/app/courses/typescript/lesson/array-methods/array-methods.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/array-methods",
+      "status": "done",
+      "order": 107
+    },
+    {
+      "title": "String Methods",
+      "slug": "methodsM/stringMethods",
+      "componentPath": "src/app/courses/typescript/lesson/string-methods/string-methods.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/string-methods",
+      "status": "done",
+      "order": 108
+    },
+    {
+      "title": "Object Methods",
+      "slug": "methodsM/objectMethods",
+      "componentPath": "src/app/courses/typescript/lesson/object-methods/object-methods.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/object-methods",
+      "status": "done",
+      "order": 109
+    },
+    {
+      "title": "Advance",
+      "slug": "advance",
+      "componentPath": "src/app/courses/typescript/lesson/advance/advance.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/advance",
+      "status": "done",
+      "order": 110
+    },
+    {
+      "title": "Generic Object Types",
+      "slug": "advance/genericObjectTypes",
+      "componentPath": "src/app/courses/typescript/lesson/generic-object-types/generic-object-types.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-object-types",
+      "status": "done",
+      "order": 111
+    },
+    {
+      "title": "Call Signatures",
+      "slug": "advance/callSignatures",
+      "componentPath": "src/app/courses/typescript/lesson/call-signatures/call-signatures.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/call-signatures",
+      "status": "done",
+      "order": 112
+    },
+    {
+      "title": "Declaring this in a Function",
+      "slug": "advance/declaringThisInFunction",
+      "componentPath": "src/app/courses/typescript/lesson/declaring-this-in-function/declaring-this-in-function.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/declaring-this-in-function",
+      "status": "done",
+      "order": 113
+    },
+    {
+      "title": "Construct Signatures",
+      "slug": "advance/constructSignatures",
+      "componentPath": "src/app/courses/typescript/lesson/construct-signatures/construct-signatures.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/construct-signatures",
+      "status": "done",
+      "order": 114
+    },
+    {
+      "title": "Generic Parameter Defaults",
+      "slug": "advance/genericParameterDefaults",
+      "componentPath": "src/app/courses/typescript/lesson/generic-parameter-defaults/generic-parameter-defaults.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/generic-parameter-defaults",
+      "status": "done",
+      "order": 115
+    },
+    {
+      "title": "Unknown Function",
+      "slug": "advance/unknownFunction",
+      "componentPath": "src/app/courses/typescript/lesson/unknown-function/unknown-function.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/unknown-function",
+      "status": "done",
+      "order": 116
+    },
+    {
+      "title": "Non-null Assertion Operator (Postfix !) Type",
+      "slug": "advance/nonNullAssertion",
+      "componentPath": "src/app/courses/typescript/lesson/non-null-assertion/non-null-assertion.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/non-null-assertion",
+      "status": "done",
+      "order": 117
+    },
+    {
+      "title": "strictNullChecks on Type",
+      "slug": "advance/strictnullchecksOnType",
+      "componentPath": "src/app/courses/typescript/lesson/strictnullchecks-on-type/strictnullchecks-on-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/strictnullchecks-on-type",
+      "status": "done",
+      "order": 118
+    },
+    {
+      "title": "strictNullChecks off Type",
+      "slug": "advance/strictnullchecksOffType",
+      "componentPath": "src/app/courses/typescript/lesson/strictnullchecks-off-type/strictnullchecks-off-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/strictnullchecks-off-type",
+      "status": "done",
+      "order": 119
+    },
+    {
+      "title": "Ambients Declaration",
+      "slug": "advance/ambientsDeclaration",
+      "componentPath": "src/app/courses/typescript/lesson/ambients-declaration/ambients-declaration.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/ambients-declaration",
+      "status": "done",
+      "order": 120
+    },
+    {
+      "title": "Exhaustiveness checking",
+      "slug": "advance/exhaustivenessChecking",
+      "componentPath": "src/app/courses/typescript/lesson/exhaustiveness-checking/exhaustiveness-checking.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/exhaustiveness-checking",
+      "status": "done",
+      "order": 121
+    },
+    {
+      "title": "Writing Good Overloads",
+      "slug": "advance/writingGoodOverloads",
+      "componentPath": "src/app/courses/typescript/lesson/writing-good-overloads/writing-good-overloads.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/writing-good-overloads",
+      "status": "done",
+      "order": 122
+    },
+    {
+      "title": "Aliases Type",
+      "slug": "advance/aliasesType",
+      "componentPath": "src/app/courses/typescript/lesson/aliases-type/aliases-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/aliases-type",
+      "status": "done",
+      "order": 123
+    },
+    {
+      "title": "Specifying Type Arguments",
+      "slug": "advance/specifyingTypeArguments",
+      "componentPath": "src/app/courses/typescript/lesson/specifying-type-arguments/specifying-type-arguments.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/specifying-type-arguments",
+      "status": "done",
+      "order": 124
+    },
+    {
+      "title": "Literal Inference Type",
+      "slug": "advance/literalInferenceType",
+      "componentPath": "src/app/courses/typescript/lesson/literal-inference-type/literal-inference-type.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/literal-inference-type",
+      "status": "done",
+      "order": 125
+    },
+    {
+      "title": "Return type void",
+      "slug": "advance/returnTypeVoid",
+      "componentPath": "src/app/courses/typescript/lesson/return-type-void/return-type-void.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/return-type-void",
+      "status": "done",
+      "order": 126
+    },
+    {
+      "title": "Typing promises and async/await",
+      "slug": "asyncAndErrors/asyncTyping",
+      "componentPath": "src/app/courses/typescript/lesson/async-typing/async-typing.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/async-typing",
+      "status": "done",
+      "order": 127
+    },
+    {
+      "title": "Iterators and generators",
+      "slug": "asyncAndErrors/iteratorsAndGenerators",
+      "componentPath": "src/app/courses/typescript/lesson/iterators-and-generators/iterators-and-generators.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/iterators-and-generators",
+      "status": "done",
+      "order": 128
+    },
+    {
+      "title": "Error handling patterns",
+      "slug": "asyncAndErrors/errorHandlingPatterns",
+      "componentPath": "src/app/courses/typescript/lesson/error-handling-patterns/error-handling-patterns.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/error-handling-patterns",
+      "status": "done",
+      "order": 129
+    },
+    {
+      "title": "tsconfig in depth",
+      "slug": "tooling/tsconfigInDepth",
+      "componentPath": "src/app/courses/typescript/lesson/tsconfig-in-depth/tsconfig-in-depth.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/tsconfig-in-depth",
+      "status": "done",
+      "order": 130
+    },
+    {
+      "title": "Writing and publishing .d.ts files",
+      "slug": "tooling/declarationFiles",
+      "componentPath": "src/app/courses/typescript/lesson/declaration-files/declaration-files.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/declaration-files",
+      "status": "done",
+      "order": 131
+    },
+    {
+      "title": "Testing and linting typed code",
+      "slug": "tooling/testingAndLinting",
+      "componentPath": "src/app/courses/typescript/lesson/testing-and-linting/testing-and-linting.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/testing-and-linting",
+      "status": "done",
+      "order": 132
+    },
+    {
+      "title": "Migrating JavaScript to TypeScript",
+      "slug": "tooling/migratingToTypescript",
+      "componentPath": "src/app/courses/typescript/lesson/migrating-to-typescript/migrating-to-typescript.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/migrating-to-typescript",
+      "status": "done",
+      "order": 133
+    },
+    {
+      "title": "DOM and event typing",
+      "slug": "typescriptInPractice/domAndEventTyping",
+      "componentPath": "src/app/courses/typescript/lesson/dom-and-event-typing/dom-and-event-typing.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/dom-and-event-typing",
+      "status": "done",
+      "order": 134
+    },
+    {
+      "title": "TypeScript with Node.js",
+      "slug": "typescriptInPractice/typescriptWithNode",
+      "componentPath": "src/app/courses/typescript/lesson/typescript-with-node/typescript-with-node.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/typescript-with-node",
+      "status": "done",
+      "order": 135
+    },
+    {
+      "title": "TypeScript with Angular",
+      "slug": "typescriptInPractice/typescriptWithAngular",
+      "componentPath": "src/app/courses/typescript/lesson/typescript-with-angular/typescript-with-angular.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/typescript-with-angular",
+      "status": "done",
+      "order": 136
+    },
+    {
+      "title": "Project: typed REST client",
+      "slug": "projects/projectRestClient",
+      "componentPath": "src/app/courses/typescript/lesson/project-rest-client/project-rest-client.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/project-rest-client",
+      "status": "done",
+      "order": 137
+    },
+    {
+      "title": "Project: schema validator",
+      "slug": "projects/projectSchemaValidator",
+      "componentPath": "src/app/courses/typescript/lesson/project-schema-validator/project-schema-validator.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/project-schema-validator",
+      "status": "done",
+      "order": 138
+    },
+    {
+      "title": "Project: inventory CLI",
+      "slug": "projects/projectInventoryCli",
+      "componentPath": "src/app/courses/typescript/lesson/project-inventory-cli/project-inventory-cli.component.ts",
+      "contentPath": "src/app/courses/typescript/lesson/ts-lessons/project-inventory-cli",
+      "status": "done",
+      "order": 139
+    }
+  ]
+}

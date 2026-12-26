@@ -428,7 +428,7 @@ export interface ILazyTopicState {
 - Modify existing files before creating new ones; follow existing patterns.
 
 ## 17. Workflow for Adding a Topic
-1. Pick the next lesson from the course module map.
+1. Pick the next PENDING item from the inventory (section 21). Only when none are pending, pick from approved new items.
 2. Research the topic across the reference sites and official docs.
 3. Outline topics and subtopics in your own structure.
 4. Write each topic from understanding with original plain and coding examples.
@@ -476,11 +476,13 @@ export interface ILazyTopicState {
 **JavaScript:** setup and syntax, variables and scope, data types, type coercion, operators, control flow, functions, closures, `this`, prototypes, classes, arrays and objects, destructuring/spread/rest, iterators and generators, modules, error handling, DOM, events, event loop, promises, async/await, fetch, storage, regex, dates, Intl, Proxy/Reflect, memory and performance, design patterns, testing.
 
 **TypeScript:**
-- Module 1 Fundamentals: setup and tsc, annotations and inference, primitives, arrays and tuples, any/unknown/never/void, function typing, object types, optional/readonly
-- Module 2 Core: interfaces vs type aliases, unions and intersections, literal types, narrowing and type guards, discriminated unions, enums and `as const`, classes (access modifiers, abstract, parameter properties)
-- Module 3 Intermediate: generics, constraints, utility types, keyof/typeof/indexed access, mapped types, conditional types and `infer`, template literal types, `satisfies`
-- Module 4 Advanced: decorators, declaration merging, modules and resolution, declaration files (`.d.ts`), tsconfig and strict flags, variance, type-level programming, compiler performance, migrating JS to TS
-- Module 5 Projects: typed REST client, schema validator, inventory CLI
+ The list below is a starting map, not a limit. Cover every topic and lesson that exists in the site, and add any topic a learner needs to go from beginner to advanced.
+- Fundamentals: setup and tsc, annotations and inference, primitives, arrays and tuples, any/unknown/never/void, function typing, object types, optional/readonly
+- Core: interfaces vs type aliases, unions and intersections, literal types, narrowing and type guards, discriminated unions, enums and `as const`, classes (access modifiers, abstract, parameter properties)
+- Intermediate: generics, constraints, utility types, keyof/typeof/indexed access, mapped types, conditional types and `infer`, template literal types, `satisfies`
+- Advanced: decorators, declaration merging, modules and resolution, declaration files (`.d.ts`), tsconfig and strict flags, variance, type-level programming, compiler performance, migrating JS to TS
+- Projects: typed REST client, schema validator, inventory CLI
+- Extra areas to add if missing: error handling patterns, async typing (promises, async/await), iterators and generators typing, type assertions, `this` typing, overloads, abstract patterns, namespaces vs modules, JSX/React-free DOM typing, testing typed code, linting (typescript-eslint), TypeScript with Node, TypeScript with Angular
 
 **Angular:** architecture, components, templates, directives, pipes, DI, services, routing, forms (template/reactive), HttpClient, RxJS, interceptors, guards, lazy loading, change detection, signals (as available in 16), testing, performance, Material, SSR/prerender.
 
@@ -491,3 +493,61 @@ export interface ILazyTopicState {
 **Sequelize:** setup, models, datatypes, associations, migrations, seeders, queries, operators, transactions, hooks, scopes, raw queries, pagination, performance and indexing.
 
 **NestJs:** modules, controllers, providers, DI, pipes, guards, interceptors, filters, DTO validation, config, database integration, auth, testing, microservices basics, OpenAPI/Swagger.
+
+## 21. Existing Content First Policy (mandatory)
+
+### Rule
+Existing components in the site are the source of truth for what to write first. Fill them before adding anything new.
+
+### Step 1: Inventory
+- Scan `src/app/features/courses/**` and the course routes/menu for every lesson/topic component, for every course.
+- Build `content/<course>/status.json`:
+
+```json
+{
+  "course": "typescript",
+  "items": [
+    {
+      "title": "",
+      "slug": "",
+      "componentPath": "",
+      "contentPath": "",
+      "status": "pending | partial | done",
+      "order": 1
+    }
+  ]
+}
+```
+
+- Status rules:
+  - `pending`: component exists, no content file, or content is a placeholder/TODO/empty
+  - `partial`: content exists but fails the quality checklist (section 18), such as fewer than 5 topics, missing subtopic examples, or missing coding examples
+  - `done`: passes the checklist
+- Order = the order shown in the site menu/routes. If it has none, use basic → advanced.
+
+### Step 2: Write pending items
+- Work through `pending` first, then `partial`, in `order`.
+- Use the existing component title and slug exactly. Do not rename, move, or delete existing components.
+- Connect content through the data model in section 10; change component code only if it cannot render the content.
+- One existing component = one lesson page. If a component already contains topic sections, keep them and fill each.
+- If the mapping between components and lessons is unclear: ask one short question.
+- Update `status.json` after each item.
+
+### Step 3: Gap analysis (only after no `pending`/`partial` items remain)
+- Compare the inventory with the course coverage in section 20 and with what a learner needs from beginner to advanced.
+- Output a list of missing topics/lessons: title, slug, level, position (after which lesson), reason.
+- Wait for my "approved" before creating anything.
+
+### Step 4: Add new items (after approval)
+For each approved item:
+- Create the lesson component following existing component patterns (standalone/NgModule as the project uses)
+- Add route, menu entry, and `course.json` entry
+- Write content per sections 6–8 and 13
+- Add to `status.json` as `done` after the checklist passes
+- Update prev/next links on neighboring lessons
+
+### Rules
+- Never skip an existing pending component to write a new one.
+- Never invent new components while pending items remain, unless I ask.
+- Existing lessons may receive new topics/subtopics if they are missing; list them in the gap analysis first.
+- Report after each batch: items done, items remaining, items proposed.

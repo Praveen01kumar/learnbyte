@@ -5,7 +5,7 @@ import { ContentboxComponent } from 'src/app/shared/components/contentbox/conten
 import { typescriptComponents } from 'src/app/shared/const/declarations';
 import { PrismcodeComponent } from 'src/app/shared/components/prismcode/prismcode.component';
 import { InViewDirective } from 'src/app/shared/directives/in-view.directive';
-import { LazyTopicComponent } from './lesssion/ts-lesson/lazy-topic/lazy-topic.component';
+import { LazyTopicComponent } from './lesson/ts-lesson/lazy-topic/lazy-topic.component';
 
 
 @NgModule({
